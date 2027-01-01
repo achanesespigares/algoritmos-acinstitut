@@ -430,7 +430,7 @@ frases("capítulo 19, enunciados", "El 3 sube por encima del 5. El 8 se queda. E
 NODO4 = """const [t, c, l, m] = JSON.parse(process.argv[1]); const A = await import("./widgets/turnos.mjs"), B = await import("./widgets/cajon.mjs"), C = await import("./widgets/cumple.mjs"), D = await import("./widgets/llena.mjs"), E = await import("./widgets/monton.mjs");
 const fin = s => { let k = 0; while (s.modo && k++ < 99) s = E.paso(s); return [s.m, s.c]; };
 console.log(JSON.stringify([t.map(x => [0, 1].map(u => A.atiende(x[0], x[1], u))), c.map(p => ["suma", "por"].map(r => B.numero(B.limpia(p), r))), [5, 23, 57].map(C.choque), [C.fecha(0), C.fecha(58), C.fecha(59), C.fecha(364)], l.map(n => [0, 1].map(d => { const r = D.reparte(n, d); return [r.cajones, r.media, r.peor, r.reparto]; })), D.nombres(20), m.map(x => [fin(E.entra(x[0], x[1])), fin(E.sale(x[0]))])]))"""
-tt = [[TU["llegan"], TU["dura"]], [[0, 0, 1, 9, 9, 10], 2]]; mm = [[[int(x) for x in Y.uno_a_uno([az19.randrange(40) for _ in range(k)])], az19.randrange(40)] for k in range(1, 12)]; ll4 = [8, 32, 128, 512]
+tt = [[TU["llegan"], TU["dura"]], [[0, 0, 1, 9, 9, 10], 2]]; mm = [[[int(x) for x in Y.uno_a_uno([az19.randrange(r) for _ in range(k)])], az19.randrange(r)] for k in range(1, 12) for r in (40, 6, 12)]; ll4 = [8, 32, 128, 512]
 s4 = subprocess.run(["node", "--input-type=module", "-e", NODO4, json.dumps([tt, PAL + ["Ñandú"], ll4, mm])], cwd=RAIZ, capture_output=True, text=True); s4 = json.loads(s4.stdout or "null")
 def una19(m, x):
     a = [Y.N(v) for v in m]; c1, _ = Y.compara(Y.MO["mete"], a, Y.N(x)); b = [Y.N(v) for v in m]; c2, _ = Y.compara(Y.MO["saca"], b); return [[list(map(int, a)), c1], [list(map(int, b)), c2]]
