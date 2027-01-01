@@ -1,0 +1,33 @@
+{
+  "title": "Mirar y ver · Algoritmos · cómo piensa un problema",
+  "upload_type": "publication",
+  "publication_type": "book",
+  "version": "0.1.0",
+  "language": "spa",
+  "access_right": "open",
+  "license": "cc-by-nc-nd-4.0",
+  "creators": [
+    {
+      "name": "Chanes Espigares, Antonio"
+    }
+  ],
+  "imprint_publisher": "AC Institut",
+  "description": "<p>Libro en español para aprender a resolver problemas con algoritmos, sabiendo lo justo de Python. Son 30 capítulos en siete partes, con dos rutas: la base y «A fondo». Enseña qué probar primero, cuántos pasos cuesta cada idea y cómo saber si te puedes fiar.</p><p>Va de contar pasos, buscar y ordenar a volver atrás, elegir lo mejor cada vez, no calcular dos veces lo mismo, recorrer mapas y caminos, y qué hacer cuando nadie sabe resolver algo deprisa. Acaba con tres proyectos: el horario de una academia, un corrector ortográfico y el plano de un metro.</p><p>No se mide en segundos, sino en pasos: las líneas del programa que se ejecutan. Los programas son cortos, se pueden cambiar y ejecutar en la misma página, y los resultados que se leen salen de haberlos ejecutado.</p><p>Se lee en <a href=\"https://algoritmos.antonychanes.com\">algoritmos.antonychanes.com</a>. Esta copia guarda el texto, los visualizadores, los datos y los programas con los que se construye. Forma parte de la colección «Mirar y ver», de AC Institut.</p><p>Los programas de ejemplo del libro pueden copiarse, modificarse y compartirse libremente para aprender o enseñar.</p>",
+  "keywords": [
+    "algoritmos",
+    "programación",
+    "Python",
+    "pensamiento computacional",
+    "estructuras de datos",
+    "grafos",
+    "educación",
+    "visualización",
+    "Jupyter Book"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://algoritmos.antonychanes.com",
+      "relation": "isSourceOf"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "name": "algoritmos-acinstitut",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Mirar y ver · Algoritmos · cómo piensa un problema · AC Institut (Jupyter Book 2 / MyST)",
   "scripts": {
     "build": "myst build --html",

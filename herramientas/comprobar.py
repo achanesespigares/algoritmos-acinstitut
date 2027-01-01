@@ -728,5 +728,7 @@ orden8 = lambda p: Z7.cerca(p)[:5]; vale("el corrector de la página es el del p
 PA = list(itertools.combinations(Z7.ESTACIONES, 2)); clave8 = {"paradas": lambda r: (r[0], r[2]), "minutos": lambda r: (r[2], r[1]), "cambios": lambda r: (r[1], r[2])}; med = lambda sin: statistics.mean(Z7.rutas(a, b, "minutos", sin)[2] for a, b in PA if "Plaza" not in (a, b))
 vale("el metro de la página es el del programa", all(clave8[q](s7[7][i][j]) == clave8[q](Z7.rutas(a, b, q)) for i, (a, b) in enumerate(PA) for j, q in enumerate(clave8)) and [sorted(x) for x in s7[8]] == [sorted(CI[e]) for e in Z7.ESTACIONES])
 vale("el cierre de Plaza y el atajo de la página", abs(s7[9] - med(())) < 1e-9 and abs(s7[10] - med(("Plaza",))) < 1e-9 and all([round(max(t for n, t in zip(*x) if n)) for x in s7[11][i]] == [round(tar(N, False)), round(tar(N, True))] for i, N in enumerate((2000, 4000, 6000))) and s7[11][1][1] == [[0, 0, 4000], [85, 85, 80]])
+# La versión que se archiva en Zenodo
+vale("la versión es la misma en los tres archivos", {*re.findall(r"^\s*version: (\S+)", lee("CITATION.cff"), re.M), js(".zenodo.json")["version"], js("package.json")["version"]} == {js("package.json")["version"]} and js(".zenodo.json")["title"] in lee("CITATION.cff"))
 
 print("\n".join(mal) if mal else "Todo bien: " + ", ".join(f"{v} {k}" for k, v in n.items())); sys.exit(bool(mal))
