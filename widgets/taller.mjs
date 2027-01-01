@@ -3,7 +3,7 @@
 // Python corre en el navegador (Pyodide, en un Web Worker para que un bucle sin fin no congele la página). Se sirve junto al libro
 // (herramientas/motor.py lo copia en <web>/pyodide/); si no está, se pide a la CDN de Pyodide.
 // Directiva: {"titulo","etiqueta","idea","archivo":"datos/14/taller.json","ejemplos":["cambio","mejor"]}. Lo que se ve antes de pulsar lo grabó herramientas/datos.py.
-import { esc, md, lee, trae, carga, marco } from "./base.mjs";
+import { esc, md, lee, trae, carga, marco, miles } from "./base.mjs";
 const VERSION = "314.0.7", CDN = "https://cdn.jsdelivr.net/pyodide/v" + VERSION + "/full/";
 // El mismo Python sirve para el navegador y para herramientas/datos.py, que lo lee de aquí.
 const MIRA = String.raw`# <mira>
@@ -52,6 +52,9 @@ const PISTAS = {
   IndexError: "Esa posición no está en la lista. Recuerda que se cuenta desde el 0.",
   RecursionError: "La función se llama a sí misma sin parar. ¿Le falta el caso en que ya no hay nada que hacer?",
   SyntaxError: "Python no entiende esa línea. Suele faltar un paréntesis, una comilla o dos puntos.",
+  AssertionError: "El programa tenía escrita una promesa, y en esa línea no se cumple.",
+  ZeroDivisionError: "Se ha dividido entre 0. ¿Qué tendría que pasar en ese caso?",
+  KeyError: "Ese nombre no está en el diccionario.",
   IndentationError: "Los espacios del principio de la línea no cuadran con los de al lado.",
 };
 const CSS = `
@@ -60,7 +63,6 @@ const CSS = `
 .ta-res pre{ margin:0; font:500 15px/1.6 var(--mono); background:var(--fondo); color:var(--tinta); padding:12px 14px; border:0; border-radius:0; overflow-x:auto; }
 .ta-pa{ font:700 17px/1.3 var(--titulo); } .ta-pa span{ font:400 14.5px/1.4 var(--texto); color:var(--sub); } .ta-err{ background:var(--suave); padding:12px 14px; display:grid; gap:6px; } .ta-err b{ color:var(--acento); }
 `;
-export const miles = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "\u202f");
 function dibuja(r) {
   let h = r.dicho ? "<pre>" + esc(r.dicho.replace(/\n$/, "")) + "</pre>" : r.error || r.basta ? "" : "<p>No ha escrito nada. Para ver un resultado, usa <code>print</code>.</p>";
   if (r.error) h += '<div class="ta-err"><p><b>' + esc(r.error.tipo) + "</b>" + (r.error.linea ? ", en la línea " + r.error.linea : "") + "</p><p><code>" + esc(r.error.texto) + "</code></p>" + (PISTAS[r.error.tipo] ? "<p>" + md(PISTAS[r.error.tipo]) + "</p>" : "") + "</div>";

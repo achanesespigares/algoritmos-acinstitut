@@ -1,0 +1,10 @@
+{
+ "mejora": {
+  "nombre": "¿Quién ha mejorado más?",
+  "codigo": "notas = {\"Ana\": [5, 6, 7, 8.5],\n         \"Biel\": [7, 3, 8, 7.5],\n         \"Carla\": [2, 3, 4, 4.5],\n         \"David\": [4, 4, 7.5, 7]}\n\ndef mejora(n):\n    return n[-1] - n[0]\n\nfor nombre in notas:\n    print(nombre, mejora(notas[nombre]))\n\nprint(\"Gana\", max(notas, key=lambda nombre: mejora(notas[nombre])))",
+  "visto": {
+   "dicho": "Ana 3.5\nBiel 0.5\nCarla 2.5\nDavid 3\nGana Ana\n",
+   "pasos": 28
+  }
+ }
+}

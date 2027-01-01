@@ -1,0 +1,26 @@
+{
+ "candado": {
+  "nombre": "El candado",
+  "codigo": "for a in range(10):\n    for b in range(10):\n        for c in range(10):\n            if a + b + c == 20 and b == 2 * a:\n                print(a, b, c)",
+  "visto": {
+   "dicho": "4 8 8\n",
+   "pasos": 2222
+  }
+ },
+ "reparto": {
+  "nombre": "Las cajas",
+  "codigo": "from itertools import product\n\ncajas = [8, 7, 6, 5, 4]\ntotal = sum(cajas)\nmejor = total\n\nfor caso in product([0, 1], repeat=len(cajas)):\n    peso = 0\n    for caja, va in zip(cajas, caso):\n        peso = peso + caja * va\n    diferencia = abs(total - 2 * peso)\n    if diferencia < mejor:\n        mejor = diferencia\n        print(caso, \"se llevan\", diferencia)",
+  "visto": {
+   "dicho": "(0, 0, 0, 0, 1) se llevan 22\n(0, 0, 0, 1, 0) se llevan 20\n(0, 0, 0, 1, 1) se llevan 12\n(0, 0, 1, 0, 1) se llevan 10\n(0, 0, 1, 1, 0) se llevan 8\n(0, 0, 1, 1, 1) se llevan 0\n",
+   "pasos": 497
+  }
+ },
+ "juez": {
+  "nombre": "El juez",
+  "codigo": "from random import randint, seed\n\nseed(14)    # quita esta línea y cada vez probará otras listas\n\ndef rapido(lista):\n    orden = sorted(lista)\n    return orden[-1] * orden[-2]\n\ndef lento(lista):\n    mejor = lista[0] * lista[1]\n    for i in range(len(lista)):\n        for j in range(i):\n            if lista[i] * lista[j] > mejor:\n                mejor = lista[i] * lista[j]\n    return mejor\n\nfor intento in range(1, 1001):\n    lista = [randint(-9, 20) for k in range(4)]\n    if rapido(lista) != lento(lista):\n        print(\"Intento\", intento, lista)\n        print(\"El rápido dice\", rapido(lista), \"y el lento,\", lento(lista))\n        break",
+  "visto": {
+   "dicho": "Intento 12 [-9, 11, -7, -6]\nEl rápido dice -66 y el lento, 63\n",
+   "pasos": 436
+  }
+ }
+}

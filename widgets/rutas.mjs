@@ -22,7 +22,7 @@ function render({ el }) {
   const pinta = r => {
     aplica(r);
     el.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.r === r));
-    const n = document.querySelectorAll(".afondo").length;
+    const n = [...document.querySelectorAll(".afondo")].filter(x => !x.closest("[hidden]")).length;
     txt.innerHTML = r === "base"
       ? "Ves la <b>ruta base</b>: " + (n ? n + (n === 1 ? " apartado «A fondo» oculto." : " apartados «A fondo» ocultos.") : "este capítulo no tiene apartados «A fondo».")
       : "Ves el <b>libro completo</b>" + (n ? (n === 1 ? ": el apartado «A fondo» lleva" : ": los " + n + " apartados «A fondo» llevan") + " su cápsula negra." : ".");

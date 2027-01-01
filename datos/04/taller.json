@@ -1,0 +1,10 @@
+{
+ "promesa": {
+  "nombre": "La promesa",
+  "codigo": "def maximo(lista):\n    mayor = lista[0]\n    mirados = []\n    for x in lista:\n        if x > mayor:\n            mayor = x\n        mirados.append(x)\n        assert mayor == max(mirados)\n    return mayor\n\nprint(maximo([3, 7, 2, 9, 4]))\nprint(maximo([-3, -1, -7]))",
+  "visto": {
+   "dicho": "9\n-1\n",
+   "pasos": 46
+  }
+ }
+}

@@ -18,6 +18,12 @@ project:
   toc:
     - file: index.md
     - file: capitulos/00-como-leer.md
+    - title: Parte I · Antes de programar
+      children:
+        - file: capitulos/01-pregunta.md
+        - file: capitulos/02-pasos.md
+        - file: capitulos/03-todo.md
+        - file: capitulos/04-siempre.md
     - title: Parte III · Ideas que se repiten
       children:
         - file: capitulos/14-goloso.md

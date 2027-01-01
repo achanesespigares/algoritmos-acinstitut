@@ -1,0 +1,132 @@
+{
+ "buena": {
+  "lista": [
+   3,
+   7,
+   2,
+   9,
+   4
+  ],
+  "inicio": "lista[0]",
+  "pasos": [
+   {
+    "k": 0,
+    "mayor": 3,
+    "cumple": null
+   },
+   {
+    "k": 1,
+    "mayor": 3,
+    "cambia": false,
+    "cumple": true
+   },
+   {
+    "k": 2,
+    "mayor": 7,
+    "cambia": true,
+    "cumple": true
+   },
+   {
+    "k": 3,
+    "mayor": 7,
+    "cambia": false,
+    "cumple": true
+   },
+   {
+    "k": 4,
+    "mayor": 9,
+    "cambia": true,
+    "cumple": true
+   },
+   {
+    "k": 5,
+    "mayor": 9,
+    "cambia": false,
+    "cumple": true
+   }
+  ],
+  "es": 9
+ },
+ "mala": {
+  "lista": [
+   -3,
+   -1,
+   -7
+  ],
+  "inicio": "0",
+  "pasos": [
+   {
+    "k": 0,
+    "mayor": 0,
+    "cumple": null
+   },
+   {
+    "k": 1,
+    "mayor": 0,
+    "cambia": false,
+    "cumple": false
+   },
+   {
+    "k": 2,
+    "mayor": 0,
+    "cambia": false,
+    "cumple": false
+   },
+   {
+    "k": 3,
+    "mayor": 0,
+    "cambia": false,
+    "cumple": false
+   }
+  ],
+  "es": -1
+ },
+ "suerte": {
+  "lista": [
+   3,
+   7,
+   2,
+   9,
+   4
+  ],
+  "inicio": "0",
+  "pasos": [
+   {
+    "k": 0,
+    "mayor": 0,
+    "cumple": null
+   },
+   {
+    "k": 1,
+    "mayor": 3,
+    "cambia": true,
+    "cumple": true
+   },
+   {
+    "k": 2,
+    "mayor": 7,
+    "cambia": true,
+    "cumple": true
+   },
+   {
+    "k": 3,
+    "mayor": 7,
+    "cambia": false,
+    "cumple": true
+   },
+   {
+    "k": 4,
+    "mayor": 9,
+    "cambia": true,
+    "cumple": true
+   },
+   {
+    "k": 5,
+    "mayor": 9,
+    "cambia": false,
+    "cumple": true
+   }
+  ],
+  "es": 9
+ }
+}

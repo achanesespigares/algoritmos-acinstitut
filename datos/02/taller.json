@@ -1,0 +1,26 @@
+{
+ "parejas": {
+  "nombre": "Todas las parejas",
+  "codigo": "def repetido(numeros):\n    for i in range(len(numeros)):\n        for j in range(i):\n            if numeros[i] == numeros[j]:\n                return True\n    return False\n\nprint(repetido(range(100)))",
+  "visto": {
+   "dicho": "False\n",
+   "pasos": 10104
+  }
+ },
+ "apuntar": {
+  "nombre": "Apuntar lo visto",
+  "codigo": "def repetido(numeros):\n    vistos = set()\n    for x in numeros:\n        if x in vistos:\n            return True\n        vistos.add(x)\n    return False\n\nprint(repetido(range(100)))",
+  "visto": {
+   "dicho": "False\n",
+   "pasos": 305
+  }
+ },
+ "mitades": {
+  "nombre": "Por mitades",
+  "codigo": "def esta(x, lista):\n    a = 0\n    b = len(lista) - 1\n    while a <= b:\n        m = (a + b) // 2\n        if lista[m] == x:\n            return True\n        if lista[m] < x:\n            a = m + 1\n        else:\n            b = m - 1\n    return False\n\nprint(esta(100, range(100)))",
+  "visto": {
+   "dicho": "False\n",
+   "pasos": 41
+  }
+ }
+}
