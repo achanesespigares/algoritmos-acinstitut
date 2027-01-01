@@ -4,7 +4,7 @@ Libro interactivo de la colección [«Mirar y ver»](https://mirar-y-ver.antonyc
 
 Un algoritmo es una manera de resolver un problema que no depende de la suerte. El libro enseña a encontrarla: qué probar primero, cuánto cuesta cada idea y cómo saber si te puedes fiar. Basta con saber lo justo de Python.
 
-Está en preparación. Serán 30 capítulos en siete partes.
+Son 30 capítulos en siete partes.
 
 ## Cómo se mide
 
@@ -17,10 +17,11 @@ Nada se escribe a mano. Los programas están en `programas/`, uno por archivo, y
 | Archivo | Qué hace |
 |---|---|
 | `programas/` | Los programas del libro, por capítulo |
-| `herramientas/datos.py`, `datos1.py`, `datos2.py`, `datos3.py`, `datos4.py`, `datos5.py`, `datos6.py` | Los ejecutan, cuentan los pasos y guardan lo que pasa en `datos/` |
+| `herramientas/datos.py`, `datos1.py`, `datos2.py`, `datos3.py`, `datos4.py`, `datos5.py`, `datos6.py`, `datos7.py` | Los ejecutan, cuentan los pasos y guardan lo que pasa en `datos/` |
 | `herramientas/comprobar.py` | Vuelve a hacer todas las cuentas y mira que el texto diga lo mismo. Si algo no cuadra, el libro no se publica |
 | `herramientas/motor.py` | Descarga el Python que corre en la página ([Pyodide](https://pyodide.org)) y comprueba que es el que tiene que ser |
 | `herramientas/vista.py` | Junta el libro en una sola página para enseñarlo |
+| `textos/` | El *Quijote*, de dominio público: de él salen las palabras del corrector |
 | `widgets/` | Los visualizadores. Comparten `base.mjs` |
 
 ## Construirlo

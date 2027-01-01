@@ -119,7 +119,7 @@ Un cambio es meter una letra, quitarla o cambiarla por otra. Contar los menos po
 {"titulo":"Los cambios, en Python","etiqueta":"4 · Taller","idea":"Busca dos palabras de las mismas letras que estén a tres cambios.","archivo":"datos/16/taller.json","ejemplos":["palabras"]}
 ```
 
-Con esta tabla haremos un corrector ortográfico entero en el capítulo 29.
+Con esta idea se hace un [corrector ortográfico](29-corrector.md) entero, en el capítulo 29.
 
 ## Conexiones
 

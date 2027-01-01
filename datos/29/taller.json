@@ -1,0 +1,10 @@
+{
+ "corrector": {
+  "nombre": "El corrector",
+  "codigo": "texto = \"\"\"En un lugar de la Mancha, de cuyo nombre no quiero acordarme,\nno ha mucho tiempo que vivía un hidalgo de los de lanza en astillero,\nadarga antigua, rocín flaco y galgo corredor. Una olla de algo más vaca\nque carnero, salpicón las más noches, duelos y quebrantos los sábados,\nlantejas los viernes, algún palomino de añadidura los domingos,\nconsumían las tres partes de su hacienda.\"\"\"\nletras = \"abcdefghijklmnñopqrstuvwxyzáéíóúü\"\n\nveces = {}\nfor palabra in texto.lower().replace(\",\", \"\").replace(\".\", \"\").split():\n    veces[palabra] = veces.get(palabra, 0) + 1\n\ndef a_un_cambio(palabra):\n    salen = set()\n    for i in range(len(palabra) + 1):\n        antes, luego = palabra[:i], palabra[i:]\n        salen.add(antes + luego[1:])                           # quitar\n        salen.add(antes + luego[1:2] + luego[:1] + luego[2:])  # dos al revés\n        for letra in letras:\n            salen.add(antes + letra + luego)                   # meter\n            salen.add(antes + letra + luego[1:])               # cambiar\n    salen.discard(palabra)\n    return salen\n\ndef corrige(palabra):\n    if palabra in veces:\n        return palabra\n    existen = sorted([p for p in a_un_cambio(palabra) if p in veces])\n    return max(existen, key=veces.get, default=\"no sé\")\n\nfor palabra in [\"vaca\", \"hidalog\", \"rocin\", \"noces\", \"baca\", \"tren\"]:\n    print(palabra, \"→\", corrige(palabra))",
+  "visto": {
+   "dicho": "vaca → vaca\nhidalog → hidalgo\nrocin → rocín\nnoces → noches\nbaca → vaca\ntren → tres\n",
+   "pasos": 5118
+  }
+ }
+}

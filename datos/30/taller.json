@@ -1,0 +1,18 @@
+{
+ "torpe": {
+  "nombre": "Un punto por estación",
+  "codigo": "import heapq\n\nlineas = {\n    1: [\"Playa\", 1, \"Mercado\", 3, \"Plaza\", 1, \"Teatro\", 5, \"Hospital\"],\n    2: [\"Norte\", 3, \"Museo\", 3, \"Plaza\", 4, \"Río\", 1, \"Puerto\"],\n    3: [\"Faro\", 2, \"Mercado\", 1, \"Museo\", 3, \"Jardín\", 2, \"Campus\"],\n    4: [\"Feria\", 4, \"Río\", 5, \"Teatro\", 2, \"Campus\", 2, \"Estadio\"]}\ncambio = 4\n\nmapa = {}\nfor linea, l in lineas.items():\n    for i in range(0, len(l) - 2, 2):\n        a, minutos, b = l[i:i + 3]\n        mapa.setdefault(a, []).append((b, minutos, linea))\n        mapa.setdefault(b, []).append((a, minutos, linea))\n\ndef corto(mapa, inicio):\n    mejor = {}\n    pendientes = [(0, inicio, 0)]\n    while pendientes:\n        minutos, aqui, vengo = heapq.heappop(pendientes)\n        if aqui not in mejor:\n            mejor[aqui] = minutos\n            for otra, cuesta, linea in mapa[aqui]:\n                if vengo and linea != vengo:\n                    cuesta = cuesta + cambio\n                heapq.heappush(pendientes, (minutos + cuesta, otra, linea))\n    return mejor\n\nmejor = corto(mapa, \"Faro\")\nfor estacion in [\"Plaza\", \"Río\", \"Feria\"]:\n    print(estacion, mejor[estacion])",
+  "visto": {
+   "dicho": "Plaza 9\nRío 17\nFeria 25\n",
+   "pasos": 329
+  }
+ },
+ "metro": {
+  "nombre": "Un punto por andén",
+  "codigo": "import heapq\n\nlineas = {\n    1: [\"Playa\", 1, \"Mercado\", 3, \"Plaza\", 1, \"Teatro\", 5, \"Hospital\"],\n    2: [\"Norte\", 3, \"Museo\", 3, \"Plaza\", 4, \"Río\", 1, \"Puerto\"],\n    3: [\"Faro\", 2, \"Mercado\", 1, \"Museo\", 3, \"Jardín\", 2, \"Campus\"],\n    4: [\"Feria\", 4, \"Río\", 5, \"Teatro\", 2, \"Campus\", 2, \"Estadio\"]}\ncambio = 4\n\nmapa = {}\ndef une(a, b, minutos):\n    mapa.setdefault(a, []).append((b, minutos))\n    mapa.setdefault(b, []).append((a, minutos))\n\nfor linea, l in lineas.items():\n    for i in range(0, len(l) - 2, 2):\n        une((l[i], linea), (l[i + 2], linea), l[i + 1])\nfor a in list(mapa):\n    for b in list(mapa):\n        if a[0] == b[0] and a[1] < b[1]:\n            une(a, b, cambio)\n\ndef corto(mapa, inicio):\n    mejor = {}\n    pendientes = [(0, inicio)]\n    while pendientes:\n        minutos, aqui = heapq.heappop(pendientes)\n        if aqui not in mejor:\n            mejor[aqui] = minutos\n            for otro, cuesta in mapa[aqui]:\n                heapq.heappush(pendientes, (minutos + cuesta, otro))\n    return mejor\n\nmejor = corto(mapa, (\"Faro\", 3))\nfor estacion in [\"Plaza\", \"Río\", \"Feria\"]:\n    print(estacion, {p[1]: mejor[p] for p in sorted(mejor) if p[0] == estacion})",
+  "visto": {
+   "dicho": "Plaza {1: 9, 2: 10}\nRío {2: 14, 4: 18}\nFeria {4: 22}\n",
+   "pasos": 1277
+  }
+ }
+}

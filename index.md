@@ -9,13 +9,13 @@ Un algoritmo es una manera de resolver un problema que no depende de la suerte. 
 {}
 ```
 
-:::{note} Libro en preparación
-Están escritas las seis primeras partes, y se empieza por [qué me están pidiendo](capitulos/01-pregunta.md). Antes, si quieres, [cómo leer este libro](capitulos/00-como-leer.md).
+:::{note} Por dónde empezar
+Por el principio: [qué me están pidiendo](capitulos/01-pregunta.md). Antes, si quieres, [cómo leer este libro](capitulos/00-como-leer.md).
 
-¿Ya sabes contar pasos? Ve directo a [buscar por mitades](capitulos/05-mitades.md) y a ordenar. ¿Ya sabes ordenar? La parte III son [siete ideas](capitulos/10-partir.md) que se repiten en problemas que no se parecen en nada. ¿Ya las conoces? La parte IV va de [dónde guardar las cosas](capitulos/17-pila.md) para que salgan solas; la V, de [mapas y caminos](capitulos/20-dibujar.md), y la VI, de [lo que nadie sabe hacer deprisa](capitulos/25-dificil.md).
+¿Ya sabes contar pasos? Ve directo a [buscar por mitades](capitulos/05-mitades.md) y a ordenar. ¿Ya sabes ordenar? La parte III son [siete ideas](capitulos/10-partir.md) que se repiten en problemas que no se parecen en nada. ¿Ya las conoces? La parte IV va de [dónde guardar las cosas](capitulos/17-pila.md) para que salgan solas; la V, de [mapas y caminos](capitulos/20-dibujar.md), y la VI, de [lo que nadie sabe hacer deprisa](capitulos/25-dificil.md). La última lo junta todo en [tres proyectos](capitulos/28-horario.md).
 :::
 
-Serán 30 capítulos en siete partes:
+Son 30 capítulos en siete partes:
 
 | Parte | De qué trata |
 |---|---|
