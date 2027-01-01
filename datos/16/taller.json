@@ -1,0 +1,26 @@
+{
+ "mochila": {
+  "nombre": "La tabla",
+  "codigo": "def mochila(cosas, cabe):\n    tabla = [[0] * (cabe + 1)]\n    for nombre, pesa, vale in cosas:\n        arriba = tabla[-1]\n        fila = []\n        for k in range(cabe + 1):\n            mejor = arriba[k]\n            if pesa <= k:\n                mejor = max(mejor, arriba[k - pesa] + vale)\n            fila.append(mejor)\n        tabla.append(fila)\n    return tabla\n\ncosas = [('cámara', 6, 30), ('libro', 5, 24), ('otro libro', 5, 24), ('agua', 2, 7)]\ntabla = mochila(cosas, 10)\nfor fila in tabla:\n    print(fila)",
+  "visto": {
+   "dicho": "[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]\n[0, 0, 0, 0, 0, 0, 30, 30, 30, 30, 30]\n[0, 0, 0, 0, 0, 24, 30, 30, 30, 30, 30]\n[0, 0, 0, 0, 0, 24, 30, 30, 30, 30, 48]\n[0, 0, 7, 7, 7, 24, 30, 31, 37, 37, 48]\n",
+   "pasos": 239
+  }
+ },
+ "fila": {
+  "nombre": "Una sola fila",
+  "codigo": "def mochila(cosas, cabe):\n    fila = [0] * (cabe + 1)\n    for nombre, pesa, vale in cosas:\n        for k in reversed(range(pesa, cabe + 1)):\n            fila[k] = max(fila[k], fila[k - pesa] + vale)\n    return fila[cabe]\n\ncosas = [('cámara', 6, 30), ('libro', 5, 24), ('otro libro', 5, 24), ('agua', 2, 7)]\nprint(mochila(cosas, 10))",
+  "visto": {
+   "dicho": "48\n",
+   "pasos": 66
+  }
+ },
+ "palabras": {
+  "nombre": "Dos palabras",
+  "codigo": "def cambios(a, b):\n    tabla = [list(range(len(b) + 1))]\n    for i in range(1, len(a) + 1):\n        fila = [i]\n        for j in range(1, len(b) + 1):\n            if a[i - 1] == b[j - 1]:\n                fila.append(tabla[i - 1][j - 1])\n            else:\n                fila.append(1 + min(tabla[i - 1][j], fila[j - 1], tabla[i - 1][j - 1]))\n        tabla.append(fila)\n    return tabla[-1][-1]\n\nprint(cambios('murciélago', 'mucielago'))\nprint(cambios('vaca', 'vara'), cambios('vaca', 'barca'))",
+  "visto": {
+   "dicho": "2\n1 2\n",
+   "pasos": 462
+  }
+ }
+}

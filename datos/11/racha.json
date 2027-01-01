@@ -1,0 +1,130 @@
+{
+ "duran": [
+  4,
+  3,
+  5,
+  2,
+  6,
+  3,
+  2,
+  4,
+  2,
+  5
+ ],
+ "cabe": 15,
+ "pasos": [
+  {
+   "que": "entra",
+   "a": 0,
+   "b": 0,
+   "suma": 4,
+   "mejor": 1
+  },
+  {
+   "que": "entra",
+   "a": 0,
+   "b": 1,
+   "suma": 7,
+   "mejor": 2
+  },
+  {
+   "que": "entra",
+   "a": 0,
+   "b": 2,
+   "suma": 12,
+   "mejor": 3
+  },
+  {
+   "que": "entra",
+   "a": 0,
+   "b": 3,
+   "suma": 14,
+   "mejor": 4
+  },
+  {
+   "que": "entra",
+   "a": 0,
+   "b": 4,
+   "suma": 20,
+   "mejor": 4
+  },
+  {
+   "que": "sale",
+   "a": 1,
+   "b": 4,
+   "suma": 16,
+   "mejor": 4
+  },
+  {
+   "que": "sale",
+   "a": 2,
+   "b": 4,
+   "suma": 13,
+   "mejor": 4
+  },
+  {
+   "que": "entra",
+   "a": 2,
+   "b": 5,
+   "suma": 16,
+   "mejor": 4
+  },
+  {
+   "que": "sale",
+   "a": 3,
+   "b": 5,
+   "suma": 11,
+   "mejor": 4
+  },
+  {
+   "que": "entra",
+   "a": 3,
+   "b": 6,
+   "suma": 13,
+   "mejor": 4
+  },
+  {
+   "que": "entra",
+   "a": 3,
+   "b": 7,
+   "suma": 17,
+   "mejor": 4
+  },
+  {
+   "que": "sale",
+   "a": 4,
+   "b": 7,
+   "suma": 15,
+   "mejor": 4
+  },
+  {
+   "que": "entra",
+   "a": 4,
+   "b": 8,
+   "suma": 17,
+   "mejor": 4
+  },
+  {
+   "que": "sale",
+   "a": 5,
+   "b": 8,
+   "suma": 11,
+   "mejor": 4
+  },
+  {
+   "que": "entra",
+   "a": 5,
+   "b": 9,
+   "suma": 16,
+   "mejor": 4
+  },
+  {
+   "que": "sale",
+   "a": 6,
+   "b": 9,
+   "suma": 13,
+   "mejor": 4
+  }
+ ],
+ "sale": 4
+}

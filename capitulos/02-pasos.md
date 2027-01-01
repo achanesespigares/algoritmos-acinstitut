@@ -87,6 +87,8 @@ Con dos números gana el primero, por un paso. Con un millón, a diez millones d
 {"titulo":"Cuéntalo tú","etiqueta":"2 · Taller","idea":"Cambia el 100 por 200 y por 400, y apunta los pasos. ¿Por cuánto se multiplican?","archivo":"datos/02/taller.json","ejemplos":["parejas","apuntar","mitades"]}
 ```
 
+Con 100 números, la tabla dice 10 102 y el taller dice 10 104. La tabla cuenta solo lo de dentro de la función. El taller, el programa entero.
+
 ### 3 · Dobla y mira
 
 Esta es la prueba que conviene hacerle a cualquier programa.

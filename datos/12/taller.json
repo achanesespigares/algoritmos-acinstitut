@@ -1,0 +1,26 @@
+{
+ "reinas": {
+  "nombre": "Una manera",
+  "codigo": "N = 6\n\ndef cabe(puestas, columna):\n    fila = len(puestas)\n    for f, c in enumerate(puestas):\n        if c == columna or abs(c - columna) == fila - f:\n            return False\n    return True\n\ndef coloca(puestas):\n    if len(puestas) == N:\n        return True\n    for columna in range(N):\n        if cabe(puestas, columna):\n            puestas.append(columna)\n            if coloca(puestas):\n                return True\n            puestas.pop()\n    return False\n\npuestas = []\nprint(coloca(puestas), puestas)",
+  "visto": {
+   "dicho": "True [1, 3, 5, 0, 2, 4]\n",
+   "pasos": 1606
+  }
+ },
+ "todas": {
+  "nombre": "Todas",
+  "codigo": "N = 6\n\ndef cabe(puestas, columna):\n    fila = len(puestas)\n    for f, c in enumerate(puestas):\n        if c == columna or abs(c - columna) == fila - f:\n            return False\n    return True\n\ndef busca(puestas):\n    if len(puestas) == N:\n        soluciones.append(puestas)\n        return\n    for columna in range(N):\n        if cabe(puestas, columna):\n            puestas.append(columna)\n            busca(puestas)\n            puestas.pop()\n\nsoluciones = []\nbusca([])\nprint(len(soluciones))\nprint(soluciones)",
+  "visto": {
+   "dicho": "4\n[[], [], [], []]\n",
+   "pasos": 8533
+  }
+ },
+ "sudoku": {
+  "nombre": "Sudoku",
+  "codigo": "tablero = [\n    [3, 0, 5, 0, 8, 0, 0, 2, 9],\n    [0, 0, 0, 3, 0, 6, 0, 0, 0],\n    [0, 2, 0, 0, 0, 0, 6, 0, 3],\n    [0, 7, 9, 6, 0, 0, 1, 0, 0],\n    [0, 1, 0, 2, 0, 7, 0, 6, 0],\n    [0, 0, 3, 0, 0, 4, 7, 5, 0],\n    [8, 0, 6, 0, 0, 0, 0, 9, 0],\n    [0, 0, 0, 9, 0, 5, 0, 0, 0],\n    [1, 9, 0, 0, 7, 0, 5, 0, 6],\n]\n\ndef cabe(f, c, n):\n    for k in range(9):\n        if tablero[f][k] == n or tablero[k][c] == n:\n            return False\n        if tablero[f // 3 * 3 + k // 3][c // 3 * 3 + k % 3] == n:\n            return False\n    return True\n\ndef resuelve():\n    for f in range(9):\n        for c in range(9):\n            if tablero[f][c] == 0:\n                for n in range(1, 10):\n                    if cabe(f, c, n):\n                        tablero[f][c] = n\n                        if resuelve():\n                            return True\n                        tablero[f][c] = 0\n                return False\n    return True\n\nprint(resuelve())\nfor fila in tablero:\n    print(*fila)",
+  "visto": {
+   "dicho": "True\n3 6 5 7 8 1 4 2 9\n9 4 1 3 2 6 8 7 5\n7 2 8 5 4 9 6 1 3\n2 7 9 6 5 8 1 3 4\n5 1 4 2 3 7 9 6 8\n6 8 3 1 9 4 7 5 2\n8 5 6 4 1 2 3 9 7\n4 3 7 9 6 5 2 8 1\n1 9 2 8 7 3 5 4 6\n",
+   "pasos": 23827
+  }
+ }
+}

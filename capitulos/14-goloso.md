@@ -99,7 +99,7 @@ Por suerte, hay un tope. En 1994, Dexter Kozen y Shmuel Zaks [demostraron](https
 
 > Si ser goloso falla alguna vez, la primera es **antes de la suma de las dos monedas más grandes**.
 
-Con 1, 2, 5 y 10, basta con probar hasta 14. Con las monedas de euro, hasta 2,99 €.
+Con 1, 2, 5 y 10, basta con probar hasta 14. Con las monedas de euro, hasta 2,99 €.
 
 :::{tip} Predice
 Con 1, 2, 5 y 10 no falla. Añades una moneda de 12, y ahora tienes más donde elegir. ¿Irá mejor o peor?
@@ -237,7 +237,7 @@ Casi todos los golosos son así. La idea está en **por qué ordenas**. Lo demá
 
 - **Probarlo todo** acierta siempre y cuesta carísimo. **Ser goloso** es baratísimo y a veces falla. Muchos algoritmos de este libro viven en medio.
 - El camino más corto de un mapa se busca siendo goloso, y unir varios pueblos con el mínimo cable, también. En los dos casos hay una demostración detrás.
-- Cuando no la hay, se guarda lo ya calculado para no repetirlo. Así se aciertan las monedas de 1, 3 y 4 sin pagar miles de millones de pasos.
+- Cuando no la hay, se guarda lo ya calculado [para no repetirlo](15-memoria.md). Así se aciertan las monedas de 1, 3 y 4 sin pagar miles de millones de pasos.
 
 ```{anywidget} ../widgets/hilo.mjs
 {"hilos":[{"libro":"python","ruta":"/capitulos/funciones-valores","texto":"La regla es una función, y se le pasa a `sorted` con `key`."},{"libro":"ia","ruta":"/capitulos/elegir","texto":"Un modelo que escribe siempre la letra más probable también es goloso. Y acaba dando vueltas."},{"libro":"lean","ruta":"/capitulos/induccion","texto":"El «repite» de la demostración es una inducción. Aquí se escribe entera."},{"libro":"sql","ruta":"/capitulos/proyecto-academia","texto":"El horario de una academia, guardado en tablas."}]}
@@ -245,7 +245,7 @@ Casi todos los golosos son así. La idea está en **por qué ordenas**. Lo demá
 
 ## La grieta
 
-Un cajero solo tiene billetes de 20 y de 50. Pides 60 €.
+Un cajero solo tiene billetes de 20 y de 50. Pides 60 €.
 
 El goloso da uno de 50. Faltan 10, y no hay billetes de 10. Con tres de 20 salía.
 
@@ -266,7 +266,7 @@ Antes de fiarte de un goloso, tres preguntas:
 3. **Otro país.** Tiene monedas de 1, 7 y 10. ¿Hasta qué cantidad hay que probar? ¿Cuál es la primera en la que falla?
 4. **El cajero.** Con billetes de 20 y de 50, ¿cuáles de estas cantidades saca bien el goloso: 80, 90, 100 y 110?
 5. **Cinco clases.** A, de 9 a 12. B, de 11 a 13. C, de 12 a 14. D, de 13 a 16. E, de 15 a 17. ¿Cuántas caben con la regla de la que antes acaba? ¿Y con la más corta, si en los empates gana la que antes empieza?
-6. **La mochila.** Caben 10 kg. Hay una cámara de 6 kg que vale 30 €, y dos libros de 5 kg que valen 20 € cada uno. Quieres llevarte lo que más valga. ¿Qué hace el goloso que coge siempre lo más caro?
+6. **La mochila.** Caben 10 kg. Hay una cámara de 6 kg que vale 30 €, y dos libros de 5 kg que valen 20 € cada uno. Quieres llevarte lo que más valga. ¿Qué hace el goloso que coge siempre lo más caro?
 
 ::::{div}
 :class: afondo
@@ -282,7 +282,7 @@ Antes de fiarte de un goloso, tres preguntas:
 3. Hasta 16, porque 7 + 10 son 17. Falla por primera vez en el 14: el goloso pone 10 + 1 + 1 + 1 + 1, y bastaban 7 + 7.
 4. Saca bien 90 (50 + 20 + 20) y 100 (50 + 50). En 80 pone 50 y 20, y se atasca a falta de 10: salía con cuatro de 20. En 110 pone dos de 50 y se atasca igual: salía con uno de 50 y tres de 20.
 5. Con la que antes acaba caben tres: A, C y E. Con la más corta empatan B, C y E, a dos horas, y gana B, que empieza antes. Después solo queda sitio para E. Caben dos.
-6. Coge la cámara. Le quedan 4 kg, y ya no cabe ningún libro: se lleva 30 €. Los dos libros pesan 10 kg justos y valen 40 €.
+6. Coge la cámara. Le quedan 4 kg, y ya no cabe ningún libro: se lleva 30 €. Los dos libros pesan 10 kg justos y valen 40 €.
 
 ::::{div}
 :class: afondo

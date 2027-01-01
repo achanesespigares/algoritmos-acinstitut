@@ -1,0 +1,26 @@
+{
+ "escalera": {
+  "nombre": "Sin apuntar",
+  "codigo": "def maneras(n):\n    if n <= 1:\n        return 1\n    return maneras(n - 1) + maneras(n - 2)\n\nprint(maneras(10))",
+  "visto": {
+   "dicho": "89\n",
+   "pasos": 356
+  }
+ },
+ "apuntada": {
+  "nombre": "Apuntando",
+  "codigo": "sabe = {}\n\ndef maneras(n):\n    if n <= 1:\n        return 1\n    if n not in sabe:\n        sabe[n] = maneras(n - 1) + maneras(n - 2)\n    return sabe[n]\n\nprint(maneras(10))\nprint(maneras(100))",
+  "visto": {
+   "dicho": "89\n573147844013817084101\n",
+   "pasos": 700
+  }
+ },
+ "monedas": {
+  "nombre": "Las monedas",
+  "codigo": "monedas = [10, 5, 2, 1]\nsabe = {}\n\ndef mejor(falta):\n    if falta == 0:\n        return 0\n    if falta not in sabe:\n        prueba = []\n        for moneda in monedas:\n            if moneda <= falta:\n                prueba.append(1 + mejor(falta - moneda))\n        sabe[falta] = min(prueba)\n    return sabe[falta]\n\nprint(mejor(40))",
+  "visto": {
+   "dicho": "4\n",
+   "pasos": 1027
+  }
+ }
+}

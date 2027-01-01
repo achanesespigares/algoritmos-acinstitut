@@ -1,0 +1,26 @@
+{
+ "pareja": {
+  "nombre": "El vale",
+  "codigo": "def pareja(precios, vale):\n    i = 0\n    j = len(precios) - 1\n    while i < j:\n        suma = precios[i] + precios[j]\n        if suma == vale:\n            return precios[i], precios[j]\n        if suma < vale:\n            i = i + 1\n        else:\n            j = j - 1\n    return None\n\nprecios = [3, 5, 8, 11, 14, 17, 22, 26]\nprint(pareja(precios, 28))\nprint(pareja(precios, 32))",
+  "visto": {
+   "dicho": "(11, 17)\nNone\n",
+   "pasos": 74
+  }
+ },
+ "ventana": {
+  "nombre": "La semana",
+  "codigo": "def mejor_semana(km, dias):\n    suma = sum(km[:dias])\n    mejor = suma\n    for i in range(dias, len(km)):\n        suma = suma + km[i] - km[i - dias]\n        mejor = max(mejor, suma)\n    return mejor\n\nkm = [5, 2, 0, 7, 4, 9, 3, 6, 1, 8, 5, 5, 0, 10, 4, 3, 7, 9, 2, 6, 8, 1, 4, 0, 6, 3, 5, 2]\nprint(mejor_semana(km, 7))",
+  "visto": {
+   "dicho": "41\n",
+   "pasos": 70
+  }
+ },
+ "racha": {
+  "nombre": "Las canciones",
+  "codigo": "def racha(duran, cabe):\n    a = 0\n    suma = 0\n    mejor = 0\n    for b in range(len(duran)):\n        suma = suma + duran[b]\n        while suma > cabe:\n            suma = suma - duran[a]\n            a = a + 1\n        mejor = max(mejor, b - a + 1)\n    return mejor\n\nprint(racha([4, 3, 5, 2, 6, 3, 2, 4, 2, 5], 15))",
+  "visto": {
+   "dicho": "4\n",
+   "pasos": 65
+  }
+ }
+}

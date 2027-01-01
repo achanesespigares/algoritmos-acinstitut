@@ -130,7 +130,7 @@ El `sorted` de Python es estable.
 
 ## Conexiones
 
-- Partir, resolver cada parte y juntar sirve para mucho más que ordenar. Es el capítulo 10.
+- Partir, resolver cada parte y juntar sirve para mucho más que ordenar. Es el [capítulo 10](10-partir.md).
 - En [Repartir](08-reparte.md) también se parte en dos, pero ahí el trabajo se hace al partir.
 
 ```{anywidget} ../widgets/hilo.mjs

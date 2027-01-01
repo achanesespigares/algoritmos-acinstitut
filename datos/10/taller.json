@@ -1,0 +1,26 @@
+{
+ "torre": {
+  "nombre": "La torre",
+  "codigo": "def mueve(n, desde, hasta, otra):\n    if n == 0:\n        return\n    mueve(n - 1, desde, otra, hasta)\n    print(desde, '→', hasta)\n    mueve(n - 1, otra, hasta, desde)\n\nmueve(3, 'A', 'C', 'B')",
+  "visto": {
+   "dicho": "A → C\nA → B\nC → B\nA → C\nB → A\nB → C\nA → C\n",
+   "pasos": 46
+  }
+ },
+ "potencia": {
+  "nombre": "La potencia",
+  "codigo": "def potencia(x, n):\n    if n == 0:\n        return 1\n    mitad = potencia(x, n // 2)\n    if n % 2 == 0:\n        return mitad * mitad\n    return mitad * mitad * x\n\nprint(potencia(3, 13))\nprint(potencia(2, 100))",
+  "visto": {
+   "dicho": "1594323\n1267650600228229401496703205376\n",
+   "pasos": 51
+  }
+ },
+ "producto": {
+  "nombre": "Multiplicar",
+  "codigo": "def producto(a, b):\n    if a < 10 or b < 10:\n        return a * b\n    m = max(len(str(a)), len(str(b))) // 2\n    a1, a0 = divmod(a, 10 ** m)\n    b1, b0 = divmod(b, 10 ** m)\n    alto = producto(a1, b1)\n    bajo = producto(a0, b0)\n    todo = producto(a1 + a0, b1 + b0)\n    cruz = todo - alto - bajo\n    return alto * 10 ** (2 * m) + cruz * 10 ** m + bajo\n\nprint(producto(47, 86))\nprint(producto(12345678, 87654321))",
+  "visto": {
+   "dicho": "4042\n1082152022374638\n",
+   "pasos": 241
+  }
+ }
+}
