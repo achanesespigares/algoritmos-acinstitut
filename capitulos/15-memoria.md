@@ -123,6 +123,7 @@ Si las preguntas distintas son pocas, vale la pena. Si cada una sale una sola ve
 ## Conexiones
 
 - Partir y juntar no necesita libreta cuando los trozos son distintos. Si se repiten, sí.
+- La libreta es un diccionario: encuentra la página sin pasar las demás. Lo explica [Ir directo](18-cajones.md).
 - ¿Y si rellenas la libreta en orden, de la primera pregunta a la última? Es el [capítulo siguiente](16-tabla.md).
 
 ```{anywidget} ../widgets/hilo.mjs

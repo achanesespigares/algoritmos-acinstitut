@@ -98,7 +98,7 @@ li{{margin:.35em 0}}footer{{display:flex;justify-content:space-between;gap:20px;
 @media(max-width:860px){{main{{display:block}}header button{{display:block}}.pil{{display:none}}header{{padding:8px 14px;gap:10px}}header svg{{height:28px}}header strong{{margin-right:auto;font-size:16px;line-height:1.2}}nav{{display:none;position:static;max-height:none}}nav.on{{display:block}}nav a{{padding:11px 8px}}}}
 @media (prefers-reduced-motion:reduce){{*{{transition:none!important;animation:none!important}}}}
 </style></head><body>
-<header>{logo}<strong>Algoritmos</strong><span class="pil">Partes I, II y III</span><button>Capítulos</button></header>
+<header>{logo}<strong>Algoritmos</strong><span class="pil">Partes I a IV</span><button>Capítulos</button></header>
 <main><nav aria-label="Capítulos">{"".join(nav)}</nav><div>{"".join(arts)}</div></main>
 <script type="module">
 {" ".join(f'import {w} from "./widgets/{w}.mjs";' for w in WS)}

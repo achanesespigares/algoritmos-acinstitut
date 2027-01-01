@@ -10,9 +10,9 @@ Un algoritmo es una manera de resolver un problema que no depende de la suerte. 
 ```
 
 :::{note} Libro en preparación
-Están escritas las partes I, II y III, y se empieza por [qué me están pidiendo](capitulos/01-pregunta.md). Antes, si quieres, [cómo leer este libro](capitulos/00-como-leer.md).
+Están escritas las cuatro primeras partes, y se empieza por [qué me están pidiendo](capitulos/01-pregunta.md). Antes, si quieres, [cómo leer este libro](capitulos/00-como-leer.md).
 
-¿Ya sabes contar pasos? Ve directo a [buscar por mitades](capitulos/05-mitades.md) y a ordenar. ¿Ya sabes ordenar? La parte III son [siete ideas](capitulos/10-partir.md) que se repiten en problemas que no se parecen en nada.
+¿Ya sabes contar pasos? Ve directo a [buscar por mitades](capitulos/05-mitades.md) y a ordenar. ¿Ya sabes ordenar? La parte III son [siete ideas](capitulos/10-partir.md) que se repiten en problemas que no se parecen en nada. ¿Ya las conoces? La parte IV va de [dónde guardar las cosas](capitulos/17-pila.md) para que salgan solas.
 :::
 
 Serán 30 capítulos en siete partes:

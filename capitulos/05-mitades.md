@@ -140,7 +140,7 @@ Ahora `b` puede ser el sitio bueno, y por eso no se le resta 1. Python lo trae h
 ## Conexiones
 
 - En [Mezclar](07-mezcla.md) también se parte en dos, pero ahí hay que trabajar en las dos mitades. Aquí una se tira, y por eso sale tan barato.
-- En el capítulo 18 se encuentra un dato sin buscarlo: se va directo.
+- En [Ir directo](18-cajones.md) se encuentra un dato sin buscarlo.
 
 ```{anywidget} ../widgets/hilo.mjs
 {"hilos":[{"libro":"git","ruta":"/capitulos/revisar","texto":"`git bisect`: qué cambio estropeó el programa, entre dieciséis, preguntando por mitades."},{"libro":"cpp","ruta":"/capitulos/algoritmos","texto":"`lower_bound`: la frontera, ya hecha."},{"libro":"julia","ruta":"/capitulos/ecuaciones-optimizacion","texto":"La misma idea para resolver una ecuación."}]}

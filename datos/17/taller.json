@@ -1,0 +1,26 @@
+{
+ "cierra": {
+  "nombre": "Los paréntesis",
+  "codigo": "pareja = {\")\": \"(\", \"]\": \"[\", \"}\": \"{\"}\n\ndef bien(texto):\n    pila = []\n    for letra in texto:\n        if letra in \"([{\":\n            pila.append(letra)\n        elif letra in \")]}\":\n            if not pila or pila.pop() != pareja[letra]:\n                return False\n    return not pila\n\nprint(bien(\"f(x[2])\"))\nprint(bien(\"([)]\"))",
+  "visto": {
+   "dicho": "True\nFalse\n",
+   "pasos": 42
+  }
+ },
+ "cola": {
+  "nombre": "La cola",
+  "codigo": "from collections import deque\n\ncola = deque([\"Ana\", \"Luis\"])\ncola.append(\"Marta\")\nprint(\"pasa\", cola.popleft())\ncola.append(\"Pau\")\nwhile cola:\n    print(\"pasa\", cola.popleft())",
+  "visto": {
+   "dicho": "pasa Ana\npasa Luis\npasa Marta\npasa Pau\n",
+   "pasos": 12
+  }
+ },
+ "calor": {
+  "nombre": "El calor",
+  "codigo": "def espera(grados):\n    faltan = [0] * len(grados)\n    pila = []\n    for hoy in range(len(grados)):\n        while pila and grados[pila[-1]] < grados[hoy]:\n            dia = pila.pop()\n            faltan[dia] = hoy - dia\n        pila.append(hoy)\n    return faltan\n\nprint(espera([22, 19, 17, 18, 21, 16, 24, 20]))",
+  "visto": {
+   "dicho": "[6, 3, 1, 1, 2, 1, 0, 0]\n",
+   "pasos": 48
+  }
+ }
+}

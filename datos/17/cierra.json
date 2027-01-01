@@ -1,0 +1,151 @@
+[
+ {
+  "texto": "f(x[2])",
+  "bien": true,
+  "pasos": [
+   {
+    "i": 0,
+    "que": "nada",
+    "pila": []
+   },
+   {
+    "i": 1,
+    "que": "abre",
+    "pila": [
+     "("
+    ]
+   },
+   {
+    "i": 2,
+    "que": "nada",
+    "pila": [
+     "("
+    ]
+   },
+   {
+    "i": 3,
+    "que": "abre",
+    "pila": [
+     "(",
+     "["
+    ]
+   },
+   {
+    "i": 4,
+    "que": "nada",
+    "pila": [
+     "(",
+     "["
+    ]
+   },
+   {
+    "i": 5,
+    "que": "cierra",
+    "arriba": "[",
+    "pila": [
+     "("
+    ]
+   },
+   {
+    "i": 6,
+    "que": "cierra",
+    "arriba": "(",
+    "pila": []
+   },
+   {
+    "i": 7,
+    "que": "bien",
+    "pila": []
+   }
+  ]
+ },
+ {
+  "texto": "([)]",
+  "bien": false,
+  "pasos": [
+   {
+    "i": 0,
+    "que": "abre",
+    "pila": [
+     "("
+    ]
+   },
+   {
+    "i": 1,
+    "que": "abre",
+    "pila": [
+     "(",
+     "["
+    ]
+   },
+   {
+    "i": 2,
+    "que": "choca",
+    "arriba": "[",
+    "pila": [
+     "("
+    ]
+   }
+  ]
+ },
+ {
+  "texto": "((a)",
+  "bien": false,
+  "pasos": [
+   {
+    "i": 0,
+    "que": "abre",
+    "pila": [
+     "("
+    ]
+   },
+   {
+    "i": 1,
+    "que": "abre",
+    "pila": [
+     "(",
+     "("
+    ]
+   },
+   {
+    "i": 2,
+    "que": "nada",
+    "pila": [
+     "(",
+     "("
+    ]
+   },
+   {
+    "i": 3,
+    "que": "cierra",
+    "arriba": "(",
+    "pila": [
+     "("
+    ]
+   },
+   {
+    "i": 4,
+    "que": "falta",
+    "pila": [
+     "("
+    ]
+   }
+  ]
+ },
+ {
+  "texto": "a)(b",
+  "bien": false,
+  "pasos": [
+   {
+    "i": 0,
+    "que": "nada",
+    "pila": []
+   },
+   {
+    "i": 1,
+    "que": "sobra",
+    "pila": []
+   }
+  ]
+ }
+]

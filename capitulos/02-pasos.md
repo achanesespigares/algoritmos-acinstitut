@@ -142,6 +142,7 @@ Las cuatro familias, así escritas: O(log n), O(n), O(n²) y O(2ⁿ). Lo de dent
 
 - [Por mitades](05-mitades.md) cuenta de dónde sale la familia logarítmica. Ordenar cuesta un poco más que mirar cada dato una vez, y bastante menos que comparar todas las parejas: se ve en [Ordenar mezclando](07-mezcla.md).
 - «Mirar todos los grupos» es lo que hace el [capítulo 3](03-todo.md). Ya sabes por qué no llega muy lejos.
+- Con un conjunto, saber si algo ya está no recorre nada. Cómo puede ser: [Ir directo](18-cajones.md).
 - En [Elegir lo mejor cada vez](14-goloso.md), probar todas las maneras de dar el cambio es exponencial. Por eso son 23 pasos contra 26 755 millones.
 
 ```{anywidget} ../widgets/hilo.mjs

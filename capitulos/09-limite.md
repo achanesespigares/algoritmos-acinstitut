@@ -110,7 +110,7 @@ Empezando por la primera, cada pasada desharía la anterior.
 
 ## Conexiones
 
-- Que el dato diga solo dónde va es la idea del capítulo 18, «Ir directo».
+- Que el dato diga solo dónde va es la idea de [Ir directo](18-cajones.md).
 - El juez del [capítulo 3](03-todo.md) busca fallos en un programa. Aquí se ha dicho algo de **todos los programas** a la vez.
 
 ```{anywidget} ../widgets/hilo.mjs

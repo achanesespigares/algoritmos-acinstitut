@@ -1,0 +1,15 @@
+// podio.mjs · Los tres mejores de una lista que va llegando: el peor de ellos hace de portero (libro de Algoritmos · AC Institut)
+// Directiva: {"titulo":"…","etiqueta":"…","idea":"…","archivo":"datos/19/podio.json"}
+import { lee, trae, carga, avanza } from "./base.mjs";
+const CSS = `
+.pz-l{ display:flex; flex-wrap:wrap; gap:4px; } .pz-l span{ display:grid; place-items:center; width:40px; height:38px; border:2px solid var(--fila); background:#fff; color:var(--banda); font:600 15px/1 var(--mono); } .pz-l .va{ border-color:var(--acento); background:var(--acento); color:#fff; } .pz-l .no{ background:var(--fondo); text-decoration:line-through; } .pz-l .en{ border-color:var(--verde); background:var(--verdef); color:var(--tinta); }
+.pz-m{ display:flex; gap:8px; align-items:end; } .pz-m div{ display:grid; gap:5px; justify-items:center; font:600 13px/1.2 var(--titulo); min-width:84px; } .pz-m b{ display:grid; place-items:center; width:84px; height:56px; border:2px solid var(--verde); background:var(--verdef); font:700 21px/1 var(--mono); } .pz-m .po b{ border-color:var(--acento); background:var(--rosa); } .pz-m .po{ color:var(--acento); } .pz-m .hu b{ border:2px dashed var(--filete); background:#fff; } .pz-c{ font:600 15px/1.5 var(--titulo); }
+`;
+function monta(C, D, el) {
+  const L = D.numeros, P = D.pasos, K = D.k;
+  avanza(el, C, "podio", { n: P.length + 1, css: CSS, palabra: "Nota", dentro: '<div class="pz-l" role="img" aria-label="Las notas, en el orden en que llegan"></div><div class="pz-m"></div><p class="pz-c"></p>',
+    opciones: () => ({ si: "Entra", no: "No entra" }), acierto: k => k > K ? new Set([P[k - 1].entra ? "si" : "no"]) : null, pregunta: k => "Llega un " + L[k - 1] + ". El portero es el " + P[k - 2].mejores[0] + ". ¿Entra?",
+    nota: k => { if (!k) return "Llegan doce notas, de una en una. Solo guardas tres."; const p = P[k - 1]; return k <= K ? "Entra el " + p.x + ": todavía hay sitio." + (k === K ? " El más bajo, el " + p.mejores[0] + ", se pone **en la puerta**." : "") : (p.entra ? "El " + p.x + " gana al portero. Sale el " + p.sale + ", y ahora en la puerta está el " + p.mejores[0] + "." : "El " + p.x + " no gana al portero, el " + p.mejores[0] + ". **Una comparación, y fuera.**") + (k === P.length ? " **Se acabó.** Los tres mejores: " + p.mejores.slice().reverse().join(", ").replace(/, (\d+)$/, " y $1") + "." : ""); },
+    pinta(q, k, tapado) { const M = k ? (P[tapado ? k - 2 : k - 1] || { mejores: [] }).mejores : []; q(".pz-l").innerHTML = L.map((x, i) => '<span class="' + (i === k - 1 ? "va" : i < k ? M.includes(x) ? "en" : "no" : "") + '">' + x + "</span>").join(""); q(".pz-m").innerHTML = [...Array(K).keys()].map(i => i < M.length ? '<div class="' + (i || M.length < K ? "" : "po") + '"><b>' + M[i] + "</b>" + (i || M.length < K ? "Dentro" : "El portero") + "</div>" : '<div class="hu"><b></b>Libre</div>').join(""); q(".pz-c").textContent = "Han entrado: " + P.slice(0, tapado ? k - 1 : k).filter(p => p.entra).length + " de " + (tapado ? k - 1 : k); } });
+}
+export default { render({ model, el }) { const C = lee(model, ["archivo"]); carga(el, trae(C.archivo), D => monta(C, D, el)); } };

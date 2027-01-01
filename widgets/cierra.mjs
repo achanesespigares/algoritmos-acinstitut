@@ -1,0 +1,19 @@
+// cierra.mjs · Comprobar los paréntesis con una pila, letra a letra (libro de Algoritmos · AC Institut)
+// Directiva: {"titulo":"…","etiqueta":"…","idea":"…","archivo":"datos/17/cierra.json"}
+import { esc, lee, trae, carga, avanza } from "./base.mjs";
+const CSS = `
+.mv-b[aria-pressed="true"] code{ background:transparent; color:inherit; }
+.cq-l{ display:flex; flex-wrap:wrap; gap:4px; } .cq-l span{ display:grid; place-items:center; width:38px; height:44px; border:2px solid var(--fila); background:#fff; color:var(--banda); font:600 19px/1 var(--mono); } .cq-l .ya{ border-color:var(--verde); background:var(--verdef); color:var(--tinta); } .cq-l .va{ border-color:var(--acento); background:var(--acento); color:#fff; } .cq-l .mal{ border-color:var(--acento); background:var(--rosa); color:var(--tinta); }
+.cq-p{ display:flex; flex-direction:column; justify-content:flex-end; gap:4px; width:120px; min-height:150px; } .cq-p span{ display:grid; place-items:center; height:34px; border:2px solid var(--tinta); background:#fff; font:600 18px/1 var(--mono); } .cq-p .cima{ border-color:var(--acento); background:var(--rosa); } .cq-p h6{ margin:0; padding-top:5px; border-top:3px solid var(--tinta); text-align:center; font:600 13.5px/1.3 var(--titulo); }
+`;
+const PAR = { ")": "(", "]": "[", "}": "{" }, CI = { "(": ")", "[": "]", "{": "}" };
+function monta(C, D, el, i = 0) {
+  const T = D[i], L = [...T.texto], P = T.pasos, x = c => "`" + c + "`", fin = p => p.i >= L.length;
+  avanza(el, C, "cierra" + i, { n: P.length + 1, css: CSS, palabra: "Letra", antes: '<div class="mv-tabs mv-fila" role="group" aria-label="Qué texto">' + D.map((t, k) => '<button type="button" class="mv-b" data-c="' + k + '" aria-pressed="' + (k === i) + '"><code>' + esc(t.texto) + "</code></button>").join("") + "</div>", dentro: '<div class="cq-l" role="img" aria-label="El texto, letra a letra"></div><div class="cq-p"></div>',
+    opciones: () => ({ si: "Sí", no: "No" }), acierto: k => { if (!k) return null; const p = P[k - 1]; return p.que === "nada" || p.que === "abre" ? null : new Set([p.que === "cierra" || p.que === "bien" ? "si" : "no"]); },
+    pregunta: k => fin(P[k - 1]) ? "Se ha acabado el texto. ¿Está bien?" : "Llega " + x(L[P[k - 1].i]) + ". ¿Encaja con lo que hay encima de la pila?",
+    nota: k => { if (!k) return "La pila está vacía. Ve letra a letra."; const p = P[k - 1], c = L[p.i]; return { nada: x(c || "") + " no es un paréntesis. Nada que hacer.", abre: "Se abre " + x(c || "") + ". **Encima de la pila.** Habrá que cerrarlo antes que los de debajo.", cierra: "Se cierra con " + x(c || "") + ". Encima está " + x(p.arriba || "") + ": **es su pareja**. Fuera los dos.", choca: "Se cierra con " + x(c || "") + ", pero encima está " + x(p.arriba || "") + ", que esperaba " + x(CI[p.arriba] || "") + ". **Está mal**, y no hace falta seguir.", sobra: "Se cierra con " + x(c || "") + ", y la pila está vacía. **Está mal**: nadie lo había abierto.", bien: "Se acabó el texto y la pila está vacía. **Está bien.**", falta: "Se acabó el texto y en la pila queda " + p.pila.map(x).join(" ") + ". **Está mal**: falta cerrarlo." }[p.que]; },
+    pinta(q, k, tapado) { const p = k ? P[k - 1] : { i: -1, pila: [] }, v = tapado ? (k > 1 ? P[k - 2].pila : []) : p.pila, mal = !tapado && (p.que === "choca" || p.que === "sobra"); q(".cq-l").innerHTML = L.map((c, j) => '<span class="' + (j === p.i ? mal ? "mal" : "va" : j < p.i ? "ya" : "") + '">' + esc(c) + "</span>").join(""); q(".cq-p").innerHTML = v.slice().reverse().map((c, j) => '<span class="' + (j ? "" : "cima") + '">' + esc(c) + "</span>").join("") + "<h6>La pila</h6>"; } });
+  el.querySelectorAll("[data-c]").forEach(z => z.addEventListener("click", () => monta(C, D, el, +z.dataset.c)));
+}
+export default { render({ model, el }) { const C = lee(model, ["archivo"]); carga(el, trae(C.archivo), D => monta(C, D, el)); } };

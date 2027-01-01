@@ -1,0 +1,34 @@
+{
+ "cajones": {
+  "nombre": "Los cajones",
+  "codigo": "cajones = [[] for _ in range(8)]\n\ndef cajon(clave):\n    numero = 0\n    for letra in clave:\n        numero = numero * 37 + ord(letra)\n    return numero % len(cajones)\n\ndef guarda(clave, valor):\n    for pareja in cajones[cajon(clave)]:\n        if pareja[0] == clave:\n            pareja[1] = valor\n            return\n    cajones[cajon(clave)].append([clave, valor])\n\ndef busca(clave):\n    for suya, valor in cajones[cajon(clave)]:\n        if suya == clave:\n            return valor\n    return None\n\nfor nombre, nota in [(\"Ana\", 7), (\"Luis\", 5), (\"Marta\", 9), (\"Pau\", 6), (\"Zoe\", 8)]:\n    guarda(nombre, nota)\nprint(busca(\"Marta\"), busca(\"Nora\"))\nprint(cajones)",
+  "visto": {
+   "dicho": "9 None\n[[['Ana', 7]], [['Luis', 5], ['Marta', 9]], [['Pau', 6], ['Zoe', 8]], [], [], [], [], []]\n",
+   "pasos": 174
+  }
+ },
+ "pareja": {
+  "nombre": "El vale",
+  "codigo": "def pareja(precios, vale):\n    vistos = set()\n    for precio in precios:\n        if vale - precio in vistos:\n            return vale - precio, precio\n        vistos.add(precio)\n    return None\n\nprint(pareja([14, 3, 26, 11, 8, 22, 17, 5], 28))",
+  "visto": {
+   "dicho": "(11, 17)\n",
+   "pasos": 24
+  }
+ },
+ "cuenta": {
+  "nombre": "Contar palabras",
+  "codigo": "cuenta = {}\nfor palabra in \"el perro y el gato y el loro\".split():\n    cuenta[palabra] = cuenta.get(palabra, 0) + 1\n\nprint(cuenta)\nprint(max(cuenta, key=cuenta.get))",
+  "visto": {
+   "dicho": "{'el': 3, 'perro': 1, 'y': 2, 'gato': 1, 'loro': 1}\nel\n",
+   "pasos": 20
+  }
+ },
+ "perdida": {
+  "nombre": "La ficha perdida",
+  "codigo": "cajones = [[] for _ in range(8)]\n\ndef cajon(nombre):\n    numero = 0\n    for letra in nombre:\n        numero = numero * 37 + ord(letra)\n    return numero % len(cajones)\n\ndef esta(nombre):\n    for guardada in cajones[cajon(nombre)]:\n        if guardada[\"nombre\"] == nombre:\n            return True\n    return False\n\nficha = {\"nombre\": \"Ana\"}\ncajones[cajon(\"Ana\")].append(ficha)\nprint(\"Ana:\", esta(\"Ana\"))\n\nficha[\"nombre\"] = \"Eva\"\nprint(\"Ana:\", esta(\"Ana\"))\nprint(\"Eva:\", esta(\"Eva\"))",
+  "visto": {
+   "dicho": "Ana: True\nAna: False\nEva: False\n",
+   "pasos": 62
+  }
+ }
+}

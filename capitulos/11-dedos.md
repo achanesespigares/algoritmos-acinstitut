@@ -127,6 +127,7 @@ La idea sirve siempre que puedas decir «si fijo una cosa, lo que queda ya lo s�
 
 - [Ordenar mezclando](07-mezcla.md) también usa dos dedos, uno en cada montón. Tampoco vuelven atrás.
 - El de detrás no se arrepiente nunca, como el [goloso](14-goloso.md). Aquí se puede, porque lo que suelta ya no le sirve a nadie.
+- ¿Y si los precios no están ordenados? También se puede, pero de otra manera: [yendo directo](18-cajones.md).
 
 ```{anywidget} ../widgets/hilo.mjs
 {"hilos":[{"libro":"sql","ruta":"/capitulos/ventanas","texto":"Una media móvil: la ventana que se desliza, pedida en una línea."},{"libro":"go","ruta":"/capitulos/slices","texto":"Una ventana a una lista, sin copiar nada."}]}

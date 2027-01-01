@@ -337,4 +337,104 @@ def tarde(c): return [(-b, -a) for a, b in c]
 az = H.random.Random(7); D = [H.dia(az) for _ in range(3000)]; vale("capítulo 14: soluciones 6 y 7", 6 + 5 > 10 == 5 + 5 and 30 < 20 + 20 and all(len(H.elige(tarde(d), "acaba")) == H.la_mejor(d) for d in D))
 chico = lambda m: max(k for k in range(1, 200) if B(k, S) == (B(k, [x for x in S if x < m]) or 0)); vale("capítulo 14: solución 8", (chico(10), chico(5), chico(2)) == (9, 4, 1))
 
+# Parte IV: dónde guardar las cosas
+import collections, functools, heapq, subprocess; import datos4 as Y
+for f, h in Y.DATOS.items(): vale(f"{f} es lo que sale hoy", js(f) == json.loads(json.dumps(h())))
+def esta(f, *cuales):      # el capítulo enseña esas funciones del programa tal cual
+    c = Y.cod(f); return all((m := re.search(rf"^def {x}\(.*?(?=\n\n(?! )|\Z)", c, re.S | re.M)) and m[0] in T for x in cuales)
+LET = dict(zip(range(13), "cero uno dos tres cuatro cinco seis siete ocho nueve diez once doce".split())); es1 = lambda x, k=1: f"{x:.{k}f}".replace(".", ",").replace(",0", "") if k else str(round(x))
+def sol(k): return re.search(rf"^{k}\. (.*(?:\n(?!\d+\. |::::|$).*)*)", T.split("## Solucionario")[1], re.M)[1]
+enun = lambda k: re.search(rf"^{k}\. (.*(?:\n(?!\d+\. |::::|$).*)*)", T.split("## Ejercicios")[1].split("## Solucionario")[0], re.M)[1]
+# Capítulo 17: el último, o el primero
+T = lee("capitulos/17-pila.md"); W = {w: conf(T, w)[0] for w in ("deshacer", "cierra", "turnos", "calor")}; bien = Y.programa("17/cierra")["bien"]; TU = W["turnos"]; cola17, pila17 = (Y.turnos(TU["llegan"], TU["dura"], u) for u in (False, True)); ESP = [max(x[2] for x in t) for t in (cola17, pila17)]
+vale("capítulo 17: los programas del texto", esta("17/cierra", "bien") and esta("17/calor", "espera") and Y.cod("17/cierra").split("\n")[0] in T)
+def por_dentro(t):      # otra manera de saber si está bien cerrado: quitar parejas hasta que no queden
+    t = re.sub(r"[^()\[\]{}]", "", t)
+    while (u := re.sub(r"\(\)|\[\]|\{\}", "", t)) != t: t = u
+    return not t
+vale("capítulo 17: los paréntesis", all(bien("".join(x)) == por_dentro("".join(x)) for n in range(7) for x in H.itertools.product("()[]", repeat=n)) and bien("f(x[2])") and not bien("([)]") and "`f(x[2])`" in T and "`([)]`" in T and [x["texto"] for x in js("datos/17/cierra.json")] == Y.TEXTOS)
+vale("capítulo 17: los turnos", [sum(x[2] for x in t) / len(t) for t in (cola17, pila17)] == [5, 5] and TU["nombres"][max(pila17, key=lambda x: x[2])[0]] == "Luis" and TU["llegan"] == list(range(len(TU["nombres"]))) and TU["dura"] == 3 and len(TU["nombres"]) == 6)
+CA, CL, ABA = Y.calor(Y.GRADOS)["pasos"][-1]["van"], Y.calor_lento(Y.GRADOS), list(range(1000, 0, -1)); palabras = W["deshacer"]["palabras"]
+frases("capítulo 17", "llega alguien cada minuto, y atender a cada uno son tres", "De media esperan lo mismo: 5 minutos", f"quien más espera está {ESP[0]} minutos. Con la pila, **{ESP[1]}, y es quien había llegado el segundo**", f"Con mil días que van refrescando son {miles(Y.calor_lento(ABA))} comparaciones", f"{LET[CA].capitalize()} comparaciones, y mirando hacia delante eran {'quince' if CL == 15 else '?'}. Con aquellos mil días, **{Y.calor(ABA)['pasos'][-1]['van']}**", f"Vaciar así una cola de {miles(10 ** 5)} cosas son **{miles(sum(range(10 ** 5)))} mudanzas**", "Las mismas seis personas" if len(TU["nombres"]) == 6 else "?", "Escribes cuatro palabras, deshaces dos y escribes otra")
+vale("capítulo 17: deshacer", len(palabras) >= 5 and len(set(palabras)) == len(palabras))
+def saca17(pila):
+    d, s = collections.deque(), []; q = lambda: s.append(d.pop() if pila else d.popleft())
+    for x in (1, 2, 3): d.append(x)
+    q(); d.append(4); q(); q(); return s
+ORD = Y.salidas(3); DP = Y.dos_pilas([1, 2, 3, None, 4, None, None, None])
+frases("capítulo 17", f"1. Con una pila, {'{}, {} y {}'.format(*saca17(True))}. Con una cola, {'{}, {} y {}'.format(*saca17(False))}", "2. Pila, cola y pila", "5. En el orden 3, 1, 2. Si", f"Los otros {LET[len(ORD)]} órdenes sí", "6. Llega a haber 100. Con las parejas seguidas, nunca más de 1", "así que son cuatro movimientos como mucho")
+vale("capítulo 17: soluciones", set(H.itertools.permutations((1, 2, 3))) - ORD == {(3, 1, 2)} and sol(3).startswith("`False`") and not bien("a)(b") and bien("hola") and "`a)(b`" in enun(3) and "Sin paréntesis, `True`" in sol(3) and max(len(p["pila"]) for p in Y.cierra("(" * 100 + ")" * 100)["pasos"]) == 100 and max(len(p["pila"]) for p in Y.cierra("()" * 100)["pasos"]) == 1 and DP == ([1, 2, 3, 4], 16) and "1, 2 y 3. Sacas uno, metes el 4 y sacas dos más" in enun(1))
+az17 = random.Random(17); vale("capítulo 17: el calor", all(Y.calor(g)["pasos"][-1]["faltan"] == [next((j - i for j in range(i + 1, len(g)) if g[j] > g[i]), 0) for i in range(len(g))] and Y.calor(g)["pasos"][-1]["van"] <= 2 * len(g) - 3 for g in [[az17.randint(5, 35) for _ in range(az17.randint(3, 40))] for _ in range(200)]) and W["calor"]["archivo"] == "datos/17/calor.json" and "nunca más de 2n" in T.replace("no hace nunca más de 2n", "nunca más de 2n"))
+vale("capítulo 17: los talleres", [x["ejemplos"] for x in conf(T, "taller")] == [["cierra", "cola"], ["calor"]] and [l.split()[1] for l in corre("17/cola").split("\n") if l] == ["Ana", "Luis", "Marta", "Pau"] and "pasa Marta" in corre("17/cola", ("print(\"pasa\", cola.popleft())\ncola.append", "print(\"pasa\", cola.pop())\ncola.append")).split("\n")[0] and "un 0 quiere decir" in T.lower())
+frases("capítulo 17, enunciados", "En una pila entran 1, 2 y 3, en ese orden, y puedes sacar cuando quieras", "Cien paréntesis que abren, y después cien que cierran", "no hace nunca más de 2n comparaciones", "Si el 3 sale el primero, es que los otros dos siguen dentro, y el 2 está encima del 1")
+# Capítulo 18: ir directo
+T = lee("capitulos/18-cajones.md"); W = {w: conf(T, w)[0] for w in ("cajon", "llena")}; PAL = W["cajon"]["palabras"]; suma = [Y.cajon(p, 10) for p in PAL]; por37 = [Y.cajon(p, 10, "por37") for p in PAL]; letras = lambda p: [Y.letra(c) for c in p]; LL = {(n, d): Y.llena(n, d) for n in (512, 1000) for d in (False, True)}; MILLON = Y.llena(10 ** 6, True); mit = lambda n: n.bit_length()
+def choca18(n, veces=20000, az=random.Random(365)): return sum(len({az.randrange(365) for _ in range(n)}) < n for _ in range(veces)) / veces
+vale("capítulo 18: los programas del texto", esta("18/cajones", "guarda", "busca") and esta("18/pareja", "pareja"))
+vale("capítulo 18: la cuenta del dibujo", "".join(re.findall(r"([a-z]) \d+", T.split("| **1 ·**")[1].split("\n")[0])) == "saco" and f"s {letras('s')[0]} + a {letras('a')[0]} + c {letras('c')[0]} + o {letras('o')[0]} = {sum(letras('saco'))}" in T and f"La última cifra: el {Y.cajon('saco', 10)}" in T and len({"".join(sorted(p)) for p in PAL}) == 1 and set(suma) == {8})
+frases("capítulo 18", f"Salen el {por37[0]}, el {por37[1]}, el {por37[2]}, el {por37[3]} y otra vez el {por37[4]}", f"son {'diez' if mit(1000) == 10 else '?'} preguntas, y antes hay que ordenarlos", f"Con 23 personas ya pasa más de la mitad de las veces: el {es1(100 * Y.choque(23))} %. Con 57, el {es1(100 * Y.choque(57))} %. Y hay 365 cajones", f"Con 512 en ocho cajones hay que mirar {es1(LL[512, False]['media'])} de media. Si los cajones se doblan cuando hace falta, {es1(LL[512, True]['media'])}.", f"| 1000 | 1000 | {mit(1000)} | **{LL[1000, True]['peor']}** |", f"| {miles(10 ** 6)} | {miles(10 ** 6)} | {mit(10 ** 6)} | **{MILLON['peor']}** |", f"solo pasa de {LET[LL[1000, True]['peor']]} a {LET[MILLON['peor']]}", "Hay mil veces más nombres", f"Probar todas las parejas son {miles(tod(1000))}", f"| Añadir ocho cajones | {miles(sum(range(8, 1000, 8)))} |", f"| Doblar | **{Y.mudanzas(1000)}** |", "las mudanzas son 8 + 16 + 32 + … + 512")
+vale("capítulo 18: los cumpleaños", Y.choque(22) < .5 < Y.choque(23) and all(abs(choca18(n) - Y.choque(n)) < .02 for n in (23, 30, 57)) and sum(8 * 2 ** j for j in range(7)) == Y.mudanzas(1000) == 1016 < 2 * 512 and all(8 * 2 ** k == sum(8 * 2 ** j for j in range(k)) + 8 for k in range(1, 7)))
+vale("capítulo 18: los nombres del visualizador", W["llena"]["tallas"][-1] == 512 and len(set(Y.nombres(2000))) == 2000 and LL[1000, True]["cajones"] == 1024 and MILLON["cajones"] == 2 ** 20 and sum(MILLON["reparto"]) == 10 ** 6)
+CJ = Y.programa("18/cajones"); az18 = random.Random(18); DIC = {}
+for _ in range(600): k, v = az18.choice(Y.nombres(200)), az18.randrange(100); CJ["guarda"](k, v); DIC[k] = v
+vale("capítulo 18: el diccionario a mano hace lo mismo que el de Python", all(CJ["busca"](k) == DIC.get(k) for k in Y.nombres(260)) and sum(map(len, CJ["cajones"])) == len(DIC) and corre("18/cajones").startswith("9 None") and "ocho" in T and "range(8)" in Y.cod("18/cajones") and corre("18/cajones", ("range(8)", "range(2)")).startswith("9 None"))
+vale("capítulo 18: el vale", all(bool(Y.programa("18/pareja")["pareja"](l, v)) == bool(par11(l, v)) for s in range(40) for l in [random.Random(s).sample(range(1, 40), 9)] for v in range(5, 70, 3)) and sorted(eval(Y.cod("18/pareja").split("print(pareja(")[1].split(", 28")[0])) == PX and "vale de 28 €" in T and corre("18/pareja").strip() == "(11, 17)")
+vale("capítulo 18: la grieta", corre("18/perdida").split("\n")[:3] == ["Ana: True", "Ana: False", "Eva: False"] and corre("18/perdida", ('ficha["nombre"] = "Eva"', 'cajones[cajon("Ana")].remove(ficha)\nficha["nombre"] = "Eva"\ncajones[cajon("Eva")].append(ficha)')).split("\n")[:3] == ["Ana: True", "Ana: False", "Eva: True"] and corre("18/cuenta").strip().endswith("el"))
+try: {[1]: 2}; lista = False
+except TypeError: lista = True
+E1 = ["sol", "los", "luna"]; vale("capítulo 18: soluciones", lista and "da `TypeError`" in T and all(f"«{p}»" in enun(1) for p in E1) and {tuple(sorted(p)) for p in PAL} == {tuple("acos")} and "dan `acos`" in sol(4) and all(f"«{p}»" in sol(4) for p in PAL) and all(Y.cajon(p, 10) == functools.reduce(lambda s, c: s * 31 + Y.letra(c), p, 0) % 10 for p in PAL + E1) and not (100 <= 8 * 12) and 100 - 8 * 12 == 4 and -(-100 // 8) == 13 and sol(6).startswith("La b y la c"))
+frases("capítulo 18", "1. Al {}, al {} y al {}. Las sumas son {}, {} y {}".format(*[Y.cajon(p, 10) for p in E1], *[sum(letras(p)) for p in E1]), f"Probando todas las parejas son {miles(tod(1000))}", "3. Mil, una por número", f"5. Tiene {-(-100 // 8)}. Con 12 en cada uno caben 96, y sobran 4", f"7. El {es1(100 * Y.choque(30))} %. Es 1 menos", f"hasta {365 - 29}/365", "Un número y 31 veces ese número acaban en la misma cifra")
+frases("capítulo 18, enunciados", "La a vale 1, la b vale 2, y la z, 26", "Hay 100 nombres en 8 cajones", "Hay 30 alumnos", "multiplica por 31 en vez de por 37", "Multiplicar por 37 antes de sumar cada letra", "365/365 · 364/365 · 363/365… y así")
+# Capítulo 19: siempre el más urgente
+T = lee("capitulos/19-monton.md"); W = {w: conf(T, w)[0] for w in ("monton", "podio", "adivina")}; PO = js("datos/19/podio.json"); az19 = random.Random(19); filas = lambda n: n.bit_length(); ent10 = lambda n: Y.entran(n, 10)
+vale("capítulo 19: los programas del texto", esta("19/monton", "mete", "saca") and Y.es_monton(W["monton"]["monton"]) and len(set(W["monton"]["monton"] + W["monton"]["entran"])) == 10 and eval(corre("19/monton").split("\n")[0]) == W["monton"]["monton"])
+vale("capítulo 19: el montón ordena, y no compara más de lo que dice la tabla", all(Y.ordena(l) == sorted(l) for l in [[az19.randrange(50) for _ in range(az19.randint(1, 60))] for _ in range(200)]) and eval(corre("19/monton").split("\n")[1]) == [1, 3, 4, 7, 8, 9])
+def cuesta(n):      # meter el que hace n y sacar uno de n, en montones al azar y en el peor de los casos
+    m = Y.uno_a_uno(az19.sample(range(1, 10 ** 7), n - 1)); a = Y.compara(Y.MO["mete"], m, Y.N(0))[0]; assert Y.es_monton(m)
+    return a, max(Y.compara(Y.MO["saca"], Y.uno_a_uno(az19.sample(range(1, 10 ** 7), n)))[0] for _ in range(5))
+c19 = cuesta(1000); vale("capítulo 19: lo que cuesta", c19[0] == Y.sube_max(1000) and c19[1] <= Y.baja_max(1000) and Y.compara(Y.MO["saca"], Y.uno_a_uno(range(1000)))[0] in range(15, 19))
+GO = [Y.compara(Y.de_golpe, l)[0] for l in [list(range(1000, 0, -1)), list(range(1000))] + [az19.sample(range(10 ** 6), 1000) for _ in range(20)]]; alturas = sum(filas(1000 // i) - 1 if 1000 // i else 0 for i in range(1, 1001))
+def alto(i, n):      # cuántas filas tiene por debajo el puesto i de un montón de n
+    h = 0
+    while 2 * i + 1 < n: i = 2 * i + 1; h += 1
+    return h
+ALT = [alto(i, 1000) for i in range(1000)]; vale("capítulo 19: de golpe", 2 * sum(ALT) < 2000 and max(GO) <= 2 * sum(ALT) and Y.compara(Y.uno_a_uno, range(1000, 0, -1))[0] == sum(map(Y.sube_max, range(1, 1001))) and ALT.count(0) == 500 and ALT.count(1) == 250 and 120 <= ALT.count(2) <= 125 and ALT.count(max(ALT)) == 1 and all(Y.es_monton(Y.de_golpe(az19.sample(range(99), n))) for n in range(1, 60)))
+frases("capítulo 19", f"Con mil tareas hay {LET[filas(1000)]} filas. Con un millón, {'veinte' if filas(10 ** 6) == 20 else '?'}", f"| 1000 | 999 | {Y.sube_max(1000)} | {Y.baja_max(1000)} |", f"| {miles(10 ** 6)} | {miles(10 ** 6 - 1)} | {Y.sube_max(10 ** 6)} | **{Y.baja_max(10 ** 6)}** |", f"Ordenarlas todas son [más de {V.minimo_grande(10 ** 6) // 10 ** 6} millones](09-limite.md)", f"en el peor de los casos, son {sum(map(Y.sube_max, range(1, 1001)))} comparaciones", "Son menos de 2000, pase lo que pase", f"Lo normal son unas {round(ent10(10 ** 4))}", f"Aquí se guardan {LET[PO['k']]}", "Debajo del puesto `i` están el `2i + 1` y el `2i + 2`. Encima, el `(i - 1) // 2`", "y no 18" if V.minimo_grande(10 ** 6) // 10 ** 6 == 18 else "?")
+AD = W["adivina"]; vale("capítulo 19: los diez mejores", AD["opciones"][AD["acierto"]] == "Unas 125" and round(ent10(10 ** 6)) == 125 == AD["barras"][1]["n"] and AD["barras"][1]["texto"] == "125" and AD["barras"][0]["n"] == AD["maximo"] == 10 ** 6 and 10 / 1000 == 1 / 100 and 10 / 10 ** 6 == 1 / 10 ** 5 and "entre todas son unas 125" in AD["nota"] and "una vez de cada cien" in AD["nota"] and "una de cada cien mil" in AD["nota"] and PO["pasos"][-1]["mejores"] == sorted(PO["numeros"])[-3:] and corre("19/diez").strip() == "han entrado 90" and "10_000" in Y.cod("19/diez"))
+def media10(n, veces):      # cuántas entran de verdad en las diez mejores, probando
+    t = 0
+    for _ in range(veces):
+        m = []
+        for i in range(n):
+            x = az19.random()
+            if len(m) < 10: heapq.heappush(m, x); t += 1
+            elif x > m[0]: heapq.heapreplace(m, x); t += 1
+    return t / veces
+vale("capítulo 19: cuántas entran, probando", abs(media10(1000, 400) - ent10(1000)) < 1.5)
+vale("capítulo 19: la grieta", corre("19/cambia").split() == ["1", "1", "1"] and corre("19/cambia", ("tareas[3] = 0", "heapq.heappush(tareas, 0)")).split() == ["1", "0", "0"] and "la de 1 día" in T and "tareas = [1, 4, 3, 9, 5]" in Y.cod("19/cambia") and "cambias el 9 por un 0" in T)
+def mete19(l): m = []; [Y.MO["mete"](m, x) for x in l]; return m
+M2 = [eval(x) for x in re.findall(r"`(\[[\d, ]+\])`", enun(2))]; TODOS = [(1,) + p for p in H.itertools.permutations(range(2, 8)) if Y.es_monton((1,) + p)]
+hojas = {m.index(15) for m in [mete19(az19.sample(range(1, 16), 15)) for _ in range(400)]}
+frases("capítulo 19", f"1. `{mete19([5, 3, 8, 1])}`", f"2. El primero sí. El segundo no: debajo del {M2[1][2]} hay un {M2[1][5]}", f"4. En {len(hojas)}, los de la fila de abajo", "5. Una. Se compara", f"7. Unas {round(ent10(1000))}. Las diez primeras", "6. La primera de cada lista")
+vale("capítulo 19: soluciones", [Y.es_monton(m) for m in M2] == [True, False] and (M2[1][2], M2[1][5]) == (5, 4) and hojas == set(range(7, 15)) and {m.index(2) for m in TODOS} == {1, 2} and {m.index(3) for m in TODOS} == {1, 2, 3, 4, 5, 6} and all(m.index(3) in (3 - m.index(2), 2 * m.index(2) + 1, 2 * m.index(2) + 2) for m in TODOS) and Y.compara(Y.MO["mete"], [Y.N(4)] * 1000, Y.N(4))[0] == 1 and "entran 5, 3, 8 y 1, en ese orden" in enun(1) and "Hay 15 tareas distintas" in enun(4) and "Llegan mil notas" in enun(7))
+def enmedio(l):      # dos montones: la mitad pequeña, con el mayor arriba, y la grande, con el menor
+    a, b, s = [], [], []
+    for x in l:
+        heapq.heappush(a, -x); heapq.heappush(b, -heapq.heappop(a))
+        if len(b) > len(a): heapq.heappush(a, -heapq.heappop(b))
+        s.append(-a[0])
+    return s
+vale("capítulo 19: el de en medio y las cien listas", all(enmedio(l) == [sorted(l[:i])[(i - 1) // 2] for i in range(1, len(l) + 1)] for l in [[az19.randrange(99) for _ in range(30)] for _ in range(50)]) and list(heapq.merge(*[sorted(az19.sample(range(999), 5)) for _ in range(100)])) is not None)
+frases("capítulo 19, enunciados", "El 3 sube por encima del 5. El 8 se queda. El 1 sube dos veces", "10 + 10/11 + 10/12 + … + 10/1000", "la que era para dentro de 9 días es para hoy", "El 0 está abajo", "Tienes cien listas ordenadas")
+# Parte IV: las cuentas que hace la propia página son las mismas
+NODO4 = """const [t, c, l, m] = JSON.parse(process.argv[1]); const A = await import("./widgets/turnos.mjs"), B = await import("./widgets/cajon.mjs"), C = await import("./widgets/cumple.mjs"), D = await import("./widgets/llena.mjs"), E = await import("./widgets/monton.mjs");
+const fin = s => { let k = 0; while (s.modo && k++ < 99) s = E.paso(s); return [s.m, s.c]; };
+console.log(JSON.stringify([t.map(x => [0, 1].map(u => A.atiende(x[0], x[1], u))), c.map(p => ["suma", "por"].map(r => B.numero(B.limpia(p), r))), [5, 23, 57].map(C.choque), [C.fecha(0), C.fecha(58), C.fecha(59), C.fecha(364)], l.map(n => [0, 1].map(d => { const r = D.reparte(n, d); return [r.cajones, r.media, r.peor, r.reparto]; })), D.nombres(20), m.map(x => [fin(E.entra(x[0], x[1])), fin(E.sale(x[0]))])]))"""
+tt = [[TU["llegan"], TU["dura"]], [[0, 0, 1, 9, 9, 10], 2]]; mm = [[[int(x) for x in Y.uno_a_uno([az19.randrange(40) for _ in range(k)])], az19.randrange(40)] for k in range(1, 12)]; ll4 = [8, 32, 128, 512]
+s4 = subprocess.run(["node", "--input-type=module", "-e", NODO4, json.dumps([tt, PAL + ["Ñandú"], ll4, mm])], cwd=RAIZ, capture_output=True, text=True); s4 = json.loads(s4.stdout or "null")
+def una19(m, x):
+    a = [Y.N(v) for v in m]; c1, _ = Y.compara(Y.MO["mete"], a, Y.N(x)); b = [Y.N(v) for v in m]; c2, _ = Y.compara(Y.MO["saca"], b); return [[list(map(int, a)), c1], [list(map(int, b)), c2]]
+vale("parte IV: los visualizadores hacen la misma cuenta que Python", s4 and s4[0] == [[Y.turnos(*x, u) for u in (False, True)] for x in tt] and s4[1] == [[sum(letras(p)), functools.reduce(lambda s, c: s * 37 + Y.letra(c), p, 0)] for p in PAL + ["nandu"]] and all(abs(a - Y.choque(n)) < 1e-9 for a, n in zip(s4[2], (5, 23, 57))) and s4[3] == ["1 de enero", "28 de febrero", "1 de marzo", "31 de diciembre"] and all(a[:3] == [r["cajones"], r["media"], r["peor"]] and a[3] == r["reparto"] for x, n in zip(s4[4], ll4) for a, r in zip(x, (Y.llena(n, False), Y.llena(n, True)))) and s4[5] == Y.nombres(20) and [[x[0][0], x[1][0]] for x in s4[6]] == [[una19(*x)[0][0], una19(*x)[1][0]] for x in mm])
+vale("parte IV: los visualizadores cuentan las mismas comparaciones", s4 and [[x[0][1], x[1][1]] for x in s4[6]] == [[una19(*x)[0][1], una19(*x)[1][1]] for x in mm])
+
 print("\n".join(mal) if mal else "Todo bien: " + ", ".join(f"{v} {k}" for k, v in n.items())); sys.exit(bool(mal))

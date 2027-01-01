@@ -1,0 +1,26 @@
+{
+ "monton": {
+  "nombre": "El montón",
+  "codigo": "def mete(monton, x):\n    monton.append(x)\n    i = len(monton) - 1\n    while i > 0 and monton[i] < monton[(i - 1) // 2]:\n        padre = (i - 1) // 2\n        monton[i], monton[padre] = monton[padre], monton[i]\n        i = padre\n\ndef saca(monton):\n    primero = monton[0]\n    ultimo = monton.pop()\n    if monton:\n        monton[0] = ultimo\n        i = 0\n        while 2 * i + 1 < len(monton):\n            hijo = 2 * i + 1\n            if hijo + 1 < len(monton) and monton[hijo + 1] < monton[hijo]:\n                hijo = hijo + 1\n            if monton[i] <= monton[hijo]:\n                break\n            monton[i], monton[hijo] = monton[hijo], monton[i]\n            i = hijo\n    return primero\n\nmonton = []\nfor dias in [9, 4, 7, 1, 8, 3]:\n    mete(monton, dias)\nprint(monton)\nprint([saca(monton) for _ in range(6)])",
+  "visto": {
+   "dicho": "[1, 4, 3, 9, 8, 7]\n[1, 3, 4, 7, 8, 9]\n",
+   "pasos": 127
+  }
+ },
+ "diez": {
+  "nombre": "Los diez mejores",
+  "codigo": "import heapq, random\n\nrandom.seed(19)\nmejores = []\nentran = 0\nfor _ in range(10_000):\n    puntos = random.random()\n    if len(mejores) < 10:\n        heapq.heappush(mejores, puntos)\n        entran = entran + 1\n    elif puntos > mejores[0]:\n        heapq.heapreplace(mejores, puntos)\n        entran = entran + 1\n\nprint(\"han entrado\", entran)",
+  "visto": {
+   "dicho": "han entrado 90\n",
+   "pasos": 40176
+  }
+ },
+ "cambia": {
+  "nombre": "La grieta",
+  "codigo": "import heapq\n\ntareas = [1, 4, 3, 9, 5]\nprint(tareas[0])\n\ntareas[3] = 0\nprint(tareas[0])\nprint(heapq.heappop(tareas))",
+  "visto": {
+   "dicho": "1\n1\n1\n",
+   "pasos": 6
+  }
+ }
+}

@@ -1,0 +1,136 @@
+{
+ "k": 3,
+ "numeros": [
+  41,
+  67,
+  23,
+  58,
+  35,
+  72,
+  19,
+  64,
+  70,
+  12,
+  88,
+  55
+ ],
+ "pasos": [
+  {
+   "x": 41,
+   "entra": true,
+   "sale": null,
+   "mejores": [
+    41
+   ]
+  },
+  {
+   "x": 67,
+   "entra": true,
+   "sale": null,
+   "mejores": [
+    41,
+    67
+   ]
+  },
+  {
+   "x": 23,
+   "entra": true,
+   "sale": null,
+   "mejores": [
+    23,
+    41,
+    67
+   ]
+  },
+  {
+   "x": 58,
+   "entra": true,
+   "sale": 23,
+   "mejores": [
+    41,
+    58,
+    67
+   ]
+  },
+  {
+   "x": 35,
+   "entra": false,
+   "sale": null,
+   "mejores": [
+    41,
+    58,
+    67
+   ]
+  },
+  {
+   "x": 72,
+   "entra": true,
+   "sale": 41,
+   "mejores": [
+    58,
+    67,
+    72
+   ]
+  },
+  {
+   "x": 19,
+   "entra": false,
+   "sale": null,
+   "mejores": [
+    58,
+    67,
+    72
+   ]
+  },
+  {
+   "x": 64,
+   "entra": true,
+   "sale": 58,
+   "mejores": [
+    64,
+    67,
+    72
+   ]
+  },
+  {
+   "x": 70,
+   "entra": true,
+   "sale": 64,
+   "mejores": [
+    67,
+    70,
+    72
+   ]
+  },
+  {
+   "x": 12,
+   "entra": false,
+   "sale": null,
+   "mejores": [
+    67,
+    70,
+    72
+   ]
+  },
+  {
+   "x": 88,
+   "entra": true,
+   "sale": 67,
+   "mejores": [
+    70,
+    72,
+    88
+   ]
+  },
+  {
+   "x": 55,
+   "entra": false,
+   "sale": null,
+   "mejores": [
+    70,
+    72,
+    88
+   ]
+  }
+ ]
+}
