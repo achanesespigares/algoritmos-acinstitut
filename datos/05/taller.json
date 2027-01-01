@@ -1,0 +1,18 @@
+{
+ "busca": {
+  "nombre": "Buscar",
+  "codigo": "def busca(x, lista):\n    a = 0\n    b = len(lista) - 1\n    while a <= b:\n        m = (a + b) // 2\n        if lista[m] == x:\n            return m\n        if lista[m] < x:\n            a = m + 1\n        else:\n            b = m - 1\n    return None\n\nsocios = [3, 8, 11, 17, 24, 29, 35, 41, 46, 52, 60, 64, 73, 85, 92]\nprint(busca(73, socios))\nprint(busca(30, socios))",
+  "visto": {
+   "dicho": "12\nNone\n",
+   "pasos": 49
+  }
+ },
+ "frontera": {
+  "nombre": "La frontera",
+  "codigo": "from math import ceil\n\ngrupos = [32, 27, 18, 25]\ndias = 10\n\ndef llega(k):\n    usados = 0\n    for g in grupos:\n        usados = usados + ceil(g / k)\n    return usados <= dias\n\ndef menor():\n    a = 1\n    b = max(grupos)\n    while a < b:\n        m = (a + b) // 2\n        if llega(m):\n            b = m\n        else:\n            a = m + 1\n    return a\n\nprint(menor())",
+  "visto": {
+   "dicho": "13\n",
+   "pasos": 85
+  }
+ }
+}

@@ -25,6 +25,7 @@ for f in indice:
             if not (RAIZ / a).exists(): dice(f"faltan los datos {a}")
     for a in re.findall(r"^```\{literalinclude\} (\S+)", t, re.M):
         if not (p.parent / a).exists(): dice(f"falta {a}")
+    for x in re.findall(r"^\s*(?:\d+\.|-)\s+\d+\.\s.{0,30}", t, re.M): dice(f"«{x.strip()}» sale como una lista dentro de otra")
     prosa = re.sub(r"`[^`\n]*`", "", re.sub(r"^```.*?^```", "", t, flags=re.S | re.M))  # lo que está escrito como código no es un enlace
     for a in re.findall(r"\]\(([^)\s:#]+\.md)", prosa):
         n["enlaces"] += 1
@@ -108,6 +109,75 @@ clara = lambda k, q: sum((i + j) % 2 == 0 for i in range(k) for j in range(k) if
 frases("capítulo 4", "luego por 991, y suma 1", f"quedan {4 * 4 - 2} casillas, justo para {(4 * 4 - 2) // 2} fichas", f"quedan {max(cl, 62 - cl)} de un color y {min(cl, 62 - cl)} del otro", f"hay {clara(5, ())} de un color y {25 - clara(5, ())} del otro", f"hay {U.tablero(5, {(0, 0)})[0]} maneras", f"un número de {len(str(2 ** 71))} cifras", f"41·41 + 41 + 41 = 41·{(41 * 41 + 41 + 41) // 41}", f"{', '.join(map(str, SE))}. Son {len(SE) - 1} pasos",
        "mayor = lista[0]\nfor x in lista:\n    if x > mayor:\n        mayor = x\n")
 vale("capítulo 4: el visualizador de los cuadrados usa el 991", "991" in lee("widgets/cuadrados.mjs") and "mayor = lista[0]" in mx)
+# Parte II: buscar y ordenar
+import datos2 as V, statistics
+for f, h in V.DATOS.items(): vale(f"{f} es lo que sale hoy", js(f) == json.loads(json.dumps(h())))
+codigo = lambda f: V.corta(f).split("\n\n")      # los trozos de un programa, para ver que el texto enseña los mismos
+def suelto(nombre):      # la función que enseña el capítulo T y no está en programas/
+    e = {}; exec(next(b for b in re.findall(r"```python\n(.*?)```", T, re.S) if f"def {nombre}(" in b), e); return e[nombre]
+doblar = lambda n: n.bit_length()      # miradas, como mucho, con n datos
+# Capítulo 5: por mitades
+class Lista(list):      # apunta qué sitios se miran
+    def __getitem__(s, i): s.vistos.add(i); return list.__getitem__(s, i)
+BU = V.programa("05/busca")["busca"]
+def mirados(x, n): l = Lista(range(n)); l.vistos = set(); BU(x, l); return len(l.vistos)
+T = lee("capitulos/05-mitades.md"); SO = V.SOCIOS; mi = lambda x: V.miradas(x, SO)[0]; llega = lambda k: sum(math.ceil(g / k) for g in V.GRUPOS)
+vale("capítulo 5: el programa del texto", codigo("05/busca")[0] in T and all(V.pasos("02/mitades", "esta", n, range(n)) == 5 * doblar(n) + 4 for n in (20, 1000)))
+W = {w: conf(T, w) for w in ("frontera", "adivina", "adivino")}; cuantas = [len(mi(x)) for x in SO]
+vale("capítulo 5: las miradas", all(max(mirados(x, n) for x in range(-1, n + 1)) == doblar(n) for n in (15, 100, 1000, 2000, 2048)) and W["adivino"][0]["hasta"] == [100, 1000, 10 ** 6] and [doblar(h) for h in W["adivino"][0]["hasta"]] == [7, 10, 20])
+frases("capítulo 5", "Siete preguntas con cien números. Diez con mil. **Veinte con un millón.**", f"multiplicar por {2 ** 10}", *[f"| {miles(n)} | {miles(n)} miradas | {'**' * (n == 10 ** 9)}{doblar(n)} miradas{'**' * (n == 10 ** 9)} |" for n in (1000, 10 ** 6, 10 ** 9)],
+       f"de {', '.join(map(str, V.GRUPOS[:3]))} y {V.GRUPOS[3]} exámenes", "Tienes diez días", f"Hay {max(V.GRUPOS)} números que probar", f"De media encuentra **{round(statistics.mean(V.desordenada()))}**. De los otros {15 - round(statistics.mean(V.desordenada()))}",
+       "1. El 41, el 17, el 29 y el 24.", f"Con dos, {cuantas.count(2)}: el {' y el '.join(str(x) for x in SO if len(mi(x)) == 2)}. Con tres, {cuantas.count(3)}. Con cuatro, {cuantas.count(4)}.", f"Con 2000, {doblar(2000)}. Con 2048, {doblar(2048)}", f"Es {math.isqrt(2 * 10 ** 6)}, porque", f"= {miles(1414 ** 2)}", f"Entre 1 y 2000 son {doblar(2000)} preguntas", "8. Con 14.", f"= {sum(range(1, 15))}, que ya cubre")
+vale("capítulo 5: la frontera", W["frontera"][0]["grupos"] == V.GRUPOS and W["frontera"][0]["dias"] == V.DIAS and min(k for k in range(1, 33) if llega(k) <= 10) == 13 == int(corre("05/frontera")) and llega(16) <= 10 < llega(8) and 2 ** 5 == max(V.GRUPOS) and min(k for k in range(1, 33) if llega(k) <= 19) == 6 == int(corre("05/frontera", ("dias = 10", "dias = 19"))) and min(k for k in range(1, 33) if llega(k) <= 18) > 6)
+b = W["adivina"][0]; vale("capítulo 5: la lista más larga", [x["n"] for x in b["barras"]] == [doblar(n) for n in (1000, 10 ** 6, 10 ** 9, 8 * 10 ** 9)] and b["opciones"][b["acierto"]] == str(doblar(8 * 10 ** 9)))
+pri = suelto("primero"); import bisect, random
+vale("capítulo 5: el primero de los repetidos", all(pri(x, l) == bisect.bisect_left(l, x) and pri(x + 1, l) - pri(x, l) == l.count(x) for s in range(200) for l in [sorted(random.Random(s).choices(range(9), k=s % 13))] for x in range(10)))
+vale("capítulo 5: el taller", corre("05/busca", ("[3, 8, 11, 17, 24, 29, 35, 41, 46, 52, 60, 64, 73, 85, 92]", "[3, 8, 11, 17, 24, 29, 35, 85, 46, 52, 60, 64, 73, 41, 92]")).split("\n")[0] == "None")
+def bombillas(k, p): return p if k == 1 or p < 2 else 1 + min(max(tira_[k - 1][x - 1], tira_[k][p - x]) for x in range(1, p + 1))
+tira_ = {1: list(range(101)), 2: []}
+for p_ in range(101): tira_[2].append(bombillas(2, p_))
+vale("capítulo 5: soluciones 1, 4, 5 y 8", [SO[m["m"]] for m in mi(24)] == [41, 17, 29, 24] and min(k for k in range(1, 100) if 20 * 10 ** 6 + 20 * k < k * 10 ** 6) == 21 and 20 * 20 == 400 and 1415 ** 2 > 2 * 10 ** 6 and tira_[2][100] == 14 and doblar(100) == 7)
+# Capítulo 6: las cartas
+T = lee("capitulos/06-cartas.md"); CP = lambda l: V.pasos("06/cartas", "ordena", list(l)); az = random.Random(6); MM = V.MANO
+vale("capítulo 6: el programa, las cartas y la cuenta", codigo("06/cartas")[0] in T and conf(T, "mano")[0]["cartas"] == conf(T, "cruces")[0]["cartas"] == MM and all(CP(l) == V.CARTAS(len(l), V.cruces(l)) for l in [MM, *[az.sample(range(99), k) for k in range(1, 40)]]) and "5 * N - 4 + 3 * c" in lee("widgets/cruces.mjs"))
+mete = lambda l: [sum(y > x for y in l[:i]) for i, x in enumerate(l)]; NU = [*range(1000), 499.5]; mit = lambda n: f"{V.CARTAS_MEDIA(n):.0f}"
+frases("capítulo 6", f"Son {V.cruces(MM)}. Y más de la mitad por culpa del {MM[-1]}", f"Otra vez {V.cruces(MM)}, y", "**5n − 4 pasos, más 3 por cada cruce**", *[f"| {n} | {miles(V.CARTAS(n, 0))} pasos | {miles(int(mit(n)))} pasos | {miles(V.CARTAS_PEOR(n))} pasos |" for n in (100, 200, 400)], f"son casi {math.ceil(V.CARTAS_MEDIA(10 ** 6) / 1e7 / 3600)} horas",
+       f"Son {V.cruces(NU)} cruces, y las cartas acaban en {V.CARTAS(1001, V.cruces(NU))} pasos", f"necesita {miles(V.MEZCLA(1001, V.comparaciones(NU)[1]))} para", f"Sale `{sorted(['Nora', 'nuria', 'Ángel', 'Zoe'])}`", f"sale `{sorted(['10', '9', '2'])}`", "Se corren 6: una al entrar el 1, una con el 4, dos con el 2 y dos con el 3", "5·5 − 4 + 3·6 = 39 pasos", "Con diez, 45: todas las parejas. Con cien, 4950", "son 36 pasos", "las que pueden, 28, para nada: 120 pasos", "20 cruces. Sin cruces serían 5·20 − 4 = 96 pasos", f"`{sorted(['9.5', '10', '7'])}`", "De 5 maneras")
+vale("capítulo 6: la mano", mete(MM)[-1] == 5 > V.cruces(MM) / 2 and len(MM) == 6)
+vale("capítulo 6: al azar, la mitad de las parejas", abs(statistics.mean(V.cruces(az.sample(range(99), 12)) for _ in range(4000)) - 33) < .6)
+ig = U.pasos("06/cartas", "ordena", [5] * 8, cambia=lambda _: V.corta("06/cartas").replace("> carta", ">= carta"))
+vale("capítulo 6: soluciones", mete([5, 1, 4, 2, 3]) == [0, 1, 1, 2, 2] and CP([5, 1, 4, 2, 3]) == 39 and V.cruces(range(10, 0, -1)) == 45 and CP([5] * 8) == 36 and ig == 120 and (156 - 96) // 3 == 20 and sum(range(10)) == 45 and sum(V.cruces(p) == 14 for p in H.itertools.permutations(range(6))) == 5)
+# Capítulo 7: mezclar
+T = lee("capitulos/07-mezcla.md"); ME7 = lambda l: V.pasos("07/mezcla", "ordena", l); k7 = conf(T, "mezcla")[0]; NI = js("datos/07/niveles.json"); CU = js("datos/07/cuando.json"); hasta = max(p["n"] for p in CU["puntos"] if p["cartas"] < p["mezcla"])
+vale("capítulo 7: los programas del texto", all(x in T for x in codigo("07/mezcla")) and len(codigo("07/mezcla")[1].split("\n")) == 5)
+vale("capítulo 7: la cuenta exacta", all(ME7(l) == V.MEZCLA(len(l), V.comparaciones(l)[1]) for l in [az.sample(range(999), k) for k in (1, 2, 3, 7, 8, 21, 64, 100)]) and all(V.comparaciones(l)[1] <= V.peor(len(l)) for l in [az.sample(range(999), k) for k in range(1, 90)]) and max(V.comparaciones(list(p))[1] for p in H.itertools.permutations(range(7))) == V.peor(7))
+frases("capítulo 7", f"Como mucho, {len(k7['a']) + len(k7['b']) - 1}. Cada", *[f"| {miles(n)} | {miles(int(mit(n)))} pasos | {'**' * (n > 9999)}{miles(V.MEZCLA_PEOR(n))} pasos{'**' * (n > 9999)} |" for n in (100, 1000, 10 ** 6)], f"las cartas tardan casi {math.ceil(V.CARTAS_MEDIA(10 ** 6) / 1e7 / 3600)} horas", "**menos de 9 segundos**", "**4 por cada comparación, más 10n − 8**", f"con {CU['veces']} listas al azar", f"Hasta {hasta} números, **gana el lento**", "Con 8 datos son 3 filas. Con mil, 10. Con un millón, 20.",
+       "1. 5: 1 con 2, 4 con 2, 4 con 3, 4 con 9 y 6 con 9", "2. 4, si un montón", "Con 16, 4. Con 100, 7", f"Hace {V.comparaciones(list(range(8)))[1]}, en vez de las {V.peor(8)} del peor caso", "199 para los dos primeros, y 299 para juntar 200 con 100. En total, 498", f"24 − 7 = {V.peor(8)}", f"sino {V.peor(8)}?")
+vale("capítulo 7: las filas y el tiempo", len(NI["sube"]) == 3 and all(sum(s["comparaciones"]) < 8 for s in NI["sube"]) and [(n - 1).bit_length() for n in (8, 1000, 10 ** 6, 16, 100)] == [3, 10, 20, 4, 7] and V.MEZCLA_PEOR(10 ** 6) / 1e7 < 9 and all((p["cartas"] < p["mezcla"]) == (p["n"] <= hasta) for p in CU["puntos"]))
+CL7 = conf(T, "empates")[0]["clase"]; vale("capítulo 7: los empates", [x[0] for x in CL7] == sorted(x[0] for x in CL7) and sum(x[1] == 7 for x in CL7) == 3 and "x[1] <= y[1] : x[1] < y[1]" in lee("widgets/empates.mjs"))
+vale("capítulo 7: soluciones", V.comparaciones_de([1, 4, 6], [2, 3, 9]) == 5 and V.comparaciones_de([1, 2, 3, 4], [5, 6, 7, 8]) == 4 and 199 + 299 == 498)
+# Capítulo 8: repartir
+T = lee("capitulos/08-reparte.md"); AZ = js("datos/08/azar.json"); q8 = lambda l, e: 0 if len(l) < 2 else (lambda p: len(l) - 1 + q8([x for x in l if x < p], e) + q8([x for x in l if x > p], e))(e(l)); medio = lambda l: sorted(l)[(len(l) - 1) // 2]; n8 = conf(T, "llamas")[0]["n"]; a8 = conf(T, "elige")[0]["alturas"]
+cod8 = V.corta("08/reparte"); p8 = lambda s, x: U.pasos("08/reparte", "ordena", list(range(200)), cambia=lambda _: cod8.replace("seed(8)", f"seed({s})").replace("choice(lista)", x)); m8 = statistics.mean(p8(s, "choice(lista)") for s in range(40)); u8 = p8(1, "lista[0]")
+vale("capítulo 8: el programa del texto", codigo("08/reparte")[2] in T)
+frases("capítulo 8", f"Si aciertas siempre con el de en medio, {q8(a8, medio)}. Si vas señalando a los de los extremos, {q8(a8, min)}.", f"Sale a {n8 * (n8 - 1) // 2} comparaciones", f"el peor ha hecho {AZ['mas']} comparaciones. Lo peor posible son {AZ['peor']}", f"salen {AZ['media']} comparaciones", f"### De dónde sale el {AZ['media']}", f"**{V.media(100):.2f}**".replace(".", ","), f"**{miles(1000 * 999 // 2)} comparaciones**", "son 999: un reparto",
+       f"1. Son {q8([4, 7, 1, 9, 3], lambda l: l[0])}. El 4", f"Como poco, {q8(list(range(15)), medio)}: 14", f"Como mucho, {q8(list(range(15)), min)}.", "3. El 3 o el 5", f"ronda los {round(m8, -2):.0f}. Con el primero son más de {miles(u8 // 1000 * 1000)}: {'once' if u8 // m8 == 11 else '?'} veces más", "Dos y dos tercios", "8. 2 de cada 5")
+vale("capítulo 8: el sorteo", AZ["veces"] == 10000 and AZ["n"] == 100 and round(V.media(100)) == AZ["media"] and abs(sum(2 / (d + 1) * (100 - d) for d in range(1, 100)) - V.media(100)) < 1e-6 and 2 / 10 == 2 / (9 + 1) and abs(V.media(3) - 8 / 3) < 1e-9)
+L8 = [2, 1, 3, 5, 9, 7]; vale("capítulo 8: soluciones", [x for i, x in enumerate(L8) if all(y < x for y in L8[:i]) and all(y > x for y in L8[i + 1:])] == [3, 5] and q8(list(range(15)), medio) == 14 + 2 * 6 + 4 * 2 and 15 * 14 // 2 == 105 and 2 / (9 - 5 + 1) == 2 / 5)
+def juntos(n):      # los que empatan, con los mayores: cada reparto solo aparta al elegido
+    c = 0
+    while n > 1: c += n - 1; n -= 1
+    return c
+vale("capítulo 8: los repetidos", juntos(1000) == 499500 and V.pasos("08/reparte", "ordena", [7] * 1000) < 6000)
+# Capítulo 9: el límite
+T = lee("capitulos/09-limite.md"); fac = math.factorial; cif = lambda n: math.floor(math.lgamma(n + 1) / math.log(10)) + 1; G20 = 2 ** 20
+vale("capítulo 9: los programas del texto", codigo("09/cajones")[0] in T and all(V.pasos("09/cajones", "ordena", [5] * n) == 2 * n + 27 for n in (1, 30, 100)) and "2 * N + 27" in lee("widgets/cajones.mjs"))
+fila9 = lambda n, o, m, p: f"| {miles(n)} | {o} | {miles(m)} | {p} |"
+frases("capítulo 9", f"hay {fac(4)} órdenes posibles", f"2·2·2·2 = {2 ** 4} respuestas", *[fila9(n, o, V.minimo(n), V.peor(n)) for n, o in ((4, miles(fac(4))), (8, miles(fac(8))), (16, f"unos {fac(16) / 1e12:.0f} billones"))], fila9(1000, f"de {len(str(fac(1000)))} cifras", V.minimo(1000), V.peor(1000)), fila9(10 ** 6, f"de {miles(cif(10 ** 6))} cifras", V.minimo_grande(10 ** 6), f"**{miles(V.peor(10 ** 6))}**"), f"en un {V.peor(10 ** 6) / V.minimo_grande(10 ** 6) * 100 - 100:.1f} %".replace(".", ","),
+       f"son {miles(2 * 10 ** 6 + 27)} pasos. Mezclando eran más de {V.MEZCLA_PEOR(10 ** 6) // 10 ** 6} millones", f"Con 12 cosas hay {miles(fac(12))} órdenes. Con 29 preguntas se distinguen {miles(2 ** 29)}", f"Hay {fac(3)} órdenes, y hacen falta {V.minimo(3)}, porque con 2 solo se distinguen 4", f"Hay {fac(5)} órdenes. Con 6 preguntas se distinguen 64, y con 7, 128: el límite es {V.minimo(5)}. Mezclar hace {V.peor(5)}", f"Entre {miles(G20)}: veinte", f"Con {miles(G20)} datos, mezclar hace {miles(V.peor(G20))} comparaciones como mucho, y el límite es {miles(V.minimo_grande(G20))}", f"{miles(V.peor(G20) - V.minimo_grande(G20))} entre {miles(G20)}", f"= {2 ** 9 - 1} datos distintos. Los otros {1000 - 2 ** 9 + 1}")
+vale("capítulo 9: el límite", V.minimo(4) == V.con_las_justas(4) == 5 and V.con_las_justas(5) == 7 and V.minimo(12) == 29 and 2 ** 29 > fac(12) and V.minimo(1000) == V.minimo_grande(1000) and .4 < (V.peor(G20) - V.minimo_grande(G20)) / G20 < .5 and cif(1000) == len(str(fac(1000))) and conf(T, "ordenes")[0]["cartas"] == [3, 4])
+C9 = js("datos/09/cifras.json"); vale("capítulo 9: por cifras", C9["pasadas"][-1]["queda"] == sorted(C9["lista"]) and [318, 325] in C9["pasadas"][-1]["cajones"] and "el 318 y el 325 caen en el mismo cajón" in T and corre("09/cifras", ("95], 3)", "95, 1234], 4)")).strip() == str(sorted([*C9["lista"], 1234])))
+
 # Capítulo 14: ser goloso
 T = lee("capitulos/14-goloso.md"); G, B = H.goloso, lambda k, ms: H.cuantas(k, ms)[k]; W = {w: conf(T, w) for w in ("cambio", "paso", "fiar", "aula", "adivina", "taller")}; S = [1, 2, 5, 10]; R = [1, 3, 4]; GB = [1, 3, 6, 12, 24, 30]
 E, raro = H.experimento(); A = js("datos/14/aula.json"); M = js("datos/14/monedas.json"); fila = lambda X: {r: len(v) for r, v in X["reglas"].items()}; PR = {k: lee(f"programas/14/{k}.py") for k in ("cambio", "mejor", "fiar", "aula")}

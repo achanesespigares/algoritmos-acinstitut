@@ -1,0 +1,10 @@
+{
+ "mezcla": {
+  "nombre": "Mezclar",
+  "codigo": "def mezcla(a, b):\n    junta = []\n    i = 0\n    j = 0\n    while i < len(a) and j < len(b):\n        if a[i] <= b[j]:\n            junta.append(a[i])\n            i = i + 1\n        else:\n            junta.append(b[j])\n            j = j + 1\n    return junta + a[i:] + b[j:]\n\ndef ordena(lista):\n    if len(lista) <= 1:\n        return lista\n    m = len(lista) // 2\n    return mezcla(ordena(lista[:m]), ordena(lista[m:]))\n\nprint(mezcla([2, 5, 8, 9], [1, 3, 4, 7]))\nprint(ordena([5, 2, 9, 8, 3, 7, 1, 4]))",
+  "visto": {
+   "dicho": "[1, 2, 3, 4, 5, 7, 8, 9]\n[1, 2, 3, 4, 5, 7, 8, 9]\n",
+   "pasos": 165
+  }
+ }
+}

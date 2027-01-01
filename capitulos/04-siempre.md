@@ -147,7 +147,7 @@ Y nadie ha conseguido demostrarlo. Es la **conjetura de Collatz**. Son cinco lí
 ## Conexiones
 
 - En [Elegir lo mejor cada vez](14-goloso.md) hay otra manera de demostrar: cambiar poco a poco la solución de otro por la tuya sin que empeore.
-- Buscar por mitades, en el capítulo 5, tiene una promesa preciosa: «si está, está entre estas dos marcas».
+- [Buscar por mitades](05-mitades.md) tiene una promesa preciosa: «si está, está entre estas dos marcas».
 - El juez del [capítulo 3](03-todo.md) y las demostraciones se llevan bien. El juez encuentra los fallos deprisa. La demostración dice cuándo puedes dejar de buscar.
 
 ```{anywidget} ../widgets/hilo.mjs

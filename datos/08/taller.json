@@ -1,0 +1,10 @@
+{
+ "reparte": {
+  "nombre": "Repartir",
+  "codigo": "from random import choice, seed\n\nseed(8)    # quita esta línea y cada vez elegirá otros\n\ndef ordena(lista):\n    if len(lista) <= 1:\n        return lista\n    elegido = choice(lista)\n    menores = []\n    iguales = []\n    mayores = []\n    for x in lista:\n        if x < elegido:\n            menores.append(x)\n        elif x == elegido:\n            iguales.append(x)\n        else:\n            mayores.append(x)\n    return ordena(menores) + iguales + ordena(mayores)\n\nprint(ordena([5, 2, 9, 8, 3, 7, 1, 4]))",
+  "visto": {
+   "dicho": "[1, 2, 3, 4, 5, 7, 8, 9]\n",
+   "pasos": 109
+  }
+ }
+}

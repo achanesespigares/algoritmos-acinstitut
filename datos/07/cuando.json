@@ -1,0 +1,300 @@
+{
+ "veces": 2000,
+ "puntos": [
+  {
+   "n": 2,
+   "cartas": 8,
+   "mezcla": 16
+  },
+  {
+   "n": 3,
+   "cartas": 16,
+   "mezcla": 33
+  },
+  {
+   "n": 4,
+   "cartas": 25,
+   "mezcla": 51
+  },
+  {
+   "n": 5,
+   "cartas": 36,
+   "mezcla": 71
+  },
+  {
+   "n": 6,
+   "cartas": 48,
+   "mezcla": 91
+  },
+  {
+   "n": 7,
+   "cartas": 62,
+   "mezcla": 113
+  },
+  {
+   "n": 8,
+   "cartas": 78,
+   "mezcla": 135
+  },
+  {
+   "n": 9,
+   "cartas": 95,
+   "mezcla": 159
+  },
+  {
+   "n": 10,
+   "cartas": 114,
+   "mezcla": 183
+  },
+  {
+   "n": 11,
+   "cartas": 134,
+   "mezcla": 207
+  },
+  {
+   "n": 12,
+   "cartas": 155,
+   "mezcla": 232
+  },
+  {
+   "n": 13,
+   "cartas": 178,
+   "mezcla": 257
+  },
+  {
+   "n": 14,
+   "cartas": 202,
+   "mezcla": 283
+  },
+  {
+   "n": 15,
+   "cartas": 228,
+   "mezcla": 309
+  },
+  {
+   "n": 16,
+   "cartas": 256,
+   "mezcla": 335
+  },
+  {
+   "n": 17,
+   "cartas": 285,
+   "mezcla": 362
+  },
+  {
+   "n": 18,
+   "cartas": 316,
+   "mezcla": 390
+  },
+  {
+   "n": 19,
+   "cartas": 348,
+   "mezcla": 418
+  },
+  {
+   "n": 20,
+   "cartas": 381,
+   "mezcla": 446
+  },
+  {
+   "n": 21,
+   "cartas": 416,
+   "mezcla": 475
+  },
+  {
+   "n": 22,
+   "cartas": 452,
+   "mezcla": 503
+  },
+  {
+   "n": 23,
+   "cartas": 490,
+   "mezcla": 532
+  },
+  {
+   "n": 24,
+   "cartas": 530,
+   "mezcla": 560
+  },
+  {
+   "n": 25,
+   "cartas": 571,
+   "mezcla": 589
+  },
+  {
+   "n": 26,
+   "cartas": 614,
+   "mezcla": 619
+  },
+  {
+   "n": 27,
+   "cartas": 658,
+   "mezcla": 648
+  },
+  {
+   "n": 28,
+   "cartas": 703,
+   "mezcla": 678
+  },
+  {
+   "n": 29,
+   "cartas": 750,
+   "mezcla": 708
+  },
+  {
+   "n": 30,
+   "cartas": 798,
+   "mezcla": 738
+  },
+  {
+   "n": 31,
+   "cartas": 848,
+   "mezcla": 768
+  },
+  {
+   "n": 32,
+   "cartas": 900,
+   "mezcla": 798
+  },
+  {
+   "n": 33,
+   "cartas": 953,
+   "mezcla": 830
+  },
+  {
+   "n": 34,
+   "cartas": 1008,
+   "mezcla": 861
+  },
+  {
+   "n": 35,
+   "cartas": 1064,
+   "mezcla": 893
+  },
+  {
+   "n": 36,
+   "cartas": 1121,
+   "mezcla": 925
+  },
+  {
+   "n": 37,
+   "cartas": 1180,
+   "mezcla": 956
+  },
+  {
+   "n": 38,
+   "cartas": 1240,
+   "mezcla": 988
+  },
+  {
+   "n": 39,
+   "cartas": 1302,
+   "mezcla": 1020
+  },
+  {
+   "n": 40,
+   "cartas": 1366,
+   "mezcla": 1052
+  },
+  {
+   "n": 41,
+   "cartas": 1431,
+   "mezcla": 1085
+  },
+  {
+   "n": 42,
+   "cartas": 1498,
+   "mezcla": 1118
+  },
+  {
+   "n": 43,
+   "cartas": 1566,
+   "mezcla": 1150
+  },
+  {
+   "n": 44,
+   "cartas": 1635,
+   "mezcla": 1182
+  },
+  {
+   "n": 45,
+   "cartas": 1706,
+   "mezcla": 1215
+  },
+  {
+   "n": 46,
+   "cartas": 1778,
+   "mezcla": 1247
+  },
+  {
+   "n": 47,
+   "cartas": 1852,
+   "mezcla": 1280
+  },
+  {
+   "n": 48,
+   "cartas": 1928,
+   "mezcla": 1313
+  },
+  {
+   "n": 49,
+   "cartas": 2005,
+   "mezcla": 1346
+  },
+  {
+   "n": 50,
+   "cartas": 2084,
+   "mezcla": 1380
+  },
+  {
+   "n": 51,
+   "cartas": 2164,
+   "mezcla": 1413
+  },
+  {
+   "n": 52,
+   "cartas": 2245,
+   "mezcla": 1447
+  },
+  {
+   "n": 53,
+   "cartas": 2328,
+   "mezcla": 1480
+  },
+  {
+   "n": 54,
+   "cartas": 2412,
+   "mezcla": 1514
+  },
+  {
+   "n": 55,
+   "cartas": 2498,
+   "mezcla": 1547
+  },
+  {
+   "n": 56,
+   "cartas": 2586,
+   "mezcla": 1580
+  },
+  {
+   "n": 57,
+   "cartas": 2675,
+   "mezcla": 1615
+  },
+  {
+   "n": 58,
+   "cartas": 2766,
+   "mezcla": 1649
+  },
+  {
+   "n": 59,
+   "cartas": 2858,
+   "mezcla": 1682
+  },
+  {
+   "n": 60,
+   "cartas": 2951,
+   "mezcla": 1716
+  }
+ ]
+}

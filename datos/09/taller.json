@@ -1,0 +1,18 @@
+{
+ "cajones": {
+  "nombre": "Cajones",
+  "codigo": "def ordena(notas):\n    cajones = [0] * 11\n    for nota in notas:\n        cajones[nota] = cajones[nota] + 1\n    salida = []\n    for nota in range(11):\n        salida.extend([nota] * cajones[nota])\n    return salida\n\nprint(ordena([7, 5, 9, 5, 10, 3, 7, 7, 4, 5]))",
+  "visto": {
+   "dicho": "[3, 4, 5, 5, 5, 7, 7, 7, 9, 10]\n",
+   "pasos": 49
+  }
+ },
+ "cifras": {
+  "nombre": "Por cifras",
+  "codigo": "def ordena(numeros, cifras):\n    for c in range(cifras):\n        cajones = [[], [], [], [], [], [], [], [], [], []]\n        for n in numeros:\n            cifra = n // 10 ** c % 10\n            cajones[cifra].append(n)\n        numeros = []\n        for cajon in cajones:\n            numeros.extend(cajon)\n    return numeros\n\nprint(ordena([412, 325, 97, 318, 405, 721, 95], 3))",
+  "visto": {
+   "dicho": "[95, 97, 318, 325, 405, 412, 721]\n",
+   "pasos": 142
+  }
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "cartas": {
+  "nombre": "Las cartas",
+  "codigo": "def ordena(cartas):\n    for i in range(1, len(cartas)):\n        carta = cartas[i]\n        j = i\n        while j > 0 and cartas[j - 1] > carta:\n            cartas[j] = cartas[j - 1]\n            j = j - 1\n        cartas[j] = carta\n\nmano = [7, 3, 9, 4, 8, 2]\nordena(mano)\nprint(mano)",
+  "visto": {
+   "dicho": "[2, 3, 4, 7, 8, 9]\n",
+   "pasos": 57
+  }
+ }
+}
