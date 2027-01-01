@@ -117,7 +117,7 @@ Sumando todas las parejas salen **647,85**.
 
 ## Conexiones
 
-- Usar el azar para no tener un peor caso fijo es una idea general. Vuelve en el capítulo 27.
+- Usar el azar para no tener un peor caso fijo es una idea general. Vuelve en [Que decida el azar](27-azar.md).
 - El triángulo es el de [Contar pasos](02-pasos.md): comparar todas las parejas.
 
 ```{anywidget} ../widgets/hilo.mjs

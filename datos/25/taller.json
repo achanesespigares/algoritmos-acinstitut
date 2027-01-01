@@ -1,0 +1,26 @@
+{
+ "exacta": {
+  "nombre": "La suma exacta",
+  "codigo": "numeros = [23, 41, 58, 67, 79, 94, 102, 118, 125, 139]\nmeta = 336\nprobados = 0\n\ndef busca(desde, falta, elegidos):\n    global probados\n    probados = probados + 1\n    if falta == 0:\n        return elegidos\n    for i in range(desde, len(numeros)):\n        sale = busca(i + 1, falta - numeros[i], elegidos + [numeros[i]])\n        if sale:\n            return sale\n    return None\n\nprint(busca(0, meta, []))\nprint(probados, \"grupos probados\")",
+  "visto": {
+   "dicho": "[79, 118, 139]\n990 grupos probados\n",
+   "pasos": 6929
+  }
+ },
+ "turnos": {
+  "nombre": "Nueve exámenes",
+  "codigo": "def reparte(pisan, turnos, puesto):\n    libres = [x for x in pisan if x not in puesto]\n    if not libres:\n        return puesto\n    examen = libres[0]\n    ocupados = [puesto[y] for y in pisan[examen] if y in puesto]\n    for turno in turnos:\n        if turno not in ocupados:\n            sale = reparte(pisan, turnos, puesto | {examen: turno})\n            if sale:\n                return sale\n    return None\n\npisan = {\"A\": \"DG\", \"B\": \"CDF\", \"C\": \"BF\", \"D\": \"ABEGH\", \"E\": \"DFHI\",\n         \"F\": \"BCEI\", \"G\": \"ADHI\", \"H\": \"DEGI\", \"I\": \"EFGH\"}\nprint(reparte(pisan, [1, 2, 3], {}))",
+  "visto": {
+   "dicho": "{'A': 1, 'B': 2, 'C': 3, 'D': 3, 'E': 2, 'F': 1, 'G': 2, 'H': 1, 'I': 3}\n",
+   "pasos": 1283
+  }
+ },
+ "sudoku": {
+  "nombre": "Un sudoku",
+  "codigo": "def reparte(pisan, turnos, puesto):\n    libres = [x for x in pisan if x not in puesto]\n    if not libres:\n        return puesto\n    examen = libres[0]\n    ocupados = [puesto[y] for y in pisan[examen] if y in puesto]\n    for turno in turnos:\n        if turno not in ocupados:\n            sale = reparte(pisan, turnos, puesto | {examen: turno})\n            if sale:\n                return sale\n    return None\n\ncasillas = [(f, c) for f in range(4) for c in range(4)]\npisan = {}\nfor f, c in casillas:\n    pisan[f, c] = []\n    for a, b in casillas:\n        bloque = (a // 2, b // 2) == (f // 2, c // 2)\n        if (a == f or b == c or bloque) and (a, b) != (f, c):\n            pisan[f, c].append((a, b))\n\npistas = {(1, 3): 3, (2, 0): 1, (3, 1): 4, (3, 2): 2}\nsale = reparte(pisan, [1, 2, 3, 4], pistas)\nfor f in range(4):\n    print([sale[f, c] for c in range(4)])",
+  "visto": {
+   "dicho": "[4, 3, 1, 2]\n[2, 1, 4, 3]\n[1, 2, 3, 4]\n[3, 4, 2, 1]\n",
+   "pasos": 2705
+  }
+ }
+}

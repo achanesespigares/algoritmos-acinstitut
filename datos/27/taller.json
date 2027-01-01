@@ -1,0 +1,26 @@
+{
+ "primo": {
+  "nombre": "¿Es primo?",
+  "codigo": "from random import randrange, seed\n\nseed(27)    # quita esta línea, y los testigos serán otros\n\ndef delata(testigo, n):\n    resto, mitades = n - 1, 0\n    while resto % 2 == 0:\n        resto, mitades = resto // 2, mitades + 1\n    x = pow(testigo, resto, n)\n    if x == 1 or x == n - 1:\n        return False\n    for _ in range(mitades - 1):\n        x = x * x % n\n        if x == n - 1:\n            return False\n    return True\n\ndef parece_primo(n, testigos=20):\n    for _ in range(testigos):\n        if delata(randrange(2, n - 1), n):\n            return False\n    return True\n\nprint(parece_primo(2 ** 127 - 1))\nprint(parece_primo(2 ** 127 + 1))",
+  "visto": {
+   "dicho": "True\nFalse\n",
+   "pasos": 829
+  }
+ },
+ "templa": {
+  "nombre": "Con azar",
+  "codigo": "from math import dist, exp\nfrom random import random, randrange, seed\n\nseed(27)    # quita esta línea, y cada vez saldrá una cosa\nsitios = [(75, 95), (85, 10), (40, 50), (35, 25), (60, 45), (85, 25),\n          (10, 35), (20, 45), (55, 25), (85, 85), (20, 70), (10, 55),\n          (30, 85), (95, 35), (80, 70), (5, 15)]\n\ndef largo(ruta):\n    total = 0\n    for i in range(len(ruta)):\n        total = total + dist(ruta[i - 1], ruta[i])\n    return total\n\nruta = sitios\ncalor = 20\nwhile calor > 0.5:\n    i, j = randrange(len(ruta)), randrange(len(ruta))\n    if i < j:\n        otra = ruta[:i] + ruta[i:j + 1][::-1] + ruta[j + 1:]\n        peor = largo(otra) - largo(ruta)\n        if peor < 0 or random() < exp(-peor / calor):\n            ruta = otra\n    calor = calor * 0.999\n\nprint(round(largo(ruta)), \"km\")",
+  "visto": {
+   "dicho": "360 km\n",
+   "pasos": 135992
+  }
+ },
+ "baraja": {
+  "nombre": "Las dos maneras",
+  "codigo": "def sorteos(primero, segundo, tercero):\n    veces = {}\n    for i in primero:\n        for j in segundo:\n            for k in tercero:\n                mazo = [\"A\", \"B\", \"C\"]\n                mazo[0], mazo[i] = mazo[i], mazo[0]\n                mazo[1], mazo[j] = mazo[j], mazo[1]\n                mazo[2], mazo[k] = mazo[k], mazo[2]\n                orden = \"\".join(mazo)\n                veces[orden] = veces.get(orden, 0) + 1\n    return dict(sorted(veces.items()))\n\nprint(\"Con cualquiera:\", sorteos([0, 1, 2], [0, 1, 2], [0, 1, 2]))\nprint(\"Con las que quedan:\", sorteos([0, 1, 2], [1, 2], [2]))",
+  "visto": {
+   "dicho": "Con cualquiera: {'ABC': 4, 'ACB': 5, 'BAC': 5, 'BCA': 5, 'CAB': 4, 'CBA': 4}\nCon las que quedan: {'ABC': 1, 'ACB': 1, 'BAC': 1, 'BCA': 1, 'CAB': 1, 'CBA': 1}\n",
+   "pasos": 282
+  }
+ }
+}

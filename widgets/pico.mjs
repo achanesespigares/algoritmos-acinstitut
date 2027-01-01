@@ -1,0 +1,24 @@
+// pico.mjs · Repartir 200 exámenes en tres turnos: cuánto cuesta, según cuántas parejas se pisan (libro de Algoritmos · AC Institut)
+// Las barras las grabó herramientas/datos6.py con esta misma cuenta. «Inventa uno» la hace aquí, en el navegador.
+// Directiva: {"titulo":"…","etiqueta":"…","idea":"…","archivo":"datos/25/pico.json"}
+import { md, lee, trae, carga, marco, miles, PROY } from "./base.mjs";
+const CSS = `
+.pi-g{ display:flex; align-items:flex-end; gap:2px; height:190px; border-bottom:2px solid var(--tinta); } .pi-g button{ flex:1; min-width:0; height:100%; padding:0; border:0; background:none; display:flex; align-items:flex-end; cursor:pointer; } .pi-g i{ display:block; width:100%; min-height:3px; background:var(--verde); } .pi-g .no i{ background:var(--acento); } .pi-g .medio i{ background:#D9A93A; } .pi-g [aria-pressed=true]{ background:var(--suave); box-shadow:0 0 0 2px var(--tinta); }
+.pi-e{ display:flex; justify-content:space-between; font:600 12px/1.3 var(--titulo); color:var(--banda); } .pi-l{ display:flex; flex-wrap:wrap; gap:6px 16px; font-size:14px; } .pi-l span::before{ content:""; display:inline-block; width:13px; height:13px; margin-right:6px; vertical-align:-1px; background:var(--verde); } .pi-l .m::before{ background:#D9A93A; } .pi-l .n::before{ background:var(--acento); } .pi .pi-t{ margin-bottom:6px; } .pi input{ width:100%; accent-color:var(--acento); min-height:32px; }
+`;
+// Inventa un horario con esas parejas que se pisan. El azar es siempre el mismo para la misma semilla
+export function inventa(n, parejas, semilla) { let x = semilla % 2147483646 + 1; const az = () => (x = x * 48271 % 2147483647) % n, V = Array.from({ length: n }, () => []); let k = 0; while (k < parejas) { const a = az(), b = az(); if (a !== b && !V[a].includes(b)) { V[a].push(b); V[b].push(a); k++; } } return V; }
+// Empieza siempre por el examen al que menos turnos le quedan (y, si empatan, por el que más se pisa). Cuenta cuántas veces pone un turno
+export function prueba(V, tope = 2e6) { const n = V.length, L = Array(n).fill(7), P = Array(n).fill(false), B = [0, 1, 1, 2, 1, 2, 2, 3]; let k = 0, harto = false;
+  const sigue = (h, u) => { if (h === n) return true; let x = -1; for (let i = 0; i < n; i++) if (!P[i] && (x < 0 || B[L[i]] < B[L[x]] || (B[L[i]] === B[L[x]] && V[i].length > V[x].length))) x = i;
+    for (let c = 0; c < Math.min(3, u + 1); c++) if (L[x] >> c & 1) { if (++k > tope) { harto = true; return true; } P[x] = true; const Q = V[x].filter(y => !P[y] && L[y] >> c & 1); for (const y of Q) L[y] ^= 1 << c; if (Q.every(y => L[y]) && sigue(h + 1, Math.max(u, c + 1))) return true; for (const y of Q) L[y] ^= 1 << c; P[x] = false; } return false; };
+  const sale = sigue(0, 0); return { sale: harto ? null : sale, veces: k }; }
+function monta(C, D, el) {
+  const max = Math.max(...D.mediana), n = D.parejas.length, q = marco(el, C, CSS, '<div class="pi"><p class="pi-e pi-t">Turnos puestos, contando las vueltas atrás</p><div class="pi-g" role="group" aria-label="Cuánto cuesta, según las parejas que se pisan"></div><div class="pi-e"><span>' + D.parejas[0] + " parejas</span><span>" + D.parejas[n - 1] + ' parejas</span></div><input type="range" min="0" max="' + (n - 1) + '" aria-label="Parejas que se pisan"></div><p class="mv-narr" aria-live="polite"></p><p class="pi-l"><span>Casi todos salen</span><span class="m">Unos sí y otros no</span><span class="n">Casi ninguno sale</span></p><div class="mv-fila"><button type="button" class="mv-b prim" data-h="uno">Inventa uno</button>' + PROY + "</div>");
+  let i = 0, s = 0; const r = q("input"), clase = j => D.salen[j] > .9 * D.veces ? "" : D.salen[j] < .1 * D.veces ? "no" : "medio";
+  const ve = extra => { r.value = i; q(".pi-g").innerHTML = D.parejas.map((p, j) => '<button type="button" tabindex="-1" data-j="' + j + '" class="' + clase(j) + '" aria-pressed="' + (j === i) + '" aria-label="' + p + ' parejas"><i style="height:' + 100 * D.mediana[j] / max + '%"></i></button>').join(""); q(".mv-narr").innerHTML = md(extra || "**" + D.parejas[i] + " parejas que se pisan.** De " + D.veces + " horarios, salen " + D.salen[i] + ". Lo normal es acabar poniendo un turno **" + miles(D.mediana[i]) + "** veces."); };
+  r.addEventListener("input", () => { i = +r.value; ve(); }); q(".pi-g").addEventListener("click", e => { const b = e.target.closest("[data-j]"); if (b) { i = +b.dataset.j; ve(); } });
+  q('[data-h="uno"]').addEventListener("click", () => { const p = D.parejas[i], x = prueba(inventa(D.n, p, 7000000 + p * 1000 + ++s)); ve("Uno nuevo, con " + p + " parejas: **" + (x.sale === null ? "me rindo" : x.sale ? "sale" : "no se puede") + "**. He puesto un turno " + miles(x.veces) + " veces."); });
+  ve();
+}
+export default { render({ model, el }) { const C = lee(model, ["archivo"]); carga(el, trae(C.archivo), D => monta(C, D, el)); } };

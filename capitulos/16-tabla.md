@@ -138,7 +138,7 @@ La tabla tenía 11 columnas. Ahora tiene **10 001**. Las cosas son las mismas 
 
 La tabla no crece solo con cuántas cosas hay. Crece con **lo grandes que son los números**. Con cuarenta cosas y pesos en kilos es una maravilla. Con pesos de veinte cifras, no cabe en ningún ordenador.
 
-Nadie conoce una manera que sea siempre rápida, pesen lo que pesen. Es uno de los problemas difíciles de verdad, los del capítulo 25.
+Nadie conoce una manera que sea siempre rápida, pesen lo que pesen. Es uno de los [problemas difíciles de verdad](25-dificil.md).
 
 ## Ejercicios
 

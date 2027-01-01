@@ -1,0 +1,18 @@
+{
+ "ruta": {
+  "nombre": "Dieciséis recados",
+  "codigo": "from math import dist\n\nsitios = [(75, 95), (85, 10), (40, 50), (35, 25), (60, 45), (85, 25),\n          (10, 35), (20, 45), (55, 25), (85, 85), (20, 70), (10, 55),\n          (30, 85), (95, 35), (80, 70), (5, 15)]\n\ndef largo(ruta):\n    total = 0\n    for i in range(len(ruta)):\n        total = total + dist(ruta[i - 1], ruta[i])\n    return total\n\ndef vecino(sitios):\n    ruta, faltan = [sitios[0]], sitios[1:]\n    while faltan:\n        cerca = min(faltan, key=lambda s: dist(ruta[-1], s))\n        faltan.remove(cerca)\n        ruta.append(cerca)\n    return ruta\n\ndef descruza(ruta):\n    mejora = True\n    while mejora:\n        mejora = False\n        for i in range(1, len(ruta)):\n            for j in range(i + 1, len(ruta)):\n                otra = ruta[:i] + ruta[i:j + 1][::-1] + ruta[j + 1:]\n                if largo(otra) < largo(ruta) - 0.001:\n                    ruta, mejora = otra, True\n    return ruta\n\nruta = vecino(sitios)\nprint(round(largo(ruta)), \"km, siempre al más cercano\")\nprint(round(largo(descruza(ruta))), \"km, después de descruzar\")",
+  "visto": {
+   "dicho": "511 km, siempre al más cercano\n390 km, después de descruzar\n",
+   "pasos": 31066
+  }
+ },
+ "cajas": {
+  "nombre": "Las cajas",
+  "codigo": "def primera(cosas, cabe):\n    cajas = []\n    for cosa in cosas:\n        sirven = [caja for caja in cajas if sum(caja) + cosa <= cabe]\n        if sirven:\n            sirven[0].append(cosa)\n        else:\n            cajas.append([cosa])\n    return cajas\n\ncosas = [2, 5, 2, 3, 2, 1, 6, 2, 7, 5, 7, 6]\nprint(len(primera(cosas, 10)), \"cajas, por orden\")\nprint(len(primera(sorted(cosas, reverse=True), 10)), \"cajas, las grandes primero\")",
+  "visto": {
+   "dicho": "7 cajas, por orden\n5 cajas, las grandes primero\n",
+   "pasos": 181
+  }
+ }
+}

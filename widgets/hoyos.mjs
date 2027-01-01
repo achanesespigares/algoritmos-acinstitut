@@ -1,0 +1,25 @@
+// hoyos.mjs · Una bola que solo sabe bajar, y se queda en el primer hoyo. Con empujones, puede salir (libro de Algoritmos · AC Institut)
+// Directiva: {"titulo":"…","etiqueta":"…","idea":"…","alturas":[40,31],"empuja":false}
+import { md, lee, marco, PROY } from "./base.mjs";
+const CSS = `
+.hy-d{ position:relative; height:230px; max-width:640px; } .hy-d svg{ position:absolute; inset:0; width:100%; height:100%; } .hy-d path{ fill:var(--fila); stroke:var(--tinta); stroke-width:2; vector-effect:non-scaling-stroke; } .hy-d button{ position:absolute; top:0; bottom:0; padding:0; border:0; background:none; cursor:pointer; } .hy-d button:hover{ background:#7A1F3614; } .hy-d i, .hy-d u{ position:absolute; border-radius:50%; transform:translate(-50%,-100%); pointer-events:none; } .hy-d i{ width:20px; height:20px; background:var(--acento); border:2px solid #fff; box-shadow:0 0 0 1.5px var(--acento); } .hy-d u{ width:10px; height:10px; background:var(--filete); } .hy-d u.bien{ background:var(--verde); } .hy-n{ font:600 15px/1.4 var(--titulo); }
+`;
+export const fondo = A => A.indexOf(Math.min(...A));
+// Baja mientras algún lado esté más bajo. Devuelve por dónde ha pasado
+export function rueda(A, i) { const R = [i]; for (;;) { const L = [i - 1, i + 1].filter(j => j >= 0 && j < A.length && A[j] < A[i]); if (!L.length) return R; i = L.reduce((a, b) => A[b] < A[a] ? b : a); R.push(i); } }
+// Con empujones: un paso a suertes cada vez. Si sube, a veces también vale, y cada vez menos. Al final, rueda
+export function empuja(A, i, az, veces = 1500, calor = 20) { const R = [i]; for (let k = 0; k < veces; k++) { const T = calor * (1 - k / veces) + .01, j = i + (az() < .5 ? -1 : 1); if (j >= 0 && j < A.length && (A[j] <= A[i] || az() < Math.exp((A[i] - A[j]) / T))) i = j; R.push(i); } return [...R, ...rueda(A, i).slice(1)]; }
+function monta(C, el) {
+  const A = C.alturas, n = A.length, max = Math.max(...A) * 1.12, B = fondo(A), x = i => 100 * (i + .5) / n, y = i => 100 * (1 - A[i] / max), q = marco(el, C, CSS, '<p class="mv-narr" aria-live="polite"></p><div class="hy-d"></div><p class="hy-n"></p><div class="mv-fila">' + (C.empuja ? '<button type="button" class="mv-b prim" data-h="emp" aria-pressed="true">Con empujones</button>' : "") + '<button type="button" class="mv-b" data-h="todas">Desde todos los sitios</button><button type="button" class="mv-b" data-h="nuevo">Empezar otra vez</button>' + PROY + "</div>");
+  let H = [], b = null, con = !!C.empuja, t, reloj = null; const para = () => { clearInterval(reloj); reloj = null; }, ini = () => { H = []; b = null; t = "Toca el terreno para soltar la bola."; };
+  const d = "M0 100L0 " + y(0) + A.map((_, i) => "L" + x(i) + " " + y(i)).join("") + "L100 " + y(n - 1) + "L100 100Z";
+  q(".hy-d").innerHTML = '<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="' + d + '"/></svg><div class="hy-h"></div>' + A.map((_, i) => '<button type="button" data-i="' + i + '" style="left:' + 100 * i / n + "%;width:" + 100 / n + '%" aria-label="Soltar la bola en el sitio ' + (i + 1) + '"></button>').join("");
+  function pinta() { const c = {}; H.forEach(i => { c[i] = (c[i] || 0) + 1; }); q(".hy-h").innerHTML = Object.keys(c).map(i => '<u class="' + (+i === B ? "bien" : "") + '" style="left:' + x(+i) + "%;top:" + y(+i) + '%"></u>').join("") + (b === null ? "" : '<i style="left:' + x(b) + "%;top:" + y(b) + '%"></i>'); const k = H.filter(i => i === B).length; q(".hy-n").textContent = H.length ? "En el más hondo: " + k + " de " + H.length : "Aún no la has soltado"; if (C.empuja) q('[data-h="emp"]').setAttribute("aria-pressed", String(con)); q(".mv-narr").innerHTML = md(t); }
+  const dice = i => i === B ? "**El más hondo de todos.**" : "**Se ha parado.** A los dos lados sube, así que se queda. Pero hay un hoyo más hondo.";
+  el.addEventListener("click", e => { const o = e.target.closest("button"); if (!o) return; const h = o.dataset; para();
+    if (h.h === "nuevo") ini(); else if (h.h === "emp") { con = !con; t = con ? "Ahora, con empujones: al principio fuertes, y cada vez más flojos." : "Sin empujones: solo baja."; H = []; b = null; }
+    else if (h.h === "todas") { H = A.map((_, i) => { const R = con ? empuja(A, i, Math.random) : rueda(A, i); return R[R.length - 1]; }); b = null; const k = H.filter(i => i === B).length; t = "Una vez desde cada sitio. De " + n + ", **" + k + "** acaban en el más hondo."; }
+    else if (h.i !== undefined) { const R = con ? empuja(A, +h.i, Math.random) : rueda(A, +h.i), f = R[R.length - 1], fin = () => { para(); b = f; H.push(f); t = dice(f); pinta(); }; if (matchMedia("(prefers-reduced-motion:reduce)").matches) return fin(); let k = 0; const salto = Math.ceil(R.length / 90); t = con ? "Empujones, cada vez más flojos…" : "Baja…"; reloj = setInterval(() => { if (!el.isConnected) return para(); if (k >= R.length - 1) return fin(); b = R[k]; k += salto; pinta(); }, con ? 40 : 70); b = R[0]; } else return; pinta(); });
+  ini(); pinta();
+}
+export default { render({ model, el }) { monta(lee(model, ["alturas", "empuja"]), el); } };

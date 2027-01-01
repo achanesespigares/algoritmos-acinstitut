@@ -306,7 +306,7 @@ vale("parte III: los visualizadores cuentan lo mismo que Python", sale == [[X.tr
 vale("parte III: el visualizador de los dedos tacha lo que dice el texto", "N * (N - 1) / 2 - (j - i) * (j - i + 1) / 2" in lee("widgets/dedos.mjs") and "(D - 1) * (v + 1)" in lee("widgets/ventana.mjs"))
 t02, t15 = (js(f"datos/{c}/taller.json") for c in ("02", "15")); fuera = t15["monedas"]["visto"]["pasos"] - X.pasos("15/monedas", "mejor", 40)
 vale("el taller cuenta las líneas de fuera, y se dice", f"(El taller dirá {t15['monedas']['visto']['pasos']}, porque cuenta también las cuatro líneas de fuera" in lee("capitulos/15-memoria.md") and fuera == 4 and f"la tabla dice {miles(100 ** 2 + 100 + 2)} y el taller dice {miles(t02['parejas']['visto']['pasos'])}." in lee("capitulos/02-pasos.md"))
-vale("parte III: los capítulos que aún no están se nombran con su número", all(s in lee(f) for f, s in (("capitulos/13-podar.md", "con cincuenta no hay poda que lo salve. Es el capítulo 25"), ("capitulos/16-tabla.md", "corrector ortográfico entero en el capítulo 29"), ("capitulos/16-tabla.md", "los problemas difíciles de verdad, los del capítulo 25"))))
+vale("parte III: los capítulos que aún no están se nombran con su número", all(s in lee(f) for f, s in (("capitulos/16-tabla.md", "corrector ortográfico entero en el capítulo 29"),)))
 # Capítulo 14: ser goloso
 T = lee("capitulos/14-goloso.md"); G, B = H.goloso, lambda k, ms: H.cuantas(k, ms)[k]; W = {w: conf(T, w) for w in ("cambio", "paso", "fiar", "aula", "adivina", "taller")}; S = [1, 2, 5, 10]; R = [1, 3, 4]; GB = [1, 3, 6, 12, 24, 30]
 E, raro = H.experimento(); A = js("datos/14/aula.json"); M = js("datos/14/monedas.json"); fila = lambda X: {r: len(v) for r, v in X["reglas"].items()}; PR = {k: lee(f"programas/14/{k}.py") for k in ("cambio", "mejor", "fiar", "aula")}
@@ -556,5 +556,93 @@ def cierra5(K, a):
         R.append([x, m, c])
     return R
 vale("parte V: los visualizadores hacen la misma cuenta que Python", len(LL5) > 20 and s5 and s5[0] == [nube(M) for M in LL5] and s5[1] == [6, 5] and s5[2] == [{"orden": orden5(TOR)}, {"circulo": ["cuenta", "contrato", "padrón", "alquiler", "cuenta"]}] and s5[3] == cierra5(CAL, "Casa") and s5[4][0] == 13 and sorted(s5[4][1]) == sorted(k for k, _, _ in EL) and s5[5] == [10, 10, 7] and all(x == [70, 69] for x in s5[6]) and s5[7] == [2, 4, 4, 0])
+# Parte VI: cuando no hay manera
+import datos6 as Z6
+for f, h in Z6.DATOS.items(): vale(f"{f} es lo que sale hoy", js(f) == json.loads(json.dumps(h())))
+def esta6(f, *cuales): B = re.split(r"\n\n(?=\S)", Z6.cod(f)); return all(any(b.startswith(f"def {c}(") and b in T for b in B) for c in cuales)
+dec = lambda x, n=1: f"{x:.{n}f}".replace(".", ",")
+# Capítulo 25: difíciles de verdad
+T = lee("capitulos/25-dificil.md"); V25 = conf(T, "visita")[0]["figuras"]; K25 = conf(T, "colorea")[0]["casos"]; PK = js("datos/25/pico.json"); X25 = Z6.corre("25/exacta"); NU, IDA = X25[0]["numeros"], Z6.nodo("return [D[0].map(f => W.visita.busca(f)), D[1].map(k => W.colorea.reparte(k)), D[1].map(k => W.colorea.reparte({ ...k, turnos: k.turnos - 1 }).sale)]", V25, K25)
+def vecinas(F): M = {x: set() for x in F["puntos"]}; [(M[l[0]].add(l[1]), M[l[1]].add(l[0])) for l in F["lineas"]]; return M
+def dos_colores(M):
+    C = {}; q = [next(iter(M))]; C[q[0]] = 0
+    for x in q:
+        for y in M[x]:
+            if y not in C: C[y] = 1 - C[x]; q.append(y)
+            elif C[y] == C[x]: return None
+    return sorted(collections.Counter(C.values()).values()) if len(C) == len(M) else None
+V20, V11 = map(vecinas, V25); vuelta = IDA[0][0]["camino"]
+vale("capítulo 25: las dos vueltas", len(V20) == 20 and len(V25[0]["lineas"]) == 30 and all(len(v) == 3 for v in V20.values()) and Z6.bolas(list(V20), V25[0]["lineas"]) == 30 and sorted(vuelta) == sorted(V20) and all(b in V20[a] for a, b in zip(vuelta, vuelta[1:] + vuelta[:1])) and len(V11) == 11 and len(V25[1]["lineas"]) == 18 and Z6.bolas(list(V11), V25[1]["lineas"]) == 0 and IDA[0][1]["camino"] is None and dos_colores(V11) == [5, 6])
+def pisa(M):      # la misma búsqueda que en la página, contando lo que pisa
+    N = list(M); k = 1
+    def sigue(c):
+        nonlocal k
+        if len(c) == len(N): return N[0] in M[c[-1]]
+        for y in O[c[-1]]:
+            if y not in c:
+                k += 1
+                if sigue(c + [y]): return True
+        return False
+    O = {x: [] for x in M}; [(O[a].append(b), O[b].append(a)) for a, b in F["lineas"]]; r = sigue([N[0]]); return r, k
+F = V25[0]; P20 = pisa(V20); F = V25[1]; P11 = pisa(V11)
+vale("capítulo 25: lo que pisa el programa, contado en Python", (P20, P11) == ((True, IDA[0][0]["pisadas"]), (False, IDA[0][1]["pisadas"])))
+SUMAS = collections.Counter(sum(c) for k in range(len(NU) + 1) for c in H.itertools.combinations(NU, k)); ta = lambda n: 2 ** n / 1e7
+frases("capítulo 25", f"encuentra una vuelta pisando {P20[1]} puntos", f"para saberlo ha pisado **{P11[1]}**", "En 1857, William Rowan Hamilton inventó [un juego con veinte puntos](https://mathworld", "¿Hay algunos que sumen justo {}?".format(X25[0]["meta"]), " + ".join(map(str, eval(X25[1].split("\n")[0]))) + ". Encontrarla", f"ha costado **{X25[0]['probados']} grupos**", f"| 10 | {2 ** 10} | Un instante |", f"| 30 | {miles(2 ** 30)} | Casi 2 minutos |", f"| 50 | {2 ** 50 // 10 ** 12} billones | Más de 3 años |", f"| 70 | {2 ** 70 // 10 ** 18} trillones | **{dec(ta(70) / 31557600 / 1e6)} millones de años** |",
+       "en 1971 Stephen Cook y Leonid Levin", "vale un millón de dólares](https://www.claymath.org/millennium/p-vs-np/)", "qué pasa con 200 exámenes y tres turnos", f"Con 300 parejas que se pisan sobra sitio, y salen a la primera: 200 exámenes, {PK['mediana'][0]} turnos puestos. Con 600", f"donde unos salen y otros no: {max(PK['mediana'])}", "Entre 2005 y 2006 se calculó [el recorrido más corto por 85\u202f900 puntos](https://www.math.uwaterloo.ca/tsp/pla85900/")
+vale("capítulo 25: la suma exacta", SUMAS[X25[0]["meta"]] == 1 and SUMAS[369] == 0 and len(NU) == 10 and corre("25/exacta", ("= 336", "= 369")).split() == ["None", "1024", "grupos", "probados"] and corre("25/exacta", ("= 336", "= 369"), ("139]", "139, 500]")).split()[1] == "2048" and 105 < ta(30) < 120 and 3 < ta(50) / 31557600 < 4)
+def cuantas_maneras(k):      # repartos que valen, contando como distintos los que solo cambian de número
+    M = vecinas(k); N = list(M); fij = k.get("fijos", {})
+    def sigue(P):
+        x = min((y for y in N if y not in P), key=lambda y: -len([z for z in M[y] if z in P]), default=None)
+        return 1 if x is None else sum(sigue({**P, x: t}) for t in range(1, k["turnos"] + 1) if all(P.get(y) != t for y in M[x]))
+    return sigue(dict(fij))
+vale("capítulo 25: los tres casos", [cuantas_maneras(k) for k in K25] == [2, 6, 1] and [len(k["puntos"]) for k in K25] == [8, 9, 16] and [len(k["lineas"]) for k in K25] == [11, 16, 56] and all(all(r["sale"][l[0]] != r["sale"][l[1]] for l in k["lineas"]) for r, k in zip(IDA[1], K25)) and IDA[2] == [None] * 3)
+TU, SU = Z6.corre("25/turnos")[0], Z6.corre("25/sudoku")[0]; vale("capítulo 25: los talleres son los casos del visualizador", esta6("25/turnos", "reparte") and Z6.cod("25/turnos").split("pisan = ")[0] == Z6.cod("25/sudoku").split("casillas = ")[0] and {k: set(v) for k, v in TU["pisan"].items()} == vecinas(K25[1]) and TU["reparte"](TU["pisan"], [1, 2, 3], {}) == IDA[1][1]["sale"] and {f"{f + 1}-{c + 1}": v for (f, c), v in SU["sale"].items()} == IDA[1][2]["sale"] and {f"{f + 1}-{c + 1}": {f"{a + 1}-{b + 1}" for a, b in v} for (f, c), v in SU["pisan"].items()} == vecinas(K25[2]) and [x["ejemplos"] for x in conf(T, "taller")] == [["exacta"], ["turnos", "sudoku"]])
+MU = [300, 400, 460, 500, 600]; vale("capítulo 25: las barras, y la misma cuenta en Python", PK["parejas"] == Z6.PAREJAS and [list(x) for x in Z6.barras(MU)] == [[PK[c][PK["parejas"].index(p)] for c in ("mediana", "salen", "rinde")] for p in MU] and all(list(Z6.prueba(Z6.inventa(200, p, p * 1000 + i))) == x for p, i, x in Z6.nodo("return D[0].map(([p, i]) => { const x = W.pico.prueba(W.pico.inventa(200, p, p * 1000 + i)); return [p, i, [x.sale, x.veces]]; })", [[300, 1], [420, 2], [440, 5], [500, 4], [520, 7], [600, 3]])) and PK["mediana"][0] == 200 and PK["mediana"][-1] < 200 and PK["salen"][0] == 101 and PK["salen"][-1] == 0)
+frases("capítulo 25, ejercicios", f"41 + 67 + 94 + 139 son {41 + 67 + 94 + 139}", "se llega a 369", f"sí, son {41 + 67 + 94 + 139}", f"probar los {2 ** 10} grupos. Y no se puede", "Con 30 números tarda un minuto. ¿Y con 40?", f"Unas {round(1024 / 60)} horas", "1024 veces más grupos, y 1024 minutos", "7. Cinco y seis")
+vale("capítulo 25: los números del ejercicio están en el taller", {41, 67, 94, 139} <= set(NU))
+# Capítulo 26: casi lo mejor
+T = lee("capitulos/26-casi.md"); RE = conf(T, "recados")[0]; MP = js("datos/26/mapas.json"); P50 = [tuple(x) for x in RE["sitios"]]; L50 = {"v": Z6.vecino(P50)}; D50, CAM = Z6.descruza(P50, L50["v"]); mide5 = lambda r: Z6.largo(P50, r); CAB = Z6.cable(P50); BOLA = conf(T, "hoyos")[0]["alturas"]; CJ = conf(T, "cajas")[0]; RU6 = Z6.corre("26/ruta"); ME = MP["recorrido"]
+vale("capítulo 26: el mapa", P50 == Z6.CINCUENTA and len(P50) == 50 and sorted(ME) == list(range(50)) and round(mide5(ME)) == RE["mejor"] == 575 and CAB < mide5(ME) < mide5(D50) < mide5(L50["v"]) and Z6.descruza(P50, ME)[1] == 0)
+frases("capítulo 26", f"un número de {len(str(math.factorial(49) // 2))} cifras", f"salen {round(mide5(L50['v']))} km", f"Con {CAM} cambios se queda en {round(mide5(D50))}. El mejor mide **{RE['mejor']}**. Te pasas en un {round(100 * (mide5(D50) / mide5(ME) - 1))} %", f"Son {miles(js('datos/26/taller.json')['ruta']['visto']['pasos'])} pasos. Probar todos los órdenes serían {miles(math.factorial(15) // 2)} recorridos", f"inventado {MP['mapas']} mapas de cada tamaño",
+       *["| {} | {} % | {} | {} |".format(f["sitios"], dec(f["cercano"]), ("**{} %**" if f["sitios"] == 100 else "{} %").format(dec(f["descruzado"])), f"{f['clavados']} de 30" if f["clavados"] else "Ninguna") for f in MP["filas"]],
+       f"Por orden salen {len(Z6.programa('26/cajas')['primera'](CJ['cosas'], 10))} cajas. Empezando por las que más pesan, {len(Z6.programa('26/cajas')['primera'](sorted(CJ['cosas'], reverse=True), 10))}", f"todo pesa {sum(CJ['cosas'])} kg, y en cuatro caben 40", f"el cable mínimo: {round(CAB)} km. Con {round(mide5(D50))}", f"te pasas en un {math.ceil(100 * (mide5(D50) / CAB - 1))} % como mucho", "mejora de 10⁻³⁶: un cero, una coma, 35 ceros y un 1", "En 2020, tres investigadores [lo bajaron un poco más](https://arxiv.org/abs/2007.01409)", "En 1976 se consiguió bajar del doble a una vez y media", f"mide {round(mide5(D50))}, y hay uno de {RE['mejor']}")
+vale("capítulo 26: los programas", esta6("26/ruta", "descruza") and len(RU6[0]["sitios"]) == 16 and RU6[1].split("\n")[0].startswith("511 km") and RU6[0]["sitios"] == Z6.mapa(16, 40, 5, 1, 19, 12) and Z6.corre("26/cajas")[0]["cosas"] == CJ["cosas"] and CJ["cabe"] == 10 and sum(CJ["cosas"]) > 40 and f"{1e-36:.36f}".replace(".", ",") == "0," + "0" * 35 + "1" and [x["ejemplos"] for x in conf(T, "taller")] == [["ruta"], ["cajas"]])
+def mejor10(P):      # el más corto, apuntando lo ya mirado: qué sitios se han pisado y en cuál se está
+    D, n = [[math.dist(a, b) for b in P] for a in P], len(P); t = {(1 << j, j): D[0][j] for j in range(1, n)}
+    for S in range(2, 1 << n, 2):
+        for j in range(1, n):
+            if S >> j & 1 and S != 1 << j: t[S, j] = min(t[S ^ 1 << j, i] + D[i][j] for i in range(1, n) if S >> i & 1 and i != j)
+    return min(t[(1 << n) - 2, j] + D[j][0] for j in range(1, n))
+DIEZ = []
+for s in range(30):
+    azd = random.Random(s); P = [(azd.randint(3, 97), azd.randint(3, 97)) for _ in range(10)]; DIEZ.append((Z6.largo(P, Z6.vecino(P)), Z6.largo(P, Z6.descruza(P, Z6.vecino(P))[0]), mejor10(P)))
+vale("capítulo 26: la tabla, en los mapas de diez sitios", [round(100 * sum(x[k] / x[2] - 1 for x in DIEZ) / 30, 1) for k in (0, 1)] == [MP["filas"][0]["cercano"], MP["filas"][0]["descruzado"]] and sum(x[1] < x[2] + 1e-6 for x in DIEZ) == MP["filas"][0]["clavados"] and [f["sitios"] for f in MP["filas"]] == [10, 20, 50, 100])
+AR = Z6.arranques(); frases("capítulo 26, la grieta y las soluciones", "hemos descruzado mil órdenes al azar", f"El más corto ha salido de {round(min(AR))} km. **Ninguno ha llegado a {RE['mejor']}.**", f"entre {round(min(AR))} y {round(max(AR))} km", "5 + 5 + 3 + 3 = 16. Por los lados, 3 + 4 + 3 + 4 = 14", "Tu recorrido mide 300 km, y el cable, 250", "Un 20 % como mucho: 300 entre 250 es 1,2, y el mejor no baja de 250", "Trece cosas de 6 kg, en cajas de 10", f"Pesan {13 * 6} kg: ocho cajas. Pero dos no caben juntas, así que son trece", "las esquinas de un rectángulo de 3 por 4")
+vale("capítulo 26: cuentas de las soluciones", len(AR) == 1000 and math.hypot(3, 4) == 5 and math.ceil(78 / 10) == 8 and len(Z6.programa("26/cajas")["primera"]([6] * 13, 10)) == 13)
+azc = random.Random(26); vale("capítulo 26: dos cajas a medias, nunca", all(sum(2 * sum(b) <= 10 for b in Z6.programa("26/cajas")["primera"]([azc.randint(1, 10) for _ in range(azc.randint(1, 30))], 10)) <= 1 for _ in range(300)))
+def doblado(P):      # el cable, ida y vuelta, saltándose los repetidos
+    M = collections.defaultdict(list); [(M[a].append(b), M[b].append(a)) for _, a, b in Z6.programa("24/cable")["cable"](range(len(P)), sorted((math.dist(P[a], P[b]), a, b) for a, b in H.itertools.combinations(range(len(P)), 2)))]; r, q = [], [0]
+    while q:
+        x = q.pop()
+        if x not in r: r.append(x); q.extend(M[x])
+    return r
+vale("capítulo 26: el cable doblado no pasa del doble", mide5(doblado(P50)) <= 2 * CAB and sorted(doblado(P50)) == list(range(50)))
+# Capítulo 27: que decida el azar
+T = lee("capitulos/27-azar.md"); PR = Z6.programa("27/primo")["delata"]; TG = conf(T, "testigos")[0]["numeros"]; BJ = conf(T, "baraja")[0]; cal = {n: sum(not PR(a, n) for a in range(2, n - 1)) for n in TG}; es_primo = lambda n: n > 1 and all(n % d for d in range(2, int(n ** .5) + 1)); M39 = 2 ** 127 - 1
+vale("capítulo 27: los testigos", TG == [91, 97, 561] and 7 * 13 == 91 and cal[97] == 94 and all(4 * sum(not PR(a, n) for a in range(1, n)) <= n - 1 or es_primo(n) for n in range(9, 1500, 2)) and all(not any(PR(a, n) for a in range(2, n - 1)) for n in range(5, 800) if es_primo(n)) and (2 ** 127 + 1) % 3 == 0)
+frases("capítulo 27", "91 es 7 × 13. De los 88 testigos", f"Al 91 lo delatan {88 - cal[91]} de 88. Al 561, {558 - cal[561]} de 558. Al 97, ninguno", "| 1 | 1 vez de cada 4 |", f"| 5 | 1 de cada {4 ** 5} |", f"| 10 | 1 de cada {miles(4 ** 10)} |", "| 20 | **1 de cada billón** |", f"Con uno de {len(str(M39))} cifras", f"Los dos juntos son {js('datos/27/taller.json')['primo']['visto']['pasos']} pasos", f"serían {math.isqrt(M39) // 10 ** 18} trillones de divisiones", "[una norma](https://csrc.nist.gov/pubs/fips/186-5/final)", "desde 10 de los 40 sitios", "unas siete de cada diez veces", f"sale **{sum(x < mide5(ME) + 1e-6 for x in Z6.templados())} de cada 100 veces**", "Descruzar mil órdenes al azar no dio ni una vez con el de 575", "Descruzando salían 390 km", "3 × 3 × 3 = 27 sorteos", "**27 no se puede repartir entre 6.** Tres órdenes salen en 5 sorteos, y los otros tres, en 4", "3 × 2 × 1 = 6 sorteos", "como mucho, una de cada cuatro veces. Repites veinte veces")
+SO = Z6.programa("27/baraja")["sorteos"]; vale("capítulo 27: cuentas", 10 ** 12 < 4 ** 20 and es_primo(97) and sorted(SO([0, 1, 2], [0, 1, 2], [0, 1, 2]).values()) == [4, 4, 4, 5, 5, 5] and list(SO([0, 1, 2], [1, 2], [2]).values()) == [1] * 6 and .68 < Z6.empujones() / 1600 < .75 and BOLA == Z6.TERRENO == conf(T, "hoyos")[0]["alturas"] and conf(T, "hoyos")[0]["empuja"] and conf(T, "recados")[0]["sitios"] == RE["sitios"] and conf(T, "recados")[0]["mejor"] == 575 and conf(T, "recados")[0]["azar"] and Z6.corre("27/templa")[0]["sitios"] == RU6[0]["sitios"] and RU6[1].split("\n")[1].startswith("390 km") and esta6("27/primo", "parece_primo") and [x["ejemplos"] for x in conf(T, "taller")] == [["primo"], ["templa"], ["baraja"]])
+frases("capítulo 27, soluciones", f"como mucho, 1 vez de cada {4 ** 5}", f"4 × 4 × 4 × 4 = {4 ** 4}. Entre 24", "los 24 órdenes", "La segunda la cambias con probabilidad 1/2, la tercera con 1/3")
+vale("capítulo 27: cuatro cartas", 4 ** 4 % math.factorial(4) != 0)
+# Parte VI: las cuentas que hace la propia página son las mismas
+s6 = Z6.nodo("""const R = W.recados, P = D[0], v = R.vecino(P), d = R.descruza(P, v), A = D[1];
+return [v, d.ruta, d.veces, R.cable(P).km, R.largo(P, D[2]), A.map((_, i) => W.hoyos.rueda(A, i).pop()), W.hoyos.fondo(A), W.cajas.primera(D[3], 10), W.cajas.grandes(D[3], 10), W.cajas.alMenos(D[3], 10), D[4].map(n => Array.from({ length: n - 3 }, (_, i) => W.testigos.delata(i + 2, n))), D[4].map(W.testigos.cuantos), W.baraja.todos(false), W.baraja.todos(true)]""", P50, BOLA, ME, CJ["cosas"], TG)
+def rueda6(i):
+    while (L := [j for j in (i - 1, i + 1) if 0 <= j < len(BOLA) and BOLA[j] < BOLA[i]]): i = min(L, key=lambda j: BOLA[j])
+    return i
+RT = lee("widgets/recados.mjs"); vale("recados: lo que dice de los cambios malos es la cuenta que hace", bool(m6 := re.search(r"empeora (\d+) km lo acepta \" \+ Math\.round\(100 \* Math\.exp\(-(\d+) / s\.calor\)\)", RT)) and m6[1] == m6[2] and "Math.exp(-g / T)" in RT)
+PRI = Z6.programa("26/cajas")["primera"]; CAE = [rueda6(i) for i in range(len(BOLA))]
+vale("parte VI: los visualizadores hacen la misma cuenta que Python", s6[:3] == [L50["v"], D50, CAM] and abs(s6[3] - CAB) < 1e-6 and abs(s6[4] - mide5(ME)) < 1e-6 and s6[5] == CAE and s6[6] == BOLA.index(min(BOLA)) and CAE.count(s6[6]) == 10 and len(BOLA) == 40 and s6[7] == PRI(CJ["cosas"], 10) and s6[8] == PRI(sorted(CJ["cosas"], reverse=True), 10) and s6[9] == 5 and s6[10] == [[PR(a, n) for a in range(2, n - 1)] for n in TG] and s6[11] == [n - 3 - cal[n] for n in TG] and s6[12] == SO([0, 1, 2], [0, 1, 2], [0, 1, 2]) and s6[13] == SO([0, 1, 2], [1, 2], [2]))
 
 print("\n".join(mal) if mal else "Todo bien: " + ", ".join(f"{v} {k}" for k, v in n.items())); sys.exit(bool(mal))

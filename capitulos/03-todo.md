@@ -131,7 +131,7 @@ Lo lógico sería pensar: pues espero a tener un ordenador mejor.
 
 - [Podar](13-podar.md) es probarlo todo, pero dejando de mirar en cuanto se ve que por ahí no hay nada.
 - [No calcularlo dos veces](15-memoria.md) es darse cuenta de que muchos casos son el mismo.
-- Y a veces no se conoce nada mejor que probarlo casi todo. Son los problemas difíciles de verdad: capítulo 25.
+- Y a veces no se conoce nada mejor que probarlo casi todo. Son los [problemas difíciles de verdad](25-dificil.md).
 
 ```{anywidget} ../widgets/hilo.mjs
 {"hilos":[{"libro":"ciberseguridad","ruta":"/capitulos/contrasena","texto":"El otro lado de la maleta: cuánto aguanta una contraseña si alguien las prueba todas."},{"libro":"sage","ruta":"/capitulos/combinatoria","texto":"Contar los casos sin fabricarlos."},{"libro":"haskell","ruta":"/capitulos/quickcheck","texto":"Un juez que, además, te da el fallo más pequeño."}]}

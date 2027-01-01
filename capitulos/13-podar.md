@@ -101,7 +101,7 @@ Se llama **poda alfa-beta**. En el tres en raya entero hay 549 946 posiciones 
 
 ## Conexiones
 
-- Los recados son un problema famoso, y con cincuenta no hay poda que lo salve. Es el capítulo 25.
+- Los recados son un problema famoso, y con cincuenta estas podas ya no bastan. Es de los [difíciles de verdad](25-dificil.md).
 - La otra manera de no mirar es apuntar lo ya mirado: [no calcularlo dos veces](15-memoria.md).
 
 ```{anywidget} ../widgets/hilo.mjs
