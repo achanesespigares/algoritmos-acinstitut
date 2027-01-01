@@ -1,0 +1,26 @@
+{
+ "trozos": {
+  "nombre": "Cuántos trozos",
+  "codigo": "def fondo(mapa, aqui, vistos):\n    vistos.add(aqui)\n    for otro in mapa[aqui]:\n        if otro not in vistos:\n            fondo(mapa, otro, vistos)\n\ndef trozos(mapa):\n    vistos = set()\n    cuantos = 0\n    for punto in mapa:\n        if punto not in vistos:\n            cuantos = cuantos + 1\n            fondo(mapa, punto, vistos)\n    return cuantos\n\ntriangulos = {\"A\": \"BC\", \"B\": \"AC\", \"C\": \"AB\", \"D\": \"EF\", \"E\": \"DF\", \"F\": \"DE\"}\nprint(trozos(triangulos))",
+  "visto": {
+   "dicho": "2\n",
+   "pasos": 64
+  }
+ },
+ "orden": {
+  "nombre": "La tortilla",
+  "codigo": "def orden(antes):\n    hecho = []\n    def pon(cosa):\n        if cosa not in hecho:\n            for previa in antes[cosa]:\n                pon(previa)\n            hecho.append(cosa)\n    for cosa in antes:\n        pon(cosa)\n    return hecho\n\ntortilla = {\"servir\": [\"cuajar\", \"poner la mesa\"],\n            \"cuajar\": [\"mezclar\"],\n            \"mezclar\": [\"freír\", \"batir los huevos\"],\n            \"freír\": [\"cortar\", \"calentar el aceite\"],\n            \"cortar\": [\"pelar\"],\n            \"pelar\": [], \"batir los huevos\": [],\n            \"calentar el aceite\": [], \"poner la mesa\": []}\nprint(orden(tortilla))",
+  "visto": {
+   "dicho": "['pelar', 'cortar', 'calentar el aceite', 'freír', 'batir los huevos', 'mezclar', 'cuajar', 'poner la mesa', 'servir']\n",
+   "pasos": 83
+  }
+ },
+ "papeleo": {
+  "nombre": "El papeleo",
+  "codigo": "def orden(antes):\n    hecho = []\n    vistos = set()\n    def pon(papel):\n        if papel not in vistos:\n            vistos.add(papel)\n            for previo in antes[papel]:\n                pon(previo)\n            hecho.append(papel)\n    for papel in antes:\n        pon(papel)\n    return hecho\n\npapeles = {\"cuenta\": [\"contrato\"], \"contrato\": [\"padrón\"], \"padrón\": [\"alquiler\"], \"alquiler\": [\"cuenta\"]}\nprint(orden(papeles))",
+  "visto": {
+   "dicho": "['alquiler', 'padrón', 'contrato', 'cuenta']\n",
+   "pasos": 44
+  }
+ }
+}

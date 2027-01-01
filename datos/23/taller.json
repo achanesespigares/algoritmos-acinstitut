@@ -1,0 +1,18 @@
+{
+ "corto": {
+  "nombre": "El camino más corto",
+  "codigo": "import heapq\n\ndef corto(mapa, inicio):\n    mejor = {}\n    pendientes = [(0, inicio)]\n    while pendientes:\n        minutos, aqui = heapq.heappop(pendientes)\n        if aqui not in mejor:\n            mejor[aqui] = minutos\n            for otro, cuesta in mapa[aqui]:\n                heapq.heappush(pendientes, (minutos + cuesta, otro))\n    return mejor\n\ncalles = [(\"Casa\", \"Parque\", 4), (\"Casa\", \"Mercado\", 3), (\"Casa\", \"Plaza\", 9),\n          (\"Parque\", \"Plaza\", 3), (\"Parque\", \"Escuela\", 7), (\"Mercado\", \"Plaza\", 5),\n          (\"Mercado\", \"Museo\", 9), (\"Plaza\", \"Escuela\", 5), (\"Plaza\", \"Puerto\", 6),\n          (\"Museo\", \"Puerto\", 3), (\"Escuela\", \"Estación\", 12), (\"Puerto\", \"Estación\", 4)]\nmapa = {}\nfor a, b, minutos in calles:\n    mapa.setdefault(a, []).append((b, minutos))\n    mapa.setdefault(b, []).append((a, minutos))\nprint(corto(mapa, \"Casa\"))",
+  "visto": {
+   "dicho": "{'Casa': 0, 'Mercado': 3, 'Parque': 4, 'Plaza': 7, 'Escuela': 11, 'Museo': 12, 'Puerto': 13, 'Estación': 17}\n",
+   "pasos": 185
+  }
+ },
+ "bateria": {
+  "nombre": "La batería",
+  "codigo": "import heapq\n\ndef corto(mapa, inicio):\n    mejor = {}\n    pendientes = [(0, inicio)]\n    while pendientes:\n        gasto, aqui = heapq.heappop(pendientes)\n        if aqui not in mejor:\n            mejor[aqui] = gasto\n            for otro, cuesta in mapa[aqui]:\n                heapq.heappush(pendientes, (gasto + cuesta, otro))\n    return mejor\n\nmapa = {\"Pueblo\": [(\"Valle\", 5), (\"Cima\", 8)],\n        \"Cima\": [(\"Valle\", -6)],\n        \"Valle\": []}\nprint(corto(mapa, \"Pueblo\"))",
+  "visto": {
+   "dicho": "{'Pueblo': 0, 'Valle': 5, 'Cima': 8}\n",
+   "pasos": 35
+  }
+ }
+}

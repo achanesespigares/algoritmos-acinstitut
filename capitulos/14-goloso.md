@@ -236,7 +236,7 @@ Casi todos los golosos son así. La idea está en **por qué ordenas**. Lo demá
 ## Conexiones
 
 - **Probarlo todo** acierta siempre y cuesta carísimo. **Ser goloso** es baratísimo y a veces falla. Muchos algoritmos de este libro viven en medio.
-- El camino más corto de un mapa se busca siendo goloso, y unir varios pueblos con el mínimo cable, también. En los dos casos hay una demostración detrás.
+- [El camino más corto](23-camino.md) de un mapa se busca siendo goloso, y [unir varios pueblos](24-unir.md) con el mínimo cable, también. En los dos casos hay una demostración detrás.
 - Para coger siempre lo mejor hay que tenerlo a mano. De eso se encarga el [montón](19-monton.md).
 - Cuando no la hay, se guarda lo ya calculado [para no repetirlo](15-memoria.md). Así se aciertan las monedas de 1, 3 y 4 sin pagar miles de millones de pasos.
 

@@ -140,7 +140,7 @@ La idea es de Robert Floyd, en diciembre del mismo 1964. En Python es `heapq.hea
 
 - El [goloso](14-goloso.md) coge cada vez lo mejor. El montón es quien se lo pone en la mano.
 - En [Ir directo](18-cajones.md) se encontraba cualquiera, pero no el primero. Aquí, el primero y ninguno más.
-- El camino más corto de un mapa, en el capítulo 23, se busca con un montón.
+- [El camino más corto](23-camino.md) de un mapa se busca con un montón.
 
 ```{anywidget} ../widgets/hilo.mjs
 {"hilos":[{"libro":"c","ruta":"/capitulos/arboles","texto":"Un árbol con otra regla: los menores a un lado y los mayores al otro."},{"libro":"rust","ruta":"/capitulos/propiedad","texto":"Otro «montón», que solo comparte el nombre: la memoria que se pide prestada."}]}

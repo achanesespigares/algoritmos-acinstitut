@@ -130,7 +130,7 @@ Hay un `while` dentro de un `for`, y aun así es rápido. Ningún día entra dos
 ## Conexiones
 
 - En [Volver atrás](12-atras.md) había un `append` al elegir y un `pop` al deshacer. Era una pila.
-- La pila y la cola vuelven con los mapas. Con una cola se recorren ola a ola, en el capítulo 21. Con una pila, hasta el fondo, en el 22.
+- La pila y la cola vuelven con los mapas. Con una cola se recorren [ola a ola](21-ola.md). Con una pila, [hasta el fondo](22-fondo.md).
 
 ```{anywidget} ../widgets/hilo.mjs
 {"hilos":[{"libro":"c","ruta":"/capitulos/pilas","texto":"La pila y la cola por dentro, hechas nodo a nodo."},{"libro":"go","ruta":"/capitulos/canales","texto":"Un canal es una cola: lo primero que entra es lo primero que sale."}]}

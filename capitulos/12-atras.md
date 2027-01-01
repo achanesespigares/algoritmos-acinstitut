@@ -111,7 +111,7 @@ Con ocho reinas salen 92. Muchas son la misma vista en un espejo, o con el table
 - [Probarlo todo](03-todo.md) fabrica un caso entero y lo mira al final. Aquí se mira mientras se fabrica.
 - Cortar una rama porque ya no cabe es la poda más sencilla. Hay otras mejores, en el [capítulo siguiente](13-podar.md).
 - El `append` al elegir y el `pop` al deshacer son una [pila](17-pila.md): sale siempre lo último que entró.
-- Recorrer un mapa hasta el fondo, y volver cuando no hay salida, es lo mismo. Es el capítulo 22.
+- Recorrer un mapa hasta el fondo, y volver cuando no hay salida, es lo mismo: ir [hasta el fondo](22-fondo.md).
 
 ```{anywidget} ../widgets/hilo.mjs
 {"hilos":[{"libro":"python","ruta":"/capitulos/listas-a-fondo","texto":"Dos nombres para la misma lista: lo que hay detrás de la grieta de este capítulo."},{"libro":"c","ruta":"/capitulos/arboles","texto":"Un árbol guardado en la memoria, y las maneras de recorrerlo."}]}

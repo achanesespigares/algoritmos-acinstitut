@@ -306,7 +306,7 @@ vale("parte III: los visualizadores cuentan lo mismo que Python", sale == [[X.tr
 vale("parte III: el visualizador de los dedos tacha lo que dice el texto", "N * (N - 1) / 2 - (j - i) * (j - i + 1) / 2" in lee("widgets/dedos.mjs") and "(D - 1) * (v + 1)" in lee("widgets/ventana.mjs"))
 t02, t15 = (js(f"datos/{c}/taller.json") for c in ("02", "15")); fuera = t15["monedas"]["visto"]["pasos"] - X.pasos("15/monedas", "mejor", 40)
 vale("el taller cuenta las líneas de fuera, y se dice", f"(El taller dirá {t15['monedas']['visto']['pasos']}, porque cuenta también las cuatro líneas de fuera" in lee("capitulos/15-memoria.md") and fuera == 4 and f"la tabla dice {miles(100 ** 2 + 100 + 2)} y el taller dice {miles(t02['parejas']['visto']['pasos'])}." in lee("capitulos/02-pasos.md"))
-vale("parte III: los capítulos que aún no están se nombran con su número", all(s in lee(f) for f, s in (("capitulos/12-atras.md", "Recorrer un mapa hasta el fondo, y volver cuando no hay salida, es lo mismo. Es el capítulo 22"), ("capitulos/13-podar.md", "con cincuenta no hay poda que lo salve. Es el capítulo 25"), ("capitulos/16-tabla.md", "corrector ortográfico entero en el capítulo 29"), ("capitulos/16-tabla.md", "los problemas difíciles de verdad, los del capítulo 25"))))
+vale("parte III: los capítulos que aún no están se nombran con su número", all(s in lee(f) for f, s in (("capitulos/13-podar.md", "con cincuenta no hay poda que lo salve. Es el capítulo 25"), ("capitulos/16-tabla.md", "corrector ortográfico entero en el capítulo 29"), ("capitulos/16-tabla.md", "los problemas difíciles de verdad, los del capítulo 25"))))
 # Capítulo 14: ser goloso
 T = lee("capitulos/14-goloso.md"); G, B = H.goloso, lambda k, ms: H.cuantas(k, ms)[k]; W = {w: conf(T, w) for w in ("cambio", "paso", "fiar", "aula", "adivina", "taller")}; S = [1, 2, 5, 10]; R = [1, 3, 4]; GB = [1, 3, 6, 12, 24, 30]
 E, raro = H.experimento(); A = js("datos/14/aula.json"); M = js("datos/14/monedas.json"); fila = lambda X: {r: len(v) for r, v in X["reglas"].items()}; PR = {k: lee(f"programas/14/{k}.py") for k in ("cambio", "mejor", "fiar", "aula")}
@@ -436,5 +436,125 @@ def una19(m, x):
     a = [Y.N(v) for v in m]; c1, _ = Y.compara(Y.MO["mete"], a, Y.N(x)); b = [Y.N(v) for v in m]; c2, _ = Y.compara(Y.MO["saca"], b); return [[list(map(int, a)), c1], [list(map(int, b)), c2]]
 vale("parte IV: los visualizadores hacen la misma cuenta que Python", s4 and s4[0] == [[Y.turnos(*x, u) for u in (False, True)] for x in tt] and s4[1] == [[sum(letras(p)), functools.reduce(lambda s, c: s * 37 + Y.letra(c), p, 0)] for p in PAL + ["nandu"]] and all(abs(a - Y.choque(n)) < 1e-9 for a, n in zip(s4[2], (5, 23, 57))) and s4[3] == ["1 de enero", "28 de febrero", "1 de marzo", "31 de diciembre"] and all(a[:3] == [r["cajones"], r["media"], r["peor"]] and a[3] == r["reparto"] for x, n in zip(s4[4], ll4) for a, r in zip(x, (Y.llena(n, False), Y.llena(n, True)))) and s4[5] == Y.nombres(20) and [[x[0][0], x[1][0]] for x in s4[6]] == [[una19(*x)[0][0], una19(*x)[1][0]] for x in mm])
 vale("parte IV: los visualizadores cuentan las mismas comparaciones", s4 and [[x[0][1], x[1][1]] for x in s4[6]] == [[una19(*x)[0][1], una19(*x)[1][1]] for x in mm])
+# Parte V: caminos y conexiones
+import datos5 as Z5
+for f, h in Z5.DATOS.items(): vale(f"{f} es lo que sale hoy", js(f) == json.loads(json.dumps(h())))
+def esta5(f, *cuales):      # el capítulo enseña esas funciones del programa tal cual, enteras
+    B = re.split(r"\n\n(?=\S)", Z5.cod(f)); return all(any(b.startswith(f"def {c}(") and b in T for b in B) for c in cuales)
+PAL5 = dict(LET) | {13: "trece", 15: "quince", 16: "dieciséis", 20: "veinte"}; pal = lambda n: PAL5.get(n, str(n)); baja = lambda l: [x.lower() for x in l]; junta5 = lambda l: ", ".join(l[:-1]) + (" e " if l[-1][0] in "iI" else " y ") + l[-1]
+# Capítulo 20: dibujar el problema
+T = lee("capitulos/20-dibujar.md"); LZ = conf(T, "lapiz"); FI = LZ[0]["figuras"]; CASA, PUEN = (Z5.corre("20/lineas")[0][k] for k in ("casa", "puentes")); imp = Z5.programa("20/lineas")["impares"]; TRI = LZ[1]["figuras"][0]
+def pieza(L):      # ¿se puede llegar de cualquier punto a cualquier otro?
+    M = collections.defaultdict(set); [(M[a].add(b), M[b].add(a)) for a, b in L]; return len(Z5.olas(lambda x: M[x], L[0][0])) == len(M)
+def sale20(L): return any(Z5.trazos(L, p) for p in set("".join(L)))
+az20 = random.Random(20); ALA = [["".join(az20.sample("ABCDE", 2)) for _ in range(az20.randint(2, 7))] for _ in range(300)]
+vale("capítulo 20: la regla de los impares acierta siempre", all(sale20(L) == (len(imp(L)) <= 2 and pieza(L)) for L in ALA) and all(len(imp(L)) % 2 == 0 for L in ALA) and all(all(bool(Z5.trazos(L, p)) == (p in imp(L) if imp(L) else True) for p in set("".join(L))) for L in ALA if sale20(L)))
+vale("capítulo 20: las figuras", [f["lineas"] for f in FI] == [CASA, ["AB", "BC", "CD", "DA", "AC", "BD"], PUEN] and [len(imp(f["lineas"])) for f in FI] == [2, 4, 4] and [sale20(f["lineas"]) for f in FI] == [True, False, False] and all(set("".join(f["lineas"])) == set(f["puntos"]) for f in FI + [TRI]) and imp(CASA) == ["A", "B"] and all(FI[0]["puntos"][x][1] > 80 for x in "AB") and FI[0]["puntos"]["E"][1] < 20)
+vale("capítulo 20: la grieta", imp(TRI["lineas"]) == [] and not pieza(TRI["lineas"]) and not sale20(TRI["lineas"]) and "Dos triángulos" in T)
+GR = sorted(collections.Counter("".join(PUEN)).values(), reverse=True); D20, L20 = Z5.rio(); vale("capítulo 20: el río", len(D20) == len(L20) == 10 == sum(c == b or (c != l and c != k) for b, l, c, k in H.itertools.product((0, 1), repeat=4)) and max(D20.values()) == D20[1, 1, 1, 1] == 7)
+frases("capítulo 20", "En la casa son dos: las esquinas de abajo. Empezando en una de ellas hay {} maneras. Empezando en el tejado, ninguna".format(Z5.trazos(CASA, "A")), f"Son {junta5(list(map(str, GR)))}: cuatro impares. No se puede", "en cuatro trozos, con siete puentes", f"Hay {2 ** 4} situaciones, y solo {len(D20)} están permitidas", "Con mil sitios y cinco calles en cada uno, son un millón de casillas", f"En el diccionario, {1000 * 5} nombres", "De todos los puntos salen dos líneas", "El mapa del lobo tiene diez puntos", "Son doce calles" if len(Z5.corre("20/vecinos")[0]["calles"]) == 12 else "?",
+       "3. Salen 45. Cada una da 9, que son 90", "1. La S y la O. La E y la A tienen cuatro puntos impares, y la H, seis", "Quedan dos", "De cada número salen 8: seis a los demás, y dos de su doble", "Sin los seises son 7, todos impares, y son seis números", "En una fiesta de 10 personas", "las 28 fichas del dominó", "[en 1735](https://scholarlycommons", "una jarra de 3 litros y otra de 5, sin marcas", "todas las que llevan un 6", "los números, del 0 al 6, y cada")
+LETRAS = dict(E=["ab", "bc", "ad", "be", "cf"], A=["ab", "bc", "cd", "de", "bd"], H=["ab", "bc", "de", "ef", "be"]); DOM = lambda n: [(str(a), str(b)) for a in range(n + 1) for b in range(a, n + 1)]
+vale("capítulo 20: soluciones", [len(imp(LETRAS[k])) for k in "EAH"] == [4, 4, 6] and len(DOM(6)) == 28 and imp(DOM(6)) == [] and len(imp(DOM(5))) == 6 and all(len(imp(PUEN + [a + b])) == 2 for a, b in H.itertools.combinations("ABCD", 2)) and math.comb(10, 2) == 45 and esta5("20/vecinos") and "mapa = {}\nfor a, b in calles:\n    mapa.setdefault(a, []).append(b)\n    mapa.setdefault(b, []).append(a)" in T and "mapa.setdefault(b, []).append(a)" in Z5.cod("20/vecinos"))
+# Capítulo 21: ola a ola
+T = lee("capitulos/21-ola.md"); LAB = conf(T, "laberinto")[0]; OL = Z5.por_olas(LAB["mapa"]); BA = Z5.corre("21/ola")[0]; BAR, ola5 = BA["mapa"], BA["ola"]; KM5 = {frozenset((a, b)): k for a, b, k in Z5.corre("23/corto")[0]["calles"]}; mide = lambda r: [KM5[frozenset(x)] for x in zip(r, r[1:])]; RU = list(Z5.rutas(BAR, "Casa", "Estación"))
+vale("capítulo 21: los programas del texto, y un solo barrio en los dos capítulos", esta5("21/ola", "ola") and {frozenset((a, b)) for a in BAR for b in BAR[a]} == set(KM5) and all(a in BAR[b] for a in BAR for b in BAR[a]) and Z5.corre("20/vecinos")[0]["mapa"].keys() == BAR.keys() and {frozenset(c) for c in Z5.corre("20/vecinos")[0]["calles"]} == set(KM5))
+def hilo5(M, a, b):      # por dónde llega la ola: cada sitio, desde cuál se tocó
+    V, q = {a: None}, collections.deque([a])
+    while q:
+        x = q.popleft()
+        for y in M[x]:
+            if y not in V: V[y] = x; q.append(y)
+    r = [b]
+    while V[r[0]]: r.insert(0, V[r[0]])
+    return tuple(r)
+OL3, MEJ = hilo5(BAR, "Casa", "Estación"), min(RU, key=lambda r: sum(mide(r))); CUA = {n: (len(Z5.cuadricula(n)), Z5.caminos(n), Z5.pasos("21/ola", "ola", Z5.cuadricula(n), (0, 0))) for n in (2, 3, 4, 5)}; AD = conf(T, "adivina")[0]
+frases("capítulo 21", f"¿Cuántas de las {OL['todas']} casillas libres", f"La salida está a {OL['largo']} pasos. Para saberlo ha mirado {OL['miradas']} casillas", "Son 7 viajes, y nadie", *[f"| {a} | {miles(b)} | {'**' * (n == 5)}{c}{'**' * (n == 5)} |" for n, (a, b, c) in CUA.items()], f"con {miles(10 ** 4)} esquinas son {miles(Z5.pasos('21/ola', 'ola', Z5.cuadricula(99), (0, 0)))} pasos", f"1 + 10 + 100 + … hasta {miles(sum(10 ** k for k in range(7)))} sitios", f"Son {sum(10 ** k for k in range(4))} sitios por lado: **{2 * sum(10 ** k for k in range(4))}**", "Quinientas veces menos" if round(sum(10 ** k for k in range(7)) / (2 * 1111)) == 500 else "?", "a 3 olas de cada una",
+       f"la ola dice {ola5(BAR, 'Casa')['Estación']} calles: por el parque y la escuela", f"Ese camino son {' + '.join(map(str, mide(OL3)))} = **{sum(mide(OL3))} minutos**", f"Hay otro con {pal(len(MEJ) - 1)} calles, por el parque, la plaza y el puerto. Son {' + '.join(map(str, mide(MEJ)))} = **{sum(mide(MEJ))}**")
+vale("capítulo 21: los caminos de la grieta", baja(OL3) == ["casa", "parque", "escuela", "estación"] and baja(MEJ) == ["casa", "parque", "plaza", "puerto", "estación"] and ola5(BAR, "Casa")["Estación"] == len(OL3) - 1 == 3)
+vale("capítulo 21: la ola da lo mínimo", all(ola5(BAR, a)[b] == min(len(r) - 1 for r in Z5.rutas(BAR, a, b)) for a in BAR for b in BAR if a != b) and OL["largo"] == Z5.con_brujula(LAB["mapa"], False)["largo"] and LAB["maneras"] == ["ola"])
+def tarde5(n):      # apuntando al sacar, y no al meter: cuántas veces se mete algo en la cola
+    M = Z5.cuadricula(n); P, q, k = {}, collections.deque([((0, 0), 0)]), 1
+    while q:
+        x, d = q.popleft(); P[x] = d
+        for y in M[x]:
+            if y not in P: q.append((y, d + 1)); k += 1
+    return P, k
+P6, K6 = tarde5(6); JA = Z5.olas(Z5.jarras(3, 5), (0, 0)); DP5 = ola5(BAR, "Plaza"); cam3 = sum(len(r) == 4 for r in RU)
+frases("capítulo 21, soluciones", "1. El museo y la estación. A los demás", f"4. Hacen falta {Z5.olas(Z5.caballo, (0, 0))[7, 7]}. Cada punto", f"5. También {min(d for s, d in JA.items() if 4 in s)}. Llena la de 5", f"Entran {K6} veces, y no {len(P6)}", "En una cuadrícula de 49 esquinas", f"7. Son {cam3}. Además", "y la meta está a 6 olas", "Con una jarra de 3 y otra de 5, ¿cuántos movimientos hacen falta para tener 4 litros", "Llena la de 5, echa 3 en la otra, vacía la pequeña y pásale los 2 que quedan. Llena otra vez la de 5 y acaba de llenar la pequeña, que solo admite 1: en la grande quedan 4")
+vale("capítulo 21: soluciones", sorted(x for x in DP5 if DP5[x] == 2) == ["Estación", "Museo"] and max(DP5.values()) == 2 and P6 == ola5(Z5.cuadricula(6), (0, 0)) and K6 == sum(math.comb(a + b, a) for a in range(7) for b in range(7)))
+s21 = (0, 0)
+for s in ((0, 5), (3, 2), (0, 2), (2, 0), (2, 5), (3, 4)): s21 = s if s in Z5.jarras(3, 5)(s21) else None
+vale("capítulo 21: los cuatro litros, movimiento a movimiento", s21 == (3, 4)); vale("capítulo 21: Facebook", AD["opciones"][AD["acierto"]] == "Menos de 5" and AD["barras"][0]["n"] == 4.74 and AD["barras"][0]["texto"] == "4,74" and "721 millones" in AD["idea"] and "la segunda ola ya serían 10 000, y la cuarta, cien millones" in AD["nota"] and 100 ** 2 == 10 ** 4 and 100 ** 4 == 10 ** 8 and "arxiv.org/abs/1111.4570" in T)
+vale("capítulo 21: los talleres", [x["ejemplos"] for x in conf(T, "taller")] == [["ola"], ["rio"]] and corre("21/rio").startswith("7 viajes") and corre("21/rio").count("(") == 8)
+# Capítulo 22: hasta el fondo
+T = lee("capitulos/22-fondo.md"); L22 = conf(T, "laberinto")[0]; FO = Z5.al_fondo(L22["mapa"]); CU = conf(T, "cubo")[0]; AN = conf(T, "antes"); EX = conf(T, "excava")[0]; TR22 = Z5.programa("22/trozos"); OR = Z5.corre("22/orden")[0]; TOR, orden5 = OR["tortilla"], OR["orden"]
+def zonas5(D):
+    M = {(f, c): [(a, b) for a, b in ((f, c + 1), (f + 1, c), (f, c - 1), (f - 1, c)) if 0 <= a < len(D) and 0 <= b < len(D[0]) and D[a][b] == "."] for f in range(len(D)) for c in range(len(D[0])) if D[f][c] == "."}
+    return TR22["trozos"](M)
+roto5 = [list(f) for f in CU["dibujo"]]; roto5[CU["agujero"][0]][CU["agujero"][1]] = "."
+vale("capítulo 22: los programas del texto", esta5("22/trozos", "fondo", "trozos") and esta5("22/orden", "orden") and L22["mapa"] == LAB["mapa"] and L22["maneras"] == ["fondo", "ola"])
+frases("capítulo 22", f"¿Encontrará el camino de {OL['largo']} pasos?", f"por un camino de **{FO['largo']} pasos**. Ha vuelto atrás {FO['atras']} veces. A cambio ha pisado {FO['miradas']} casillas, y la ola miraba {OL['miradas']}", f"Son {EX['filas'] * EX['columnas']} salas y {EX['filas'] * EX['columnas'] - 1} tabiques tirados", "El programa empieza por la primera de la lista, «servir»", "Siempre prueba derecha, abajo, izquierda y arriba" , "Dice que empieces por el alquiler. Pero para el alquiler hacía falta la cuenta, y es la última")
+vale("capítulo 22: el cubo y los trozos", zonas5(CU["dibujo"]) == 6 and "seis zonas" in CU["idea"] and zonas5(["".join(f) for f in roto5]) == 5 and CU["dibujo"][CU["agujero"][0]][CU["agujero"][1]] == "#" and corre("22/trozos").strip() == "2" and "Setenta salas" in EX["idea"] and EX["filas"] * EX["columnas"] == 70)
+bien22 = lambda A, o: sorted(o) == sorted(A) and all(o.index(y) < o.index(x) for x in A for y in A[x]); PP = Z5.corre("22/papeleo")[0]; MALO = PP["orden"](PP["papeles"])
+vale("capítulo 22: el orden", bien22(TOR, orden5(TOR)) and AN[0]["casos"][0]["antes"] == TOR and next(iter(TOR)) == "servir" and orden5({**TOR, "servir": ["sacar la foto", "poner la mesa"], "sacar la foto": ["cuajar"]})[-1] == "servir" and AN[1]["casos"][0]["antes"] == PP["papeles"] and not any(bien22(PP["papeles"], list(o)) for o in H.itertools.permutations(PP["papeles"])) and (MALO[0], MALO[-1]) == ("alquiler", "cuenta") and PP["papeles"]["alquiler"] == ["cuenta"])
+def se_queja(f, *a):
+    try: f(*a)
+    except RecursionError: return True
+    return False
+vale("capítulo 22: sin marcas, da vueltas; y un pasillo largo no cabe", se_queja(orden5, PP["papeles"]) and se_queja(TR22["fondo"], {i: [j for j in (i - 1, i + 1) if 0 <= j < 5000] for i in range(5000)}, 0, set()) and not se_queja(TR22["fondo"], {i: [j for j in (i - 1, i + 1) if 0 <= j < 500] for i in range(500)}, 0, set()))
+class Fila(dict):      # un conjunto que se acuerda del orden
+    def add(s, x): s[x] = 1
+V22 = Fila(); TR22["fondo"](BAR, "Casa", V22); POP = eval(corre("21/ola", ("popleft", "pop"))); libres22 = [x for x in TOR if not TOR[x] and x != "pelar"]
+frases("capítulo 22, soluciones", f"1. {junta5(list(V22)).capitalize()}.", "2. Ola, fondo, fondo y ola", "así que 10 − 7 = 3", "3. Tres.", f"4. Batir los huevos, calentar el aceite o poner la mesa", f"Al museo le sale un {POP['Museo']}, y está a {ola5(BAR, 'Casa')['Museo']} calles", "6. Son 99", "Excavas un laberinto de 100 salas", "un pasillo de 5000 casillas", "Hay 10 personas y 7 amistades")
+vale("capítulo 22: soluciones", sorted(libres22) == ["batir los huevos", "calentar el aceite", "poner la mesa"] and set(POP) == set(BAR) and [x for x in BAR if POP[x] != ola5(BAR, "Casa")[x]] == ["Museo"])
+# Capítulo 23: el camino más corto
+T = lee("capitulos/23-camino.md"); CT = conf(T, "corto")[0]; E23 = Z5.corre("23/corto")[0]; corto5 = E23["corto"]; BRU = conf(T, "laberinto")[0]["mapa"]; OB, BB = Z5.por_olas(BRU), Z5.con_brujula(BRU); CA23 = {n: (Z5.con_monton(Z5.carreteras(n)), Z5.mirando(Z5.carreteras(n))) for n in (100, 1000, 10 ** 4)}
+def mapa5(K): M = collections.defaultdict(list); [(M[a].append((b, k)), M[b].append((a, k))) for a, b, k in K]; return M
+CAL = [tuple(x) for x in CT["calles"]]; DC, DE, DU = (corto5(mapa5(CAL), x) for x in ("Casa", "Estación", "Puerto")); mas = lambda d: min((sum(mide(r)) + d * (len(r) - 1), r) for r in RU)
+vale("capítulo 23: el programa del texto, y el mismo barrio", esta5("23/corto", "corto") and "import heapq\n\ndef corto" in T and CAL == E23["calles"] and set(CT["sitios"]) == set(BAR) and CT["inicio"] == "Casa")
+vale("capítulo 23: acierta siempre", all(DC[b] == min(sum(mide(r)) for r in Z5.rutas(BAR, "Casa", b)) for b in BAR if b != "Casa") and all(a[0] == b[0] for a, b in CA23.values()) and all(corto5(M, 0) == Z5.mirando(M)[0] for s in range(40) for M in [Z5.carreteras(30, s)]))
+PLA = sorted({sum(mide(r)) for r in (("Casa", "Plaza"), ("Casa", "Mercado", "Plaza"), ("Casa", "Parque", "Plaza"))}, reverse=True)
+frases("capítulo 23", f"En un barrio de ocho sitios ya hay {len(RU)}", f"hay una calle directa, de {KM5[frozenset(('Casa', 'Plaza'))]} minutos", f"Primero valía {PLA[0]}, después {PLA[1]}, por el mercado, y al final {PLA[2]}, por el parque", f"La estación empezó valiendo {DC['Escuela'] + KM5[frozenset(('Escuela', 'Estación'))]} y acabó en **{DC['Estación']}**", f"y contesta: {DC['Estación']} minutos, por aquí", *[f"| {miles(n)} | {miles(2 * n - 1)} | {miles(b[1])} | {'**' * (n == 10 ** 4)}{miles(a[1])}{'**' * (n == 10 ** 4)} |" for n, (a, b) in CA23.items()], "hace cuarenta veces menos trabajo" if 40 < CA23[10 ** 4][1][1] / CA23[10 ** 4][0][1] < 45 else "?", f"Las dos encuentran un camino de {OB['largo']} pasos. La ola mira {OB['miradas']} casillas, y la brújula, **{BB['miradas']}**", "`if aqui not in mejor`",
+       "gasta 5. Por la cima gasta 8 subiendo, y bajando recupera 6. **En total, 2.**", "Dice 5.")
+vale("capítulo 23: la brújula y la batería", OB["largo"] == BB["largo"] and all(Z5.con_brujula(M)["largo"] == Z5.por_olas(M)["largo"] for s in range(300) for M in [["".join("A" if (f, c) == (0, 0) else "B" if (f, c) == (6, 6) else "#" if random.Random(s * 100 + f * 7 + c).random() < .22 else "." for c in range(7)) for f in range(7)]] if (6, 6) in Z5.olas(lambda p: Z5.lados(M, *p), (0, 0))) and eval(corre("23/bateria")) == {"Pueblo": 0, "Valle": 5, "Cima": 8} and '("Valle", 5), ("Cima", 8)' in Z5.cod("23/bateria") and '("Valle", -6)' in Z5.cod("23/bateria"))
+SIN = corto5(mapa5([k for k in CAL if set(k[:2]) != {"Parque", "Plaza"}]), "Casa"); QU = sorted((max(DC[x], DE[x]), x) for x in BAR)
+frases("capítulo 23, soluciones", "1. " + junta5([f"{x.lower()} {DU[x]}" for x in sorted((x for x in BAR if x != "Puerto"), key=lambda x: (DU[x], x == "Escuela"))]).capitalize(), f"2. Son {SIN['Estación']}, por el mercado, la plaza y el puerto", f"tiene cuatro calles y sube a {sum(mide(MEJ)) + 3 * 4}. El de la plaza directa tiene tres, y se queda en {mas(3)[0]}", f"5. En la {QU[0][1].lower()}, a los {QU[0][0]} minutos. Tú llegas en {DC['Plaza']}, y tu amiga, en {DE['Plaza']}", "todas tardan 3 minutos más", "7. Hacen falta n − 1", "como mucho n − 1 tramos", "En 1956 había que enseñar al público", "Puso 64 ciudades", "no pasan de 1, no sale")
+def vueltas(M, a):      # el otro algoritmo: repasar todas las carreteras mientras algo mejore
+    D, n = {x: math.inf for x in M}, 0; D[a] = 0
+    while True:
+        cambia = False
+        for x in M:
+            for y, k in M[x]:
+                if D[x] + k < D[y]: D[y] = D[x] + k; cambia = True
+        if not cambia: return D, n
+        n += 1
+BAT = Z5.corre("23/bateria")[0]["mapa"]; vale("capítulo 23: soluciones", mas(3)[1] == ("Casa", "Plaza", "Puerto", "Estación") and QU[0][0] < QU[1][0] and vueltas(BAT, "Pueblo")[0]["Valle"] == 2 and all(vueltas(M, 0)[1] <= 29 for s in range(30) for M in [Z5.carreteras(30, s)]) and vueltas(Z5.carreteras(30), 0)[0] == corto5(Z5.carreteras(30), 0))
+# Capítulo 24: unirlo todo por menos
+T = lee("capitulos/24-unir.md"); CB = conf(T, "cable")[0]; E24 = Z5.corre("24/cable")[0]; PUE, TRA, cable5 = E24["pueblos"], E24["tramos"], E24["cable"]; MAN = Z5.maneras(PUE, TRA); EL = E24["elegidos"]; total = lambda l: sum(x[0] for x in l); con = lambda T, a, b, k: [(k if {x, y} == {a, b} else n, x, y) for n, x, y in T]
+vale("capítulo 24: el programa del texto, y los mismos pueblos", esta5("24/cable", "cable") and [(k, a, b) for a, b, k in CB["tramos"]] == TRA and list(CB["pueblos"]) == PUE and len(PUE) == 8 and len(TRA) == 13 and len({k for k, _, _ in TRA}) == 13)
+ARB = collections.defaultdict(dict); [(ARB[a].__setitem__(b, k), ARB[b].__setitem__(a, k)) for k, a, b in EL]; CD = next(Z5.rutas(ARB, "Cala", "Duna")); kmc = sum(ARB[x][y] for x, y in zip(CD, CD[1:])); SUE = [x for x in PUE if x in Z5.olas(lambda p: [y for y in ARB[p] if {p, y} != {"Era", "Faro"}], "Faro")]
+frases("capítulo 24", f"Hay {pal(len(TRA))} sitios por donde", f"Con {pal(len(PUE))} pueblos son siempre **{pal(len(EL))} tramos**", f"Hay {len(MAN)} maneras de unirlos con siete tramos. La peor gasta {max(MAN)[0]} km. La mejor, **{min(MAN)[0]}**", "De Cala a Duna hay un tramo directo de 11 km", f"pasa por {junta5(list(CD[1:-1]))}. Son **{kmc} km**", f"Corta el cable entre Era y Faro: {junta5([x for x in ('Faro', 'Duna', 'Hoya')])} se quedan aislados", *[f"| {n} | {math.comb(n, 2)} | {x} |" for n, x in ((5, 5 ** 3), (10, miles(10 ** 8)), (20, f"**{miles(20 ** 18 // 10 ** 18)} trillones**"))], f"el goloso ordena {math.comb(20, 2)} tramos")
+arbol5 = lambda n: sum(Z5.grupos(range(n), [(1, a, b) for a, b in S]) == 1 for S in H.itertools.combinations(list(H.itertools.combinations(range(n), 2)), n - 1)); az24 = random.Random(24)
+vale("capítulo 24: el goloso acierta siempre", total(EL) == min(MAN)[0] == 63 and sum(m[0] == 63 for m in MAN) == 1 and set(SUE) == {"Faro", "Duna", "Hoya"} and 20 ** 18 % 10 ** 18 == 0 and [arbol5(n) for n in (3, 4, 5)] == [3, 16, 125] and all(total(cable5(range(6), K)) == min(Z5.maneras(range(6), K))[0] for _ in range(60) for K in [[(az24.randint(1, 30), a, b) for a, b in H.itertools.combinations(range(6), 2)]]))
+GRA, CAR = cable5(PUE, con(TRA, "Gala", "Hoya", 0)), cable5(PUE, con(TRA, "Era", "Faro", 20)); ELI = {p: min(t for t in TRA if p in t) for p in PUE}; Q24 = sorted(set(ELI.values()))
+frases("capítulo 24, soluciones", "1. Son 29", "Para unir 30 pueblos", "hay que pasar de 30 a 1", "[en 1926](https://mathshistory", f"2. Con {total(GRA)}. Hoya ya está unida a Gala, y el tramo de 15", f"3. Son {total(CAR)}. El tramo de Cala a Duna, de 11", "sube de 5 a 20 km", "5. Con 5. Empiezas con ocho", f"Sale la de {max(MAN)[0]} km", "Alba y Brisa eligen el mismo, el de {}. Era y Faro, el de {}. Duna el de {}, Cala el de {}, Gala el de {} y Hoya el de {}".format(*[ELI[x][0] for x in ("Alba", "Era", "Duna", "Cala", "Gala", "Hoya")]), f"Son {pal(len(Q24))} tramos y quedan {pal(Z5.grupos(PUE, Q24))} grupos. En la segunda vuelta los une el de {min(k for k, a, b in TRA if Z5.grupos(PUE, Q24 + [(k, a, b)]) == 1)}")
+vale("capítulo 24: soluciones", ELI["Alba"] == ELI["Brisa"] and ELI["Era"] == ELI["Faro"] and total([(-k, a, b) for k, a, b in cable5(PUE, [(-k, a, b) for k, a, b in TRA])]) == max(MAN)[0] and not any({a, b} == {"Faro", "Hoya"} for _, a, b in GRA) and any({a, b} == {"Cala", "Duna"} for _, a, b in CAR))
+# Parte V: las cuentas que hace la propia página son las mismas
+NODO5 = """const [L, C, O, K, T, P, F] = JSON.parse(process.argv[1]); const A = await import("./widgets/laberinto.mjs"), B = await import("./widgets/cubo.mjs"), D = await import("./widgets/antes.mjs"), E = await import("./widgets/corto.mjs"), G = await import("./widgets/cable.mjs"), H = await import("./widgets/rio.mjs"), I = await import("./widgets/excava.mjs"), J = await import("./widgets/lapiz.mjs");
+const r = x => [x.camino ? x.camino.length - 1 : null, x.miradas, x.vueltas ?? (x.D ? x.pasos.length - 1 : null)], m = H.mapa(), x = [1, 20, 27, 34].map(s => I.excava(7, 10, s));
+console.log(JSON.stringify([L.map(M => { const N = M.map(f => [...f]); return [A.ola, A.fondo, A.brujula].map(f => r(f(N))); }), C.map(B.zonas), O.map(D.orden), E.cierra(K, "Casa").map(p => [p.aqui, p.minutos, p.cambia.map(c => [c.otro, c.antes, c.ahora])]), (g => [g.length, g[g.length - 1].puestos.map(i => T[i][2])])(G.goloso(P, T)), [Object.keys(m.D).length, m.L.length, m.D["1111"]], x.map(R => [new Set(R.filter(p => !p.atras).map(p => p.va)).size, R.filter(p => p.de !== undefined).length]), F.map(f => Object.values(J.cuenta(f)).filter(n => n % 2).length)]))"""
+azL = random.Random(5); LL5 = [LAB["mapa"], BRU] + [["".join("A" if (f, c) == (0, 0) else "B" if (f, c) == (5, 7) else "#" if azL.random() < .2 else "." for c in range(8)) for f in range(6)] for _ in range(40)]; LL5 = [M for M in LL5 if Z5.punta(M, "B") in Z5.olas(lambda p: Z5.lados(M, *p), Z5.punta(M, "A"))]
+s5 = subprocess.run(["node", "--input-type=module", "-e", NODO5, json.dumps([LL5, [CU["dibujo"], ["".join(f) for f in roto5]], [TOR, PP["papeles"]], CT["calles"], CB["tramos"], PUE, FI + [TRI]])], cwd=RAIZ, capture_output=True, text=True); s5 = json.loads(s5.stdout or "null")
+def nube(M): a, b, c = Z5.por_olas(M), Z5.al_fondo(M), Z5.con_brujula(M); return [[a["largo"], a["miradas"], a["largo"]], [b["largo"], b["miradas"], b["atras"]], [c["largo"], c["miradas"], None]]
+def cierra5(K, a):
+    M, P, C, R = mapa5(K), {a: 0}, {}, []
+    while P:
+        x = min(P, key=lambda p: (P[p], p)); m = P.pop(x); C[x] = m; c = []
+        for y, k in M[x]:
+            if y not in C and (y not in P or m + k < P[y]): c.append([y, P.get(y), m + k]); P[y] = m + k
+        R.append([x, m, c])
+    return R
+vale("parte V: los visualizadores hacen la misma cuenta que Python", len(LL5) > 20 and s5 and s5[0] == [nube(M) for M in LL5] and s5[1] == [6, 5] and s5[2] == [{"orden": orden5(TOR)}, {"circulo": ["cuenta", "contrato", "padrón", "alquiler", "cuenta"]}] and s5[3] == cierra5(CAL, "Casa") and s5[4][0] == 13 and sorted(s5[4][1]) == sorted(k for k, _, _ in EL) and s5[5] == [10, 10, 7] and all(x == [70, 69] for x in s5[6]) and s5[7] == [2, 4, 4, 0])
 
 print("\n".join(mal) if mal else "Todo bien: " + ", ".join(f"{v} {k}" for k, v in n.items())); sys.exit(bool(mal))

@@ -1,0 +1,18 @@
+{
+ "ola": {
+  "nombre": "Ola a ola",
+  "codigo": "from collections import deque\n\ndef ola(mapa, inicio):\n    pasos = {inicio: 0}\n    cola = deque([inicio])\n    while cola:\n        aqui = cola.popleft()\n        for otro in mapa[aqui]:\n            if otro not in pasos:\n                pasos[otro] = pasos[aqui] + 1\n                cola.append(otro)\n    return pasos\n\nmapa = {\"Casa\": [\"Parque\", \"Mercado\", \"Plaza\"],\n        \"Parque\": [\"Casa\", \"Plaza\", \"Escuela\"],\n        \"Mercado\": [\"Casa\", \"Plaza\", \"Museo\"],\n        \"Plaza\": [\"Casa\", \"Parque\", \"Mercado\", \"Escuela\", \"Puerto\"],\n        \"Escuela\": [\"Parque\", \"Plaza\", \"Estación\"],\n        \"Museo\": [\"Mercado\", \"Puerto\"],\n        \"Puerto\": [\"Plaza\", \"Museo\", \"Estación\"],\n        \"Estación\": [\"Escuela\", \"Puerto\"]}\nprint(ola(mapa, \"Casa\"))",
+  "visto": {
+   "dicho": "{'Casa': 0, 'Parque': 1, 'Mercado': 1, 'Plaza': 1, 'Escuela': 2, 'Museo': 2, 'Puerto': 2, 'Estación': 3}\n",
+   "pasos": 102
+  }
+ },
+ "rio": {
+  "nombre": "El río",
+  "codigo": "from collections import deque\n\ndef cruces(orillas):\n    salen = []\n    for quien in range(4):\n        if orillas[quien] == orillas[0]:\n            nueva = list(orillas)\n            nueva[0] = 1 - orillas[0]\n            nueva[quien] = nueva[0]\n            barquero, lobo, cabra, col = nueva\n            if cabra == barquero or (cabra != lobo and cabra != col):\n                salen.append(tuple(nueva))\n    return salen\n\ninicio, final = (0, 0, 0, 0), (1, 1, 1, 1)\nviene = {inicio: None}\ncola = deque([inicio])\nwhile cola:\n    aqui = cola.popleft()\n    for otra in cruces(aqui):\n        if otra not in viene:\n            viene[otra] = aqui\n            cola.append(otra)\n\ncamino = [final]\nwhile viene[camino[-1]]:\n    camino.append(viene[camino[-1]])\nprint(len(camino) - 1, \"viajes\")\nfor orillas in reversed(camino):\n    print(orillas)",
+  "visto": {
+   "dicho": "7 viajes\n(0, 0, 0, 0)\n(1, 0, 1, 0)\n(0, 0, 1, 0)\n(1, 1, 1, 0)\n(0, 1, 0, 0)\n(1, 1, 0, 1)\n(0, 1, 0, 1)\n(1, 1, 1, 1)\n",
+   "pasos": 408
+  }
+ }
+}

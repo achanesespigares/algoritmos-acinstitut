@@ -1,0 +1,18 @@
+{
+ "lineas": {
+  "nombre": "Contar líneas",
+  "codigo": "def impares(lineas):\n    cuenta = {}\n    for a, b in lineas:\n        cuenta[a] = cuenta.get(a, 0) + 1\n        cuenta[b] = cuenta.get(b, 0) + 1\n    return [punto for punto in cuenta if cuenta[punto] % 2 == 1]\n\ncasa = [\"AB\", \"BC\", \"CD\", \"DA\", \"AC\", \"BD\", \"DE\", \"EC\"]\npuentes = [\"AB\", \"AB\", \"AC\", \"AC\", \"AD\", \"BD\", \"CD\"]\nprint(impares(casa))\nprint(impares(puentes))",
+  "visto": {
+   "dicho": "['A', 'B']\n['A', 'B', 'C', 'D']\n",
+   "pasos": 65
+  }
+ },
+ "vecinos": {
+  "nombre": "Las calles",
+  "codigo": "calles = [(\"Casa\", \"Parque\"), (\"Casa\", \"Mercado\"), (\"Casa\", \"Plaza\"),\n          (\"Parque\", \"Plaza\"), (\"Parque\", \"Escuela\"), (\"Mercado\", \"Plaza\"),\n          (\"Mercado\", \"Museo\"), (\"Plaza\", \"Escuela\"), (\"Plaza\", \"Puerto\"),\n          (\"Museo\", \"Puerto\"), (\"Escuela\", \"Estación\"), (\"Puerto\", \"Estación\")]\n\nmapa = {}\nfor a, b in calles:\n    mapa.setdefault(a, []).append(b)\n    mapa.setdefault(b, []).append(a)\n\nprint(mapa[\"Plaza\"])\nprint(len(mapa), \"sitios\")",
+  "visto": {
+   "dicho": "['Casa', 'Parque', 'Mercado', 'Escuela', 'Puerto']\n8 sitios\n",
+   "pasos": 41
+  }
+ }
+}

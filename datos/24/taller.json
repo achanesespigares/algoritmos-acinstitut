@@ -1,0 +1,10 @@
+{
+ "cable": {
+  "nombre": "El cable",
+  "codigo": "def cable(pueblos, tramos):\n    jefe = {pueblo: pueblo for pueblo in pueblos}\n    def grupo(pueblo):\n        while jefe[pueblo] != pueblo:\n            pueblo = jefe[pueblo]\n        return pueblo\n    puestos = []\n    for km, a, b in sorted(tramos):\n        if grupo(a) != grupo(b):\n            jefe[grupo(a)] = grupo(b)\n            puestos.append((km, a, b))\n    return puestos\n\npueblos = [\"Alba\", \"Brisa\", \"Cala\", \"Duna\", \"Era\", \"Faro\", \"Gala\", \"Hoya\"]\ntramos = [(7, \"Alba\", \"Brisa\"), (8, \"Alba\", \"Era\"), (14, \"Alba\", \"Gala\"), (9, \"Brisa\", \"Cala\"),\n          (10, \"Brisa\", \"Era\"), (11, \"Cala\", \"Duna\"), (12, \"Cala\", \"Faro\"), (6, \"Duna\", \"Faro\"),\n          (5, \"Era\", \"Faro\"), (13, \"Era\", \"Gala\"), (15, \"Faro\", \"Hoya\"), (18, \"Gala\", \"Hoya\"),\n          (16, \"Duna\", \"Hoya\")]\nelegidos = cable(pueblos, tramos)\ntotal = 0\nfor km, a, b in elegidos:\n    total = total + km\n    print(km, a, b)\nprint(total, \"km\")",
+  "visto": {
+   "dicho": "5 Era Faro\n6 Duna Faro\n7 Alba Brisa\n8 Alba Era\n9 Brisa Cala\n13 Era Gala\n15 Faro Hoya\n63 km\n",
+   "pasos": 221
+  }
+ }
+}
