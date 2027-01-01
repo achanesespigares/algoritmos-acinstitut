@@ -1,0 +1,14 @@
+{
+  "name": "algoritmos-acinstitut",
+  "version": "0.0.1",
+  "description": "Mirar y ver · Algoritmos · cómo piensa un problema · AC Institut (Jupyter Book 2 / MyST)",
+  "scripts": {
+    "build": "myst build --html",
+    "start": "myst start"
+  },
+  "license": "CC-BY-NC-ND-4.0",
+  "dependencies": {
+    "mystmd": "1.12.0"
+  },
+  "private": true
+}

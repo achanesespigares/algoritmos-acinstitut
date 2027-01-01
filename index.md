@@ -1,0 +1,30 @@
+---
+title: Mirar y ver · Algoritmos
+subtitle: cómo piensa un problema
+---
+
+Un algoritmo es una manera de resolver un problema que no depende de la suerte. Este libro enseña a encontrarla: qué probar primero, cuánto cuesta cada idea y cómo saber si te puedes fiar.
+
+```{anywidget} ./widgets/rutas.mjs
+{}
+```
+
+:::{note} Libro en preparación
+Este es el capítulo de muestra: [Elegir lo mejor cada vez](capitulos/14-goloso.md). Antes, si quieres, [cómo leer este libro](capitulos/00-como-leer.md).
+:::
+
+Serán 30 capítulos en siete partes:
+
+| Parte | De qué trata |
+|---|---|
+| **I · Antes de programar** | Entender qué se pide y cuánto cuesta |
+| **II · Buscar y ordenar** | Las dos cosas que más hace un ordenador |
+| **III · Ideas que se repiten** | Maneras de atacar casi cualquier problema |
+| **IV · Dónde guardar las cosas** | La mitad del problema es elegir el cajón |
+| **V · Caminos y conexiones** | Puntos unidos por líneas |
+| **VI · Cuando no hay manera** | Lo que nadie sabe hacer deprisa |
+| **VII · Proyectos** | Tres problemas de verdad |
+
+:::{note} Licencia
+Texto, diagramas y diseño: [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es) © Antonio Chanes Espigares. Además, los programas de ejemplo del libro pueden copiarse, modificarse y compartirse libremente para aprender o enseñar.
+:::

@@ -1,0 +1,34 @@
+{
+ "cambio": {
+  "nombre": "El goloso",
+  "codigo": "def cambio(falta, monedas):\n    dado = []\n    for moneda in monedas:\n        while moneda <= falta:\n            dado.append(moneda)\n            falta = falta - moneda\n    return dado\n\nprint(cambio(8, [10, 5, 2, 1]))\nprint(cambio(6, [4, 3, 1]))",
+  "visto": {
+   "dicho": "[5, 2, 1]\n[4, 1, 1]\n",
+   "pasos": 41
+  }
+ },
+ "mejor": {
+  "nombre": "Probarlo todo",
+  "codigo": "monedas = [4, 3, 1]\n\ndef mejor(falta):\n    if falta == 0:\n        return 0\n    prueba = []\n    for moneda in monedas:\n        if moneda <= falta:\n            prueba.append(1 + mejor(falta - moneda))\n    return min(prueba)\n\nprint(mejor(6))",
+  "visto": {
+   "dicho": "2\n",
+   "pasos": 194
+  }
+ },
+ "fiar": {
+  "nombre": "¿Me puedo fiar?",
+  "codigo": "monedas = [4, 3, 1]\n\ndef cuantas_goloso(falta):\n    cuantas = 0\n    for moneda in monedas:\n        while moneda <= falta:\n            cuantas = cuantas + 1\n            falta = falta - moneda\n    return cuantas\n\ndef mejor(falta):\n    if falta == 0:\n        return 0\n    return 1 + min(mejor(falta - m) for m in monedas if m <= falta)\n\nlimite = monedas[0] + monedas[1]\nfor cantidad in range(1, limite):\n    if cuantas_goloso(cantidad) > mejor(cantidad):\n        print(\"Falla con\", cantidad)",
+  "visto": {
+   "dicho": "Falla con 6\n",
+   "pasos": 358
+  }
+ },
+ "aula": {
+  "nombre": "Un aula",
+  "codigo": "clases = [(\"A\", 9, 14), (\"B\", 9.5, 11), (\"C\", 11, 12.5),\n          (\"D\", 12.5, 14), (\"E\", 14, 16)]\n\ndef acaba(clase):\n    return clase[2]\n\nlibre = 0\nelegidas = []\nfor clase in sorted(clases, key=acaba):\n    nombre, empieza, termina = clase\n    if empieza >= libre:\n        elegidas.append(nombre)\n        libre = termina\n\nprint(elegidas)",
+  "visto": {
+   "dicho": "['B', 'C', 'D', 'E']\n",
+   "pasos": 34
+  }
+ }
+}

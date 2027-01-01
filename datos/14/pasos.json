@@ -1,0 +1,218 @@
+{
+ "8": {
+  "codigo": [
+   "def cambio(falta, monedas):",
+   "    dado = []",
+   "    for moneda in monedas:",
+   "        while moneda <= falta:",
+   "            dado.append(moneda)",
+   "            falta = falta - moneda",
+   "    return dado"
+  ],
+  "total": 8,
+  "monedas": [
+   10,
+   5,
+   2,
+   1
+  ],
+  "pasos": [
+   {
+    "linea": 2,
+    "falta": 8,
+    "dado": [],
+    "nota": "Hay que dar 8. La mano está vacía."
+   },
+   {
+    "linea": 3,
+    "falta": 8,
+    "dado": [],
+    "nota": "Empieza por la más grande: la de 10.",
+    "moneda": 10
+   },
+   {
+    "linea": 4,
+    "falta": 8,
+    "dado": [],
+    "cabe": false,
+    "nota": "La de 10 no cabe en 8.",
+    "moneda": 10
+   },
+   {
+    "linea": 3,
+    "falta": 8,
+    "dado": [],
+    "nota": "Ahora, la siguiente: la de 5.",
+    "moneda": 5
+   },
+   {
+    "linea": 4,
+    "falta": 8,
+    "dado": [],
+    "cabe": true,
+    "nota": "La de 5 cabe en 8. La coge, sin pensar en nada más.",
+    "moneda": 5
+   },
+   {
+    "linea": 5,
+    "falta": 8,
+    "dado": [
+     5
+    ],
+    "nota": "Pone una de 5.",
+    "moneda": 5
+   },
+   {
+    "linea": 6,
+    "falta": 3,
+    "dado": [
+     5
+    ],
+    "nota": "Ahora faltan 3.",
+    "moneda": 5
+   },
+   {
+    "linea": 4,
+    "falta": 3,
+    "dado": [
+     5
+    ],
+    "cabe": false,
+    "nota": "La de 5 no cabe en 3.",
+    "moneda": 5
+   },
+   {
+    "linea": 3,
+    "falta": 3,
+    "dado": [
+     5
+    ],
+    "nota": "Ahora, la siguiente: la de 2.",
+    "moneda": 2
+   },
+   {
+    "linea": 4,
+    "falta": 3,
+    "dado": [
+     5
+    ],
+    "cabe": true,
+    "nota": "La de 2 cabe en 3. La coge, sin pensar en nada más.",
+    "moneda": 2
+   },
+   {
+    "linea": 5,
+    "falta": 3,
+    "dado": [
+     5,
+     2
+    ],
+    "nota": "Pone una de 2.",
+    "moneda": 2
+   },
+   {
+    "linea": 6,
+    "falta": 1,
+    "dado": [
+     5,
+     2
+    ],
+    "nota": "Ahora falta 1.",
+    "moneda": 2
+   },
+   {
+    "linea": 4,
+    "falta": 1,
+    "dado": [
+     5,
+     2
+    ],
+    "cabe": false,
+    "nota": "La de 2 no cabe en 1.",
+    "moneda": 2
+   },
+   {
+    "linea": 3,
+    "falta": 1,
+    "dado": [
+     5,
+     2
+    ],
+    "nota": "Ahora, la siguiente: la de 1.",
+    "moneda": 1
+   },
+   {
+    "linea": 4,
+    "falta": 1,
+    "dado": [
+     5,
+     2
+    ],
+    "cabe": true,
+    "nota": "La de 1 cabe en 1. La coge, sin pensar en nada más.",
+    "moneda": 1
+   },
+   {
+    "linea": 5,
+    "falta": 1,
+    "dado": [
+     5,
+     2,
+     1
+    ],
+    "nota": "Pone una de 1.",
+    "moneda": 1
+   },
+   {
+    "linea": 6,
+    "falta": 0,
+    "dado": [
+     5,
+     2,
+     1
+    ],
+    "nota": "Ya no falta nada.",
+    "moneda": 1
+   },
+   {
+    "linea": 4,
+    "falta": 0,
+    "dado": [
+     5,
+     2,
+     1
+    ],
+    "cabe": false,
+    "nota": "La de 1 ya no cabe: no falta nada.",
+    "moneda": 1
+   },
+   {
+    "linea": 3,
+    "falta": 0,
+    "dado": [
+     5,
+     2,
+     1
+    ],
+    "nota": "No quedan monedas por mirar.",
+    "moneda": 1
+   },
+   {
+    "linea": 7,
+    "falta": 0,
+    "dado": [
+     5,
+     2,
+     1
+    ],
+    "nota": "Devuelve [5, 2, 1]. Son 3 monedas.",
+    "moneda": 1
+   }
+  ],
+  "sale": [
+   5,
+   2,
+   1
+  ]
+ }
+}
